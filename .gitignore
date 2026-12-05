@@ -45,7 +45,9 @@ nb-configuration.xml
 .certs/
 
 # Claude Code session files and worktrees
-.claude/
+.claude/*
+# project subagents (rasen-config, rasen-prototyper, rasen-builder) are shared
+!.claude/agents/
 .worktrees/
 
 # Written by the build in GitHub Actions (footer version stamp)
