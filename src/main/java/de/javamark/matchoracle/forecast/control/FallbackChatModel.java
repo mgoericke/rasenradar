@@ -12,6 +12,7 @@ import jakarta.enterprise.inject.spi.CDI;
 import org.eclipse.microprofile.config.ConfigProvider;
 import org.jboss.logging.Logger;
 
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
@@ -49,17 +50,44 @@ public final class FallbackChatModel implements ChatModel {
         var config = ConfigProvider.getConfig();
         boolean cloudEnabled = config.getOptionalValue("matchoracle.forecast.cloud-enabled", Boolean.class).orElse(true);
         boolean localEnabled = config.getOptionalValue("matchoracle.forecast.local-fallback-enabled", Boolean.class).orElse(true);
+        CloudProvider provider = CloudProvider.of(
+                config.getOptionalValue("matchoracle.forecast.cloud-provider", String.class).orElse("anthropic"));
         Optional<ChatModel> cloud = cloudEnabled
-                ? Optional.of(CDI.current().select(ChatModel.class, ModelName.Literal.of("cloud")).get())
+                ? Optional.of(CDI.current().select(ChatModel.class, ModelName.Literal.of(provider.modelName)).get())
                 : Optional.empty();
         Optional<ChatModel> local = localEnabled
                 ? Optional.of(CDI.current().select(ChatModel.class).get())
                 : Optional.empty();
         return new FallbackChatModel(cloud,
-                config.getValue("quarkus.langchain4j.anthropic.cloud.chat-model.model-name", String.class),
+                config.getValue(provider.modelNameProperty, String.class),
                 local,
                 config.getValue("quarkus.langchain4j.ollama.chat-model.model-name", String.class),
                 CDI.current().select(ModelUsage.class).get());
+    }
+
+    /**
+     * The hosted model to try first. Both named models are always built (a named model's provider is
+     * fixed at build time); this runtime choice only decides which of them is asked.
+     */
+    enum CloudProvider {
+        ANTHROPIC("cloud", "quarkus.langchain4j.anthropic.cloud.chat-model.model-name"),
+        OPENAI("compatible", "quarkus.langchain4j.openai.compatible.chat-model.model-name");
+
+        final String modelName;
+        final String modelNameProperty;
+
+        CloudProvider(String modelName, String modelNameProperty) {
+            this.modelName = modelName;
+            this.modelNameProperty = modelNameProperty;
+        }
+
+        static CloudProvider of(String value) {
+            try {
+                return valueOf(value.strip().toUpperCase(Locale.ROOT));
+            } catch (IllegalArgumentException e) {
+                throw new IllegalStateException("matchoracle.forecast.cloud-provider must be 'anthropic' or 'openai', was '" + value + "'", e);
+            }
+        }
     }
 
     @Override
