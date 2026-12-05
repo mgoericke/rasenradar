@@ -90,13 +90,13 @@ public class SearchPages {
     private List<Hit> build(Instant now) {
         List<Hit> clubs = new ArrayList<>();
         List<Hit> scorers = new ArrayList<>();
-        Map<String, String> crests = new HashMap<>();
+        Map<String, MatchdayPageModels.Crest> crests = new HashMap<>();
         for (League l : LEAGUES) {
             String shortcut = l.sourceShortcut();
             String leagueName = MatchdayPageModels.leagueName(l);
             Matchday.latestSeason(l).ifPresent(season -> {
                 for (Team t : Team.findInLeagueSeason(l, season)) {
-                    String crest = MatchdayPageModels.crestLink(t);
+                    MatchdayPageModels.Crest crest = MatchdayPageModels.crest(t);
                     crests.put(t.name, crest);
                     clubs.add(Hit.of("Verein", t.name, leagueName + " · Vereinsseite",
                             MatchdayPageModels.teamLink(t, shortcut), crest, t.name, nullToEmpty(t.shortName)));
@@ -122,7 +122,7 @@ public class SearchPages {
                     String when = MatchdayPageModels.dayLabel(m.kickoff) + ", " + MatchdayPageModels.time(m.kickoff) + " Uhr";
                     String score = m.fullTimeScore == null ? "" : " · " + m.fullTimeScore.home + ":" + m.fullTimeScore.away;
                     return Hit.of("Spiel", m.homeTeam.shortName + " – " + m.awayTeam.shortName, when + score,
-                            "/" + shortcut + "/matches/" + m.id, MatchdayPageModels.crestLink(m.homeTeam),
+                            "/" + shortcut + "/matches/" + m.id, MatchdayPageModels.crest(m.homeTeam),
                             m.homeTeam.name, nullToEmpty(m.homeTeam.shortName), m.awayTeam.name, nullToEmpty(m.awayTeam.shortName));
                 }).toList();
         List<Hit> all = new ArrayList<>(clubs);

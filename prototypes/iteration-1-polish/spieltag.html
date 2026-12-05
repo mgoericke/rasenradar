@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dummy · Spieltag + Tabelle</title>
+  <meta name="description" content="Ergebnisse und Tabelle zum 12. Spieltag der 1. Bundesliga 2026/27 – dazu eine KI-Vorschau je Begegnung.">
+  <meta property="og:site_name" content="Rasen-Radar">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="12. Spieltag – 1. Bundesliga">
+  <meta property="og:description" content="Ergebnisse und Tabelle zum 12. Spieltag der 1. Bundesliga 2026/27 – dazu eine KI-Vorschau je Begegnung.">
+  <meta property="og:url" content="https://rasen-radar.de/bl1">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="12. Spieltag – 1. Bundesliga">
+  <meta name="twitter:description" content="Ergebnisse und Tabelle zum 12. Spieltag der 1. Bundesliga 2026/27 – dazu eine KI-Vorschau je Begegnung.">
+  <meta name="theme-color" content="#1C5530">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Rasen-Radar">
+  <script>document.documentElement.classList.add('js'); document.addEventListener('error', function (e) { var t = e.target; if (t.classList && t.classList.contains('crest')) t.classList.add('is-broken'); }, true); try { var t = localStorage.getItem('rr-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} try { if (localStorage.getItem('rr-view') === 'kompakt') document.documentElement.classList.add('rr-compact'); } catch (e) {} try { if (localStorage.getItem('rr-sort') === 'spannung') document.documentElement.classList.add('rr-by-tension'); } catch (e) {}</script>
+  <link rel="stylesheet" href="http://localhost:8080/app.css">
+<link rel="stylesheet" href="prototype.css">
+<link rel="stylesheet" href="dummy.css">
+  <script>window.rrClubCss = function (id) { var s = '[data-clubs~="' + id + '"]'; return 'a' + s + ', li:has(> a' + s + '), tr' + s + ' > td { background: var(--zone) !important; } a' + s + ', tr' + s + ' > td:first-child { box-shadow: inset 3px 0 0 var(--ink); } a' + s + ' .team-name, tr' + s + ' .team { font-weight: 700; } .my-club-only[data-my-club-row="' + id + '"] { display: list-item; }'; }; try { var c = JSON.parse(localStorage.getItem('rr-club') || 'null'); if (c && /^\d+$/.test(String(c.id))) { var st = document.createElement('style'); st.id = 'rr-club-style'; st.textContent = window.rrClubCss(c.id); document.head.appendChild(st); } } catch (e) {}</script>
+  <script>window.rrHiddenCss = function (keys) { return keys.filter(function (k) { return /^[a-z0-9-]+$/.test(k); }).map(function (k) { return '[data-section="' + k + '"], [data-section-toc="' + k + '"]'; }).join(', ') + ' { display: none !important; }'; }; try { var h = JSON.parse(localStorage.getItem('rr-hidden') || '[]'); if (Array.isArray(h) && h.length) { var hs = document.createElement('style'); hs.id = 'rr-hidden-style'; hs.textContent = window.rrHiddenCss(h); document.head.appendChild(hs); } } catch (e) {}</script>
+  </head>
+<body hx-boost="true">
+  <header class="topnav">
+    <nav class="topnav-inner" aria-label="Hauptnavigation">
+      <a class="brand" href="/">Rasen-Radar <span class="tagline">mit KI-Vorschau</span></a>
+      <ul class="nav-links">
+        <li><a class="nav-link is-active" href="/bl1" aria-current="page"><span class="badge">1</span>1. Bundesliga</a></li>
+        <li><a class="nav-link " href="/bl2" ><span class="badge">2</span>2. Bundesliga</a></li>
+        <li><a class="nav-link " href="/dfb" ><span class="badge">DFB</span>DFB-Pokal</a></li>
+        <li><a class="nav-link " href="/nla" ><span class="badge">NL</span>Nations League</a></li>
+        <li><a class="nav-link " href="/ucl" ><span class="badge">CL</span>Champions League</a></li>
+      </ul>
+      <form class="site-search" action="/suche" method="get" role="search">
+        <svg class="site-search-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="site-search-q" type="search" name="q" placeholder="Suchen" autocomplete="off" aria-label="Verein, Spiel oder Torjäger suchen"
+                 hx-target="#site-search-hits"  hx-sync="this:replace">
+        <kbd aria-hidden="true">/</kbd>
+        <div id="site-search-hits" class="site-search-hits" aria-live="polite"></div>
+      </form>
+      <a class="my-club-link" href="/mein-verein" data-my-club-link title="Mein Verein wählen">Mein Verein</a>
+      <details class="theme-menu">
+        <summary aria-label="Darstellung" title="Darstellung"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></summary>
+        <div class="theme-options">
+          <button type="button" data-theme-choice="system">Wie System</button>
+          <button type="button" data-theme-choice="light">Hell</button>
+          <button type="button" data-theme-choice="dark">Dunkel</button>
+        </div>
+      </details>
+    </nav>
+  </header>
+  <nav class="area-tabs" aria-label="Bereiche">
+    <a href="/bl1" data-area="spieltag">Spieltag</a>
+    <a href="/bl1/saison" data-area="saison">Saison</a>
+    <a href="/trefferbilanz" data-area="bilanz">KI-Bilanz</a>
+  </nav>
+  <main class="page">
+
+<section class="matchday">
+  <div class="matchday-head">
+    <h1 class="matchday-title"><span class="number">12.</span> Spieltag</h1>
+    <p class="matchday-season">1. Bundesliga 2026/27 · 4.–6. Dezember</p>
+    <p class="matchday-actions">
+      <a class="link-button ai" href="/bl1/2026/12/forecasts">KI-Vorschau zum Spieltag</a>
+      <a class="link-button" href="/bl1/torschuetzen">Torschützenliste</a>
+      <a class="link-button" href="/bl1/saison">Saison in Zahlen</a>
+      <button type="button" class="link-button print-button" data-print>Spieltag drucken</button>
+      <button type="button" class="link-button" data-sofa-open hidden>Sofa-Modus</button>
+      <button type="button" class="link-button" data-replay-open="/bl1/konferenz" hidden>Konferenz nachspielen</button>
+    </p>
+    <div class="md-toolbar">
+      <nav class="pager" aria-label="Spieltag wechseln">
+        <a href="/bl1/2026/11" rel="prev">‹<span class="pager-word">Vorheriger</span></a>
+        <a href="/bl1/2026/13" rel="next"><span class="pager-word">Nächster</span>›</a>
+      </nav>
+      <p class="seg view-choice" role="group" aria-label="Darstellung der Spiele">
+        <button type="button" data-view-choice="liste" aria-pressed="true">Liste</button><button type="button" data-view-choice="kompakt" aria-pressed="false">Kompakt</button>
+      </p>
+      <p class="seg sort-choice" role="group" aria-label="Reihenfolge der Spiele" hidden>
+        <button type="button" data-sort-choice="tag" aria-pressed="true">Nach Tag</button><button type="button" data-sort-choice="spannung" aria-pressed="false">Spannendste zuerst</button>
+      </p>
+    </div>
+  </div>
+
+  <div class="watched" data-watch-block hidden>
+    <h2 class="day">Beobachtet</h2>
+    <ol class="fixtures"></ol>
+  </div>
+  <p class="tension-note">Spannendste zuerst: Die Spannung offener Spiele ergibt sich aus Tabellenplatz, Punkteabstand und Form der letzten fünf Spiele beider Mannschaften – ohne KI. Begonnene und beendete Spiele folgen danach.</p>
+  <div data-watch-root data-watch-over="false" data-tension-sort data-places="16:1,2:2,7:3,13:4,3:5,10:6,14:7,9:8,11:9,20:10,8:11,19:12,21:13,5:14,22:15,23:16,12:17,1:18">
+  <h2 class="day">Freitag, 4. Dezember</h2>
+  <ol class="fixtures">
+    <li data-watch="712" style="--t-order: 3">
+      <a class="fixture" href="/bl1/matches/712" data-clubs="16 21">
+        <span class="time"><span class="watch-day">Fr. </span>20:30</span>
+        <span class="home">
+          <span class="team-name full">FC Bayern München</span><span class="team-name short">Bayern</span>
+<img class="crest" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+        </span>
+<span class="score is-played is-provisional" data-match="712">1:0</span>
+        <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          <span class="team-name full">SC Paderborn 07</span><span class="team-name short">Paderborn</span>
+        </span>
+        <span class="half"><span class="ht-score">(1:0)</span><span class="print-note"> vorläufig</span><span id="forecast-marker-712" class="forecast-marker is-empty"></span></span>
+      </a>
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 11&#39; 1:0"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H11.6 V7.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">11&#39;</span> 1:0 M. Olise</li></ol>
+</details>
+      
+      
+      
+      
+      
+    </li>
+  </ol>
+  <h2 class="day">Samstag, 5. Dezember</h2>
+  <ol class="fixtures">
+    <li data-watch="713" style="--t-order: 4">
+      <a class="fixture" href="/bl1/matches/713" data-clubs="3 11">
+        <span class="time"><span class="watch-day">Sa. </span>15:30</span>
+        <span class="home">
+          <span class="team-name full">RB Leipzig</span><span class="team-name short">Leipzig</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+        </span>
+<span class="score is-played is-provisional" data-match="713">1:3</span>
+        <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          <span class="team-name full">1. FSV Mainz 05</span><span class="team-name short">Mainz</span>
+        </span>
+        <span class="half"><span class="ht-score">(1:1)</span><span class="print-note"> vorläufig</span><span id="forecast-marker-713" class="forecast-marker is-empty"></span></span>
+      </a>
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 2&#39; 0:1, 10&#39; 1:1, 82&#39; 1:2, 85&#39; 1:3"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H2.1 V17.0 H10.5 V12.0 H86.3 V17.0 H89.5 V22.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">2&#39;</span> 0:1 P. Tietz</li><li><span class="min">10&#39;</span> 1:1 R. Reitz</li><li><span class="min">82&#39;</span> 1:2 Lee Jae-sung</li><li><span class="min">85&#39;</span> 1:3 M. Finkgräfe <span class="muted">(Eigentor)</span></li></ol>
+</details>
+      
+      
+      
+      
+      
+    </li>
+    <li data-watch="714" style="--t-order: 5">
+      <a class="fixture" href="/bl1/matches/714" data-clubs="2 1">
+        <span class="time"><span class="watch-day">Sa. </span>15:30</span>
+        <span class="home">
+          <span class="team-name full">Bayer 04 Leverkusen</span><span class="team-name short">Leverkusen</span>
+<img class="crest" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+        </span>
+<span class="score is-played is-provisional" data-match="714">3:1</span>
+        <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+          <span class="team-name full">Borussia Mönchengladbach</span><span class="team-name short">Gladbach</span>
+        </span>
+        <span class="half"><span class="ht-score">(0:1)</span><span class="print-note"> vorläufig</span><span id="forecast-marker-714" class="forecast-marker is-empty"></span></span>
+      </a>
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 4&#39; 0:1, 80&#39; 1:1, 89&#39; 2:1, 96&#39; 3:1"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H4.2 V17.0 H84.2 V12.0 H93.7 V7.0 H100.0 V2.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">4&#39;</span> 0:1 W. Mohya</li><li><span class="min">80&#39;</span> 1:1 P. Schick</li><li><span class="min">89&#39;</span> 2:1 P. Schick</li><li><span class="min">96&#39;</span> 3:1 P. Schick <span class="muted">(Elfmeter)</span></li></ol>
+</details>
+      
+      
+      
+      
+      
+    </li>
+    <li data-watch="715" style="--t-order: 6">
+      <a class="fixture" href="/bl1/matches/715" data-clubs="7 5">
+        <span class="time"><span class="watch-day">Sa. </span>15:30</span>
+        <span class="home">
+          <span class="team-name full">SC Freiburg</span><span class="team-name short">Freiburg</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+        </span>
+<span class="score is-played is-provisional" data-match="715">1:1</span>
+        <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+          <span class="team-name full">TSG Hoffenheim</span><span class="team-name short">Hoffenheim</span>
+        </span>
+        <span class="half"><span class="ht-score">(1:1)</span><span class="print-note"> vorläufig</span><span id="forecast-marker-715" class="forecast-marker is-empty"></span></span>
+      </a>
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 26&#39; 1:0, 37&#39; 1:1"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H27.4 V7.0 H38.9 V12.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">26&#39;</span> 1:0 V. Grifo</li><li><span class="min">37&#39;</span> 1:1 A. Daghim</li></ol>
+</details>
+      
+      
+      
+      
+      
+    </li>
+    <li data-watch="717" style="--t-order: 7">
+      <a class="fixture" href="/bl1/matches/717" data-clubs="9 19">
+        <span class="time"><span class="watch-day">Sa. </span>15:30</span>
+        <span class="home">
+          <span class="team-name full">FC Augsburg</span><span class="team-name short">Augsburg</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+        </span>
+<span class="score is-played is-provisional" data-match="717">2:0</span>
+        <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          <span class="team-name full">1. FC Köln</span><span class="team-name short">Köln</span>
+        </span>
+        <span class="half"><span class="ht-score">(0:0)</span><span class="print-note"> vorläufig</span><span id="forecast-marker-717" class="forecast-marker is-empty"></span></span>
+      </a>
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 75&#39; 1:0, 91&#39; 2:0"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H78.9 V7.0 H95.8 V2.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">75&#39;</span> 1:0 B. Sosa <span class="muted">(Eigentor)</span></li><li><span class="min">91&#39;</span> 2:0 J. Simpson-Pusey</li></ol>
+</details>
+      
+      
+      
+      
+      
+    </li>
+    <li data-watch="718" style="--t-order: 8">
+      <a class="fixture" href="/bl1/matches/718" data-clubs="12 20">
+        <span class="time"><span class="watch-day">Sa. </span>15:30</span>
+        <span class="home">
+          <span class="team-name full">1. FC Union Berlin</span><span class="team-name short">Union Berlin</span>
+<img class="crest" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+        </span>
+<span class="score is-played is-provisional" data-match="718">1:2</span>
+        <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          <span class="team-name full">Hamburger SV</span><span class="team-name short">HSV</span>
+        </span>
+        <span class="half"><span class="ht-score">(1:1)</span><span class="print-note"> vorläufig</span><span id="forecast-marker-718" class="forecast-marker is-empty"></span></span>
+      </a>
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 17&#39; 0:1, 20&#39; 1:1, 92&#39; 1:2"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H17.9 V17.0 H21.1 V12.0 H96.8 V17.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">17&#39;</span> 0:1 Fábio Vieira <span class="muted">(Elfmeter)</span></li><li><span class="min">20&#39;</span> 1:1 A. Ilic</li><li><span class="min">92&#39;</span> 1:2 N. Capaldo</li></ol>
+</details>
+      
+      
+      
+      
+      
+    </li>
+    <li data-watch="716" style="--t-order: 9">
+      <a class="fixture" href="/bl1/matches/716" data-clubs="14 10">
+        <span class="time"><span class="watch-day">Sa. </span>18:30</span>
+        <span class="home">
+          <span class="team-name full">Eintracht Frankfurt</span><span class="team-name short">Frankfurt</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+        </span>
+<span class="score is-played is-provisional" data-match="716">2:1</span>
+        <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          <span class="team-name full">SV Werder Bremen</span><span class="team-name short">Bremen</span>
+        </span>
+        <span class="half"><span class="ht-score">(1:1)</span><span class="print-note"> vorläufig</span><span id="forecast-marker-716" class="forecast-marker is-empty"></span></span>
+      </a>
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 20&#39; 0:1, 29&#39; 1:1, 64&#39; 2:1"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H21.1 V17.0 H30.5 V12.0 H67.4 V7.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">20&#39;</span> 0:1 M.Schmetgens</li><li><span class="min">29&#39;</span> 1:1 Friend <span class="muted">(Eigentor)</span></li><li><span class="min">64&#39;</span> 2:1 F. Chaïbi</li></ol>
+</details>
+      
+      
+      
+      
+      
+    </li>
+  </ol>
+  <h2 class="day">Sonntag, 6. Dezember</h2>
+  <ol class="fixtures">
+    <li data-watch="719" style="--t-order: 2" data-good-for="23 13" data-home-name="S04" data-away-name="Dortmund">
+      <a class="fixture" href="/bl1/matches/719" data-clubs="23 13">
+        <span class="time"><span class="watch-day">So. </span>15:30</span>
+        <span class="home">
+          <span class="team-name full">FC Schalke 04</span><span class="team-name short">S04</span>
+<img class="crest" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+        </span>
+<span class="score" data-match="719" data-teams="S04 – Dortmund">–:–</span>
+        <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+          <span class="team-name full">Borussia Dortmund</span><span class="team-name short">Dortmund</span>
+        </span>
+        <span class="half"><span id="forecast-marker-719" class="forecast-marker is-empty"></span></span>
+      </a>
+      <p class="tension"><span class="tension-steps" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></span><span class="tension-label">Spannung</span><span class="sr-only"> 1 von 5</span></p>
+      <p class="fixture-weather-line"><span id="weather-719" class="fixture-weather"></span></p>
+      
+      <p class="good-for" hidden></p>
+      <button type="button" class="star" data-star="719" aria-pressed="false" aria-label="S04 – Dortmund beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    </li>
+    <li data-watch="720" style="--t-order: 1" data-good-for="22 8" data-home-name="Elversberg" data-away-name="Stuttgart">
+      <a class="fixture" href="/bl1/matches/720" data-clubs="22 8">
+        <span class="time"><span class="watch-day">So. </span>17:30</span>
+        <span class="home">
+          <span class="team-name full">SV 07 Elversberg</span><span class="team-name short">Elversberg</span>
+<img class="crest" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+        </span>
+<span class="score" data-match="720" data-teams="Elversberg – Stuttgart">–:–</span>
+        <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+          <span class="team-name full">VfB Stuttgart</span><span class="team-name short">Stuttgart</span>
+        </span>
+        <span class="half"><span id="forecast-marker-720" class="forecast-marker is-empty"></span></span>
+      </a>
+      <p class="tension"><span class="tension-steps" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span><span class="tension-label">Spannung</span><span class="sr-only"> 3 von 5</span></p>
+      <p class="fixture-weather-line"><span id="weather-720" class="fixture-weather"></span></p>
+      <p class="stakes"><span class="muted">Es geht um:</span> Ein Sieg brächte Elversberg auf Platz 8, Stuttgart auf Platz 7</p>
+      <p class="good-for" hidden></p>
+      <button type="button" class="star" data-star="720" aria-pressed="false" aria-label="Elversberg – Stuttgart beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    </li>
+  </ol>
+  </div>
+  <p class="lead-legend">Die Linie unter einem Ergebnis ist der Spielverlauf: nach oben bei einem Tor der Heimmannschaft, nach unten bei einem Tor der Gäste, der senkrechte Strich ist die Halbzeit. Antippen zeigt die Tore.</p>
+  <div   ></div>
+</section>
+
+<aside class="standings" data-section="spieltag-tabelle" data-section-label="Tabelle">
+  <div class="table-total">
+  <h2>Tabelle <span class="muted">nach dem 12. Spieltag</span></h2>
+  <input class="table-proj-input sr-only" type="radio" name="table-proj" id="table-proj-now" checked>
+  <input class="table-proj-input sr-only" type="radio" name="table-proj" id="table-proj-ki">
+  <div class="seg table-proj-switch" role="group" aria-label="Tabelle annehmen">
+    <label for="table-proj-now">Jetzt</label><label for="table-proj-ki">Nach KI-Vorschau</label>
+  </div>
+  <div class="table-projection" aria-live="polite"  ><p class="note">Lädt …</p></div>
+  <input class="table-split-input sr-only" type="radio" name="table-split" id="table-split-gesamt" checked>
+  <input class="table-split-input sr-only" type="radio" name="table-split" id="table-split-heim"><input class="table-split-input sr-only" type="radio" name="table-split" id="table-split-auswaerts"><input class="table-split-input sr-only" type="radio" name="table-split" id="table-split-letzte-5"><input class="table-split-input sr-only" type="radio" name="table-split" id="table-split-halbzeit">
+  <div class="seg table-split-switch" role="group" aria-label="Gezählte Spiele">
+    <label for="table-split-gesamt">Gesamt</label><label for="table-split-heim">Heim</label><label for="table-split-auswaerts">Auswärts</label><label for="table-split-letzte-5">Letzte 5</label><label for="table-split-halbzeit">Halbzeit</label>
+  </div>
+  <div class="table-split table-split-heim">
+    <table>
+      <thead><tr><th class="pos">#</th><th class="team">Mannschaft</th><th>Sp.</th><th class="wdl">S</th><th class="wdl">U</th><th class="wdl">N</th><th class="goals-for">Tore</th><th>Diff.</th><th>Pkt.</th></tr></thead>
+      <tbody>
+        <tr data-clubs="3">
+          <td class="pos">1</td>
+          <td class="team"><a href="/bl1/teams/3"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+ <span class="name-long">RB Leipzig</span><span class="name-short">Leipzig</span></a></td>
+          <td>5</td><td class="wdl">5</td><td class="wdl">0</td><td class="wdl">0</td>
+          <td class="goals-for">23:2</td><td>+21</td><td class="points">15</td>
+        </tr>
+        <tr data-clubs="10">
+          <td class="pos">2</td>
+          <td class="team"><a href="/bl1/teams/10"><img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SV Werder Bremen</span><span class="name-short">Bremen</span></a></td>
+          <td>6</td><td class="wdl">4</td><td class="wdl">2</td><td class="wdl">0</td>
+          <td class="goals-for">17:8</td><td>+9</td><td class="points">14</td>
+        </tr>
+        <tr data-clubs="7">
+          <td class="pos">3</td>
+          <td class="team"><a href="/bl1/teams/7"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+ <span class="name-long">SC Freiburg</span><span class="name-short">Freiburg</span></a></td>
+          <td>6</td><td class="wdl">4</td><td class="wdl">1</td><td class="wdl">1</td>
+          <td class="goals-for">16:7</td><td>+9</td><td class="points">13</td>
+        </tr>
+        <tr data-clubs="13">
+          <td class="pos">4</td>
+          <td class="team"><a href="/bl1/teams/13"><img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Borussia Dortmund</span><span class="name-short">Dortmund</span></a></td>
+          <td>6</td><td class="wdl">4</td><td class="wdl">1</td><td class="wdl">1</td>
+          <td class="goals-for">11:5</td><td>+6</td><td class="points">13</td>
+        </tr>
+        <tr data-clubs="2">
+          <td class="pos">5</td>
+          <td class="team"><a href="/bl1/teams/2"><img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Bayer 04 Leverkusen</span><span class="name-short">Leverkusen</span></a></td>
+          <td>5</td><td class="wdl">4</td><td class="wdl">0</td><td class="wdl">1</td>
+          <td class="goals-for">14:5</td><td>+9</td><td class="points">12</td>
+        </tr>
+        <tr data-clubs="16">
+          <td class="pos">6</td>
+          <td class="team"><a href="/bl1/teams/16"><img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">FC Bayern München</span><span class="name-short">Bayern</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">2</td><td class="wdl">0</td>
+          <td class="goals-for">21:5</td><td>+16</td><td class="points">11</td>
+        </tr>
+        <tr data-clubs="19">
+          <td class="pos">7</td>
+          <td class="team"><a href="/bl1/teams/19"><img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FC Köln</span><span class="name-short">Köln</span></a></td>
+          <td>6</td><td class="wdl">3</td><td class="wdl">2</td><td class="wdl">1</td>
+          <td class="goals-for">12:6</td><td>+6</td><td class="points">11</td>
+        </tr>
+        <tr data-clubs="21">
+          <td class="pos">8</td>
+          <td class="team"><a href="/bl1/teams/21"><img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SC Paderborn 07</span><span class="name-short">Paderborn</span></a></td>
+          <td>6</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">2</td>
+          <td class="goals-for">14:7</td><td>+7</td><td class="points">10</td>
+        </tr>
+        <tr data-clubs="14">
+          <td class="pos">9</td>
+          <td class="team"><a href="/bl1/teams/14"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+ <span class="name-long">Eintracht Frankfurt</span><span class="name-short">Frankfurt</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">1</td>
+          <td class="goals-for">8:7</td><td>+1</td><td class="points">10</td>
+        </tr>
+        <tr data-clubs="20">
+          <td class="pos">10</td>
+          <td class="team"><a href="/bl1/teams/20"><img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Hamburger SV</span><span class="name-short">HSV</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">1</td>
+          <td class="goals-for">6:7</td><td>-1</td><td class="points">10</td>
+        </tr>
+        <tr data-clubs="9">
+          <td class="pos">11</td>
+          <td class="team"><a href="/bl1/teams/9"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+ <span class="name-long">FC Augsburg</span><span class="name-short">Augsburg</span></a></td>
+          <td>6</td><td class="wdl">2</td><td class="wdl">3</td><td class="wdl">1</td>
+          <td class="goals-for">12:8</td><td>+4</td><td class="points">9</td>
+        </tr>
+        <tr data-clubs="22">
+          <td class="pos">12</td>
+          <td class="team"><a href="/bl1/teams/22"><img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SV 07 Elversberg</span><span class="name-short">Elversberg</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">0</td><td class="wdl">2</td>
+          <td class="goals-for">12:9</td><td>+3</td><td class="points">9</td>
+        </tr>
+        <tr data-clubs="5">
+          <td class="pos">13</td>
+          <td class="team"><a href="/bl1/teams/5"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+ <span class="name-long">TSG Hoffenheim</span><span class="name-short">Hoffenheim</span></a></td>
+          <td>6</td><td class="wdl">3</td><td class="wdl">0</td><td class="wdl">3</td>
+          <td class="goals-for">11:12</td><td>-1</td><td class="points">9</td>
+        </tr>
+        <tr data-clubs="8">
+          <td class="pos">14</td>
+          <td class="team"><a href="/bl1/teams/8"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+ <span class="name-long">VfB Stuttgart</span><span class="name-short">Stuttgart</span></a></td>
+          <td>5</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">2</td>
+          <td class="goals-for">9:7</td><td>+2</td><td class="points">7</td>
+        </tr>
+        <tr data-clubs="12">
+          <td class="pos">15</td>
+          <td class="team"><a href="/bl1/teams/12"><img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FC Union Berlin</span><span class="name-short">Union Berlin</span></a></td>
+          <td>6</td><td class="wdl">1</td><td class="wdl">3</td><td class="wdl">2</td>
+          <td class="goals-for">7:12</td><td>-5</td><td class="points">6</td>
+        </tr>
+        <tr data-clubs="11">
+          <td class="pos">16</td>
+          <td class="team"><a href="/bl1/teams/11"><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FSV Mainz 05</span><span class="name-short">Mainz</span></a></td>
+          <td>6</td><td class="wdl">1</td><td class="wdl">1</td><td class="wdl">4</td>
+          <td class="goals-for">9:13</td><td>-4</td><td class="points">4</td>
+        </tr>
+        <tr data-clubs="23">
+          <td class="pos">17</td>
+          <td class="team"><a href="/bl1/teams/23"><img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">FC Schalke 04</span><span class="name-short">S04</span></a></td>
+          <td>5</td><td class="wdl">0</td><td class="wdl">3</td><td class="wdl">2</td>
+          <td class="goals-for">0:3</td><td>-3</td><td class="points">3</td>
+        </tr>
+        <tr data-clubs="1">
+          <td class="pos">18</td>
+          <td class="team"><a href="/bl1/teams/1"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+ <span class="name-long">Borussia Mönchengladbach</span><span class="name-short">Gladbach</span></a></td>
+          <td>5</td><td class="wdl">0</td><td class="wdl">1</td><td class="wdl">4</td>
+          <td class="goals-for">7:11</td><td>-4</td><td class="points">1</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Gezählt sind nur die Heimspiele jeder Mannschaft. Vorläufige Ergebnisse zählen nicht mit.</p>
+  </div>
+  <div class="table-split table-split-auswaerts">
+    <table>
+      <thead><tr><th class="pos">#</th><th class="team">Mannschaft</th><th>Sp.</th><th class="wdl">S</th><th class="wdl">U</th><th class="wdl">N</th><th class="goals-for">Tore</th><th>Diff.</th><th>Pkt.</th></tr></thead>
+      <tbody>
+        <tr data-clubs="16">
+          <td class="pos">1</td>
+          <td class="team"><a href="/bl1/teams/16"><img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">FC Bayern München</span><span class="name-short">Bayern</span></a></td>
+          <td>6</td><td class="wdl">3</td><td class="wdl">3</td><td class="wdl">0</td>
+          <td class="goals-for">9:5</td><td>+4</td><td class="points">12</td>
+        </tr>
+        <tr data-clubs="13">
+          <td class="pos">2</td>
+          <td class="team"><a href="/bl1/teams/13"><img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Borussia Dortmund</span><span class="name-short">Dortmund</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">2</td><td class="wdl">0</td>
+          <td class="goals-for">7:4</td><td>+3</td><td class="points">11</td>
+        </tr>
+        <tr data-clubs="7">
+          <td class="pos">3</td>
+          <td class="team"><a href="/bl1/teams/7"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+ <span class="name-long">SC Freiburg</span><span class="name-short">Freiburg</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">1</td>
+          <td class="goals-for">7:5</td><td>+2</td><td class="points">10</td>
+        </tr>
+        <tr data-clubs="2">
+          <td class="pos">4</td>
+          <td class="team"><a href="/bl1/teams/2"><img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Bayer 04 Leverkusen</span><span class="name-short">Leverkusen</span></a></td>
+          <td>6</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">2</td>
+          <td class="goals-for">12:13</td><td>-1</td><td class="points">10</td>
+        </tr>
+        <tr data-clubs="11">
+          <td class="pos">5</td>
+          <td class="team"><a href="/bl1/teams/11"><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FSV Mainz 05</span><span class="name-short">Mainz</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">0</td><td class="wdl">2</td>
+          <td class="goals-for">12:10</td><td>+2</td><td class="points">9</td>
+        </tr>
+        <tr data-clubs="8">
+          <td class="pos">6</td>
+          <td class="team"><a href="/bl1/teams/8"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+ <span class="name-long">VfB Stuttgart</span><span class="name-short">Stuttgart</span></a></td>
+          <td>6</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">3</td>
+          <td class="goals-for">8:10</td><td>-2</td><td class="points">7</td>
+        </tr>
+        <tr data-clubs="3">
+          <td class="pos">7</td>
+          <td class="team"><a href="/bl1/teams/3"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+ <span class="name-long">RB Leipzig</span><span class="name-short">Leipzig</span></a></td>
+          <td>6</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">3</td>
+          <td class="goals-for">11:14</td><td>-3</td><td class="points">7</td>
+        </tr>
+        <tr data-clubs="9">
+          <td class="pos">8</td>
+          <td class="team"><a href="/bl1/teams/9"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+ <span class="name-long">FC Augsburg</span><span class="name-short">Augsburg</span></a></td>
+          <td>5</td><td class="wdl">2</td><td class="wdl">0</td><td class="wdl">3</td>
+          <td class="goals-for">15:13</td><td>+2</td><td class="points">6</td>
+        </tr>
+        <tr data-clubs="14">
+          <td class="pos">9</td>
+          <td class="team"><a href="/bl1/teams/14"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+ <span class="name-long">Eintracht Frankfurt</span><span class="name-short">Frankfurt</span></a></td>
+          <td>6</td><td class="wdl">1</td><td class="wdl">3</td><td class="wdl">2</td>
+          <td class="goals-for">10:15</td><td>-5</td><td class="points">6</td>
+        </tr>
+        <tr data-clubs="10">
+          <td class="pos">10</td>
+          <td class="team"><a href="/bl1/teams/10"><img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SV Werder Bremen</span><span class="name-short">Bremen</span></a></td>
+          <td>5</td><td class="wdl">1</td><td class="wdl">2</td><td class="wdl">2</td>
+          <td class="goals-for">7:10</td><td>-3</td><td class="points">5</td>
+        </tr>
+        <tr data-clubs="1">
+          <td class="pos">11</td>
+          <td class="team"><a href="/bl1/teams/1"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+ <span class="name-long">Borussia Mönchengladbach</span><span class="name-short">Gladbach</span></a></td>
+          <td>6</td><td class="wdl">1</td><td class="wdl">1</td><td class="wdl">4</td>
+          <td class="goals-for">8:18</td><td>-10</td><td class="points">4</td>
+        </tr>
+        <tr data-clubs="23">
+          <td class="pos">12</td>
+          <td class="team"><a href="/bl1/teams/23"><img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">FC Schalke 04</span><span class="name-short">S04</span></a></td>
+          <td>6</td><td class="wdl">1</td><td class="wdl">1</td><td class="wdl">4</td>
+          <td class="goals-for">6:16</td><td>-10</td><td class="points">4</td>
+        </tr>
+        <tr data-clubs="22">
+          <td class="pos">13</td>
+          <td class="team"><a href="/bl1/teams/22"><img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SV 07 Elversberg</span><span class="name-short">Elversberg</span></a></td>
+          <td>6</td><td class="wdl">1</td><td class="wdl">1</td><td class="wdl">4</td>
+          <td class="goals-for">5:15</td><td>-10</td><td class="points">4</td>
+        </tr>
+        <tr data-clubs="5">
+          <td class="pos">14</td>
+          <td class="team"><a href="/bl1/teams/5"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+ <span class="name-long">TSG Hoffenheim</span><span class="name-short">Hoffenheim</span></a></td>
+          <td>5</td><td class="wdl">1</td><td class="wdl">0</td><td class="wdl">4</td>
+          <td class="goals-for">5:10</td><td>-5</td><td class="points">3</td>
+        </tr>
+        <tr data-clubs="21">
+          <td class="pos">15</td>
+          <td class="team"><a href="/bl1/teams/21"><img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SC Paderborn 07</span><span class="name-short">Paderborn</span></a></td>
+          <td>5</td><td class="wdl">0</td><td class="wdl">3</td><td class="wdl">2</td>
+          <td class="goals-for">2:9</td><td>-7</td><td class="points">3</td>
+        </tr>
+        <tr data-clubs="20">
+          <td class="pos">16</td>
+          <td class="team"><a href="/bl1/teams/20"><img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Hamburger SV</span><span class="name-short">HSV</span></a></td>
+          <td>6</td><td class="wdl">1</td><td class="wdl">0</td><td class="wdl">5</td>
+          <td class="goals-for">4:17</td><td>-13</td><td class="points">3</td>
+        </tr>
+        <tr data-clubs="19">
+          <td class="pos">17</td>
+          <td class="team"><a href="/bl1/teams/19"><img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FC Köln</span><span class="name-short">Köln</span></a></td>
+          <td>5</td><td class="wdl">0</td><td class="wdl">2</td><td class="wdl">3</td>
+          <td class="goals-for">4:9</td><td>-5</td><td class="points">2</td>
+        </tr>
+        <tr data-clubs="12">
+          <td class="pos">18</td>
+          <td class="team"><a href="/bl1/teams/12"><img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FC Union Berlin</span><span class="name-short">Union Berlin</span></a></td>
+          <td>5</td><td class="wdl">0</td><td class="wdl">1</td><td class="wdl">4</td>
+          <td class="goals-for">2:16</td><td>-14</td><td class="points">1</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Gezählt sind nur die Auswärtsspiele jeder Mannschaft. Vorläufige Ergebnisse zählen nicht mit.</p>
+  </div>
+  <div class="table-split table-split-letzte-5">
+    <table>
+      <thead><tr><th class="pos">#</th><th class="team">Mannschaft</th><th>Sp.</th><th class="wdl">S</th><th class="wdl">U</th><th class="wdl">N</th><th class="goals-for">Tore</th><th>Diff.</th><th>Pkt.</th></tr></thead>
+      <tbody>
+        <tr data-clubs="3">
+          <td class="pos">1</td>
+          <td class="team"><a href="/bl1/teams/3"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+ <span class="name-long">RB Leipzig</span><span class="name-short">Leipzig</span></a></td>
+          <td>5</td><td class="wdl">4</td><td class="wdl">1</td><td class="wdl">0</td>
+          <td class="goals-for">18:5</td><td>+13</td><td class="points">13</td>
+        </tr>
+        <tr data-clubs="10">
+          <td class="pos">2</td>
+          <td class="team"><a href="/bl1/teams/10"><img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SV Werder Bremen</span><span class="name-short">Bremen</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">1</td>
+          <td class="goals-for">12:6</td><td>+6</td><td class="points">10</td>
+        </tr>
+        <tr data-clubs="7">
+          <td class="pos">3</td>
+          <td class="team"><a href="/bl1/teams/7"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+ <span class="name-long">SC Freiburg</span><span class="name-short">Freiburg</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">1</td>
+          <td class="goals-for">8:6</td><td>+2</td><td class="points">10</td>
+        </tr>
+        <tr data-clubs="13">
+          <td class="pos">4</td>
+          <td class="team"><a href="/bl1/teams/13"><img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Borussia Dortmund</span><span class="name-short">Dortmund</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">1</td><td class="wdl">1</td>
+          <td class="goals-for">7:5</td><td>+2</td><td class="points">10</td>
+        </tr>
+        <tr data-clubs="16">
+          <td class="pos">5</td>
+          <td class="team"><a href="/bl1/teams/16"><img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">FC Bayern München</span><span class="name-short">Bayern</span></a></td>
+          <td>5</td><td class="wdl">2</td><td class="wdl">3</td><td class="wdl">0</td>
+          <td class="goals-for">8:5</td><td>+3</td><td class="points">9</td>
+        </tr>
+        <tr data-clubs="2">
+          <td class="pos">6</td>
+          <td class="team"><a href="/bl1/teams/2"><img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Bayer 04 Leverkusen</span><span class="name-short">Leverkusen</span></a></td>
+          <td>5</td><td class="wdl">3</td><td class="wdl">0</td><td class="wdl">2</td>
+          <td class="goals-for">10:9</td><td>+1</td><td class="points">9</td>
+        </tr>
+        <tr data-clubs="21">
+          <td class="pos">7</td>
+          <td class="team"><a href="/bl1/teams/21"><img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SC Paderborn 07</span><span class="name-short">Paderborn</span></a></td>
+          <td>5</td><td class="wdl">2</td><td class="wdl">2</td><td class="wdl">1</td>
+          <td class="goals-for">11:7</td><td>+4</td><td class="points">8</td>
+        </tr>
+        <tr data-clubs="8">
+          <td class="pos">8</td>
+          <td class="team"><a href="/bl1/teams/8"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+ <span class="name-long">VfB Stuttgart</span><span class="name-short">Stuttgart</span></a></td>
+          <td>5</td><td class="wdl">2</td><td class="wdl">2</td><td class="wdl">1</td>
+          <td class="goals-for">9:7</td><td>+2</td><td class="points">8</td>
+        </tr>
+        <tr data-clubs="14">
+          <td class="pos">9</td>
+          <td class="team"><a href="/bl1/teams/14"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+ <span class="name-long">Eintracht Frankfurt</span><span class="name-short">Frankfurt</span></a></td>
+          <td>5</td><td class="wdl">2</td><td class="wdl">2</td><td class="wdl">1</td>
+          <td class="goals-for">8:6</td><td>+2</td><td class="points">8</td>
+        </tr>
+        <tr data-clubs="9">
+          <td class="pos">10</td>
+          <td class="team"><a href="/bl1/teams/9"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+ <span class="name-long">FC Augsburg</span><span class="name-short">Augsburg</span></a></td>
+          <td>5</td><td class="wdl">2</td><td class="wdl">1</td><td class="wdl">2</td>
+          <td class="goals-for">11:9</td><td>+2</td><td class="points">7</td>
+        </tr>
+        <tr data-clubs="19">
+          <td class="pos">11</td>
+          <td class="team"><a href="/bl1/teams/19"><img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FC Köln</span><span class="name-short">Köln</span></a></td>
+          <td>5</td><td class="wdl">1</td><td class="wdl">3</td><td class="wdl">1</td>
+          <td class="goals-for">8:4</td><td>+4</td><td class="points">6</td>
+        </tr>
+        <tr data-clubs="5">
+          <td class="pos">12</td>
+          <td class="team"><a href="/bl1/teams/5"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+ <span class="name-long">TSG Hoffenheim</span><span class="name-short">Hoffenheim</span></a></td>
+          <td>5</td><td class="wdl">2</td><td class="wdl">0</td><td class="wdl">3</td>
+          <td class="goals-for">5:8</td><td>-3</td><td class="points">6</td>
+        </tr>
+        <tr data-clubs="1">
+          <td class="pos">13</td>
+          <td class="team"><a href="/bl1/teams/1"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+ <span class="name-long">Borussia Mönchengladbach</span><span class="name-short">Gladbach</span></a></td>
+          <td>5</td><td class="wdl">1</td><td class="wdl">2</td><td class="wdl">2</td>
+          <td class="goals-for">7:9</td><td>-2</td><td class="points">5</td>
+        </tr>
+        <tr data-clubs="20">
+          <td class="pos">14</td>
+          <td class="team"><a href="/bl1/teams/20"><img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Hamburger SV</span><span class="name-short">HSV</span></a></td>
+          <td>5</td><td class="wdl">1</td><td class="wdl">1</td><td class="wdl">3</td>
+          <td class="goals-for">4:9</td><td>-5</td><td class="points">4</td>
+        </tr>
+        <tr data-clubs="11">
+          <td class="pos">15</td>
+          <td class="team"><a href="/bl1/teams/11"><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FSV Mainz 05</span><span class="name-short">Mainz</span></a></td>
+          <td>5</td><td class="wdl">1</td><td class="wdl">0</td><td class="wdl">4</td>
+          <td class="goals-for">7:13</td><td>-6</td><td class="points">3</td>
+        </tr>
+        <tr data-clubs="22">
+          <td class="pos">16</td>
+          <td class="team"><a href="/bl1/teams/22"><img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SV 07 Elversberg</span><span class="name-short">Elversberg</span></a></td>
+          <td>5</td><td class="wdl">1</td><td class="wdl">0</td><td class="wdl">4</td>
+          <td class="goals-for">5:13</td><td>-8</td><td class="points">3</td>
+        </tr>
+        <tr data-clubs="12">
+          <td class="pos">17</td>
+          <td class="team"><a href="/bl1/teams/12"><img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FC Union Berlin</span><span class="name-short">Union Berlin</span></a></td>
+          <td>5</td><td class="wdl">0</td><td class="wdl">2</td><td class="wdl">3</td>
+          <td class="goals-for">4:11</td><td>-7</td><td class="points">2</td>
+        </tr>
+        <tr data-clubs="23">
+          <td class="pos">18</td>
+          <td class="team"><a href="/bl1/teams/23"><img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">FC Schalke 04</span><span class="name-short">S04</span></a></td>
+          <td>5</td><td class="wdl">0</td><td class="wdl">2</td><td class="wdl">3</td>
+          <td class="goals-for">2:12</td><td>-10</td><td class="points">2</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Gezählt sind die letzten fünf Spiele jeder Mannschaft, bei weniger Spielen entsprechend weniger. Vorläufige Ergebnisse zählen nicht mit.</p>
+  </div>
+  <div class="table-split table-split-halbzeit">
+    <table>
+      <thead><tr><th class="pos">#</th><th class="team">Mannschaft</th><th>Sp.</th><th class="wdl">S</th><th class="wdl">U</th><th class="wdl">N</th><th class="goals-for">Tore</th><th>Diff.</th><th>Pkt.</th><th class="move"><abbr title="Plätze gegenüber der Tabelle">±</abbr></th></tr></thead>
+      <tbody>
+        <tr data-clubs="16">
+          <td class="pos">1</td>
+          <td class="team"><a href="/bl1/teams/16"><img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">FC Bayern München</span><span class="name-short">Bayern</span></a></td>
+          <td>11</td><td class="wdl">7</td><td class="wdl">3</td><td class="wdl">1</td>
+          <td class="goals-for">13:2</td><td>+11</td><td class="points">24</td><td class="move">+1</td>
+        </tr>
+        <tr data-clubs="14">
+          <td class="pos">2</td>
+          <td class="team"><a href="/bl1/teams/14"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+ <span class="name-long">Eintracht Frankfurt</span><span class="name-short">Frankfurt</span></a></td>
+          <td>11</td><td class="wdl">5</td><td class="wdl">5</td><td class="wdl">1</td>
+          <td class="goals-for">11:9</td><td>+2</td><td class="points">20</td><td class="move">+5</td>
+        </tr>
+        <tr data-clubs="9">
+          <td class="pos">3</td>
+          <td class="team"><a href="/bl1/teams/9"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+ <span class="name-long">FC Augsburg</span><span class="name-short">Augsburg</span></a></td>
+          <td>11</td><td class="wdl">6</td><td class="wdl">1</td><td class="wdl">4</td>
+          <td class="goals-for">12:8</td><td>+4</td><td class="points">19</td><td class="move">+5</td>
+        </tr>
+        <tr data-clubs="2">
+          <td class="pos">4</td>
+          <td class="team"><a href="/bl1/teams/2"><img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Bayer 04 Leverkusen</span><span class="name-short">Leverkusen</span></a></td>
+          <td>11</td><td class="wdl">5</td><td class="wdl">3</td><td class="wdl">3</td>
+          <td class="goals-for">10:8</td><td>+2</td><td class="points">18</td><td class="move">+1</td>
+        </tr>
+        <tr data-clubs="5">
+          <td class="pos">5</td>
+          <td class="team"><a href="/bl1/teams/5"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+ <span class="name-long">TSG Hoffenheim</span><span class="name-short">Hoffenheim</span></a></td>
+          <td>11</td><td class="wdl">5</td><td class="wdl">3</td><td class="wdl">3</td>
+          <td class="goals-for">7:8</td><td>-1</td><td class="points">18</td><td class="move">+10</td>
+        </tr>
+        <tr data-clubs="8">
+          <td class="pos">6</td>
+          <td class="team"><a href="/bl1/teams/8"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+ <span class="name-long">VfB Stuttgart</span><span class="name-short">Stuttgart</span></a></td>
+          <td>11</td><td class="wdl">4</td><td class="wdl">5</td><td class="wdl">2</td>
+          <td class="goals-for">7:5</td><td>+2</td><td class="points">17</td><td class="move">+3</td>
+        </tr>
+        <tr data-clubs="7">
+          <td class="pos">7</td>
+          <td class="team"><a href="/bl1/teams/7"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+ <span class="name-long">SC Freiburg</span><span class="name-short">Freiburg</span></a></td>
+          <td>11</td><td class="wdl">4</td><td class="wdl">4</td><td class="wdl">3</td>
+          <td class="goals-for">10:7</td><td>+3</td><td class="points">16</td><td class="move">−4</td>
+        </tr>
+        <tr data-clubs="3">
+          <td class="pos">8</td>
+          <td class="team"><a href="/bl1/teams/3"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+ <span class="name-long">RB Leipzig</span><span class="name-short">Leipzig</span></a></td>
+          <td>11</td><td class="wdl">4</td><td class="wdl">3</td><td class="wdl">4</td>
+          <td class="goals-for">11:9</td><td>+2</td><td class="points">15</td><td class="move">−4</td>
+        </tr>
+        <tr data-clubs="13">
+          <td class="pos">9</td>
+          <td class="team"><a href="/bl1/teams/13"><img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Borussia Dortmund</span><span class="name-short">Dortmund</span></a></td>
+          <td>11</td><td class="wdl">3</td><td class="wdl">6</td><td class="wdl">2</td>
+          <td class="goals-for">4:2</td><td>+2</td><td class="points">15</td><td class="move">−8</td>
+        </tr>
+        <tr data-clubs="22">
+          <td class="pos">10</td>
+          <td class="team"><a href="/bl1/teams/22"><img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SV 07 Elversberg</span><span class="name-short">Elversberg</span></a></td>
+          <td>11</td><td class="wdl">3</td><td class="wdl">5</td><td class="wdl">3</td>
+          <td class="goals-for">9:7</td><td>+2</td><td class="points">14</td><td class="move">+3</td>
+        </tr>
+        <tr data-clubs="21">
+          <td class="pos">11</td>
+          <td class="team"><a href="/bl1/teams/21"><img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SC Paderborn 07</span><span class="name-short">Paderborn</span></a></td>
+          <td>11</td><td class="wdl">3</td><td class="wdl">4</td><td class="wdl">4</td>
+          <td class="goals-for">8:5</td><td>+3</td><td class="points">13</td><td class="move">0</td>
+        </tr>
+        <tr data-clubs="12">
+          <td class="pos">12</td>
+          <td class="team"><a href="/bl1/teams/12"><img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FC Union Berlin</span><span class="name-short">Union Berlin</span></a></td>
+          <td>11</td><td class="wdl">2</td><td class="wdl">5</td><td class="wdl">4</td>
+          <td class="goals-for">4:9</td><td>-5</td><td class="points">11</td><td class="move">+5</td>
+        </tr>
+        <tr data-clubs="11">
+          <td class="pos">13</td>
+          <td class="team"><a href="/bl1/teams/11"><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FSV Mainz 05</span><span class="name-short">Mainz</span></a></td>
+          <td>11</td><td class="wdl">3</td><td class="wdl">2</td><td class="wdl">6</td>
+          <td class="goals-for">8:14</td><td>-6</td><td class="points">11</td><td class="move">−1</td>
+        </tr>
+        <tr data-clubs="19">
+          <td class="pos">14</td>
+          <td class="team"><a href="/bl1/teams/19"><img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FC Köln</span><span class="name-short">Köln</span></a></td>
+          <td>11</td><td class="wdl">2</td><td class="wdl">4</td><td class="wdl">5</td>
+          <td class="goals-for">6:7</td><td>-1</td><td class="points">10</td><td class="move">−4</td>
+        </tr>
+        <tr data-clubs="20">
+          <td class="pos">15</td>
+          <td class="team"><a href="/bl1/teams/20"><img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Hamburger SV</span><span class="name-short">HSV</span></a></td>
+          <td>11</td><td class="wdl">1</td><td class="wdl">7</td><td class="wdl">3</td>
+          <td class="goals-for">4:9</td><td>-5</td><td class="points">10</td><td class="move">−1</td>
+        </tr>
+        <tr data-clubs="10">
+          <td class="pos">16</td>
+          <td class="team"><a href="/bl1/teams/10"><img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SV Werder Bremen</span><span class="name-short">Bremen</span></a></td>
+          <td>11</td><td class="wdl">2</td><td class="wdl">4</td><td class="wdl">5</td>
+          <td class="goals-for">4:9</td><td>-5</td><td class="points">10</td><td class="move">−10</td>
+        </tr>
+        <tr data-clubs="1">
+          <td class="pos">17</td>
+          <td class="team"><a href="/bl1/teams/1"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+ <span class="name-long">Borussia Mönchengladbach</span><span class="name-short">Gladbach</span></a></td>
+          <td>11</td><td class="wdl">1</td><td class="wdl">6</td><td class="wdl">4</td>
+          <td class="goals-for">7:11</td><td>-4</td><td class="points">9</td><td class="move">+1</td>
+        </tr>
+        <tr data-clubs="23">
+          <td class="pos">18</td>
+          <td class="team"><a href="/bl1/teams/23"><img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">FC Schalke 04</span><span class="name-short">S04</span></a></td>
+          <td>11</td><td class="wdl">1</td><td class="wdl">6</td><td class="wdl">4</td>
+          <td class="goals-for">2:8</td><td>-6</td><td class="points">9</td><td class="move">−2</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Jedes beendete Spiel zählt mit dem Halbzeitstand. ± zeigt die Plätze gegenüber der Tabelle aus endgültigen Ergebnissen. Vorläufige Ergebnisse zählen nicht mit.</p>
+  </div>
+  <table class="table-split-total">
+    <thead>
+      <tr><th class="pos">#</th><th class="team">Mannschaft</th><th>Sp.</th><th class="wdl">S</th><th class="wdl">U</th><th class="wdl">N</th><th class="goals-for">Tore</th><th>Diff.</th><th>Pkt.</th><th class="form-cell">Form</th></tr>
+    </thead>
+    <tbody>
+      <tr data-clubs="16" class="zone-top">
+        <td class="pos">1</td>
+        <td class="team"><a href="/bl1/teams/16"><img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">FC Bayern München</span><span class="name-short">Bayern</span></a></td>
+        <td>12</td><td class="wdl">7</td><td class="wdl">5</td><td class="wdl">0</td>
+        <td class="goals-for">31:10</td><td>+21</td><td class="points">26</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="win" href="/bl1/matches/675" title="Sieg 3:1 bei SC Freiburg" aria-label="Sieg 3:1 bei SC Freiburg">S</a></li><li><a class="draw" href="/bl1/matches/682" title="Unentschieden 2:2 gegen Borussia Dortmund" aria-label="Unentschieden 2:2 gegen Borussia Dortmund">U</a></li><li><a class="win" href="/bl1/matches/688" title="Sieg 2:1 bei 1. FSV Mainz 05" aria-label="Sieg 2:1 bei 1. FSV Mainz 05">S</a></li><li><a class="draw" href="/bl1/matches/694" title="Unentschieden 1:1 gegen 1. FC Köln" aria-label="Unentschieden 1:1 gegen 1. FC Köln">U</a></li><li><a class="draw" href="/bl1/matches/705" title="Unentschieden 0:0 bei Hamburger SV" aria-label="Unentschieden 0:0 bei Hamburger SV">U</a></li></ol></td>
+      </tr>
+      <tr data-clubs="2" class="zone-top">
+        <td class="pos">2</td>
+        <td class="team"><a href="/bl1/teams/2"><img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Bayer 04 Leverkusen</span><span class="name-short">Leverkusen</span></a></td>
+        <td>12</td><td class="wdl">8</td><td class="wdl">1</td><td class="wdl">3</td>
+        <td class="goals-for">29:19</td><td>+10</td><td class="points">25</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="loss" href="/bl1/matches/674" title="Niederlage 0:3 bei TSG Hoffenheim" aria-label="Niederlage 0:3 bei TSG Hoffenheim">N</a></li><li><a class="loss" href="/bl1/matches/677" title="Niederlage 2:4 gegen VfB Stuttgart" aria-label="Niederlage 2:4 gegen VfB Stuttgart">N</a></li><li><a class="win" href="/bl1/matches/691" title="Sieg 2:1 bei 1. FC Köln" aria-label="Sieg 2:1 bei 1. FC Köln">S</a></li><li><a class="win" href="/bl1/matches/695" title="Sieg 4:0 gegen SC Paderborn 07" aria-label="Sieg 4:0 gegen SC Paderborn 07">S</a></li><li><a class="win" href="/bl1/matches/711" title="Sieg 2:1 bei Borussia Dortmund" aria-label="Sieg 2:1 bei Borussia Dortmund">S</a></li></ol></td>
+      </tr>
+      <tr data-clubs="7" class="zone-top">
+        <td class="pos">3</td>
+        <td class="team"><a href="/bl1/teams/7"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+ <span class="name-long">SC Freiburg</span><span class="name-short">Freiburg</span></a></td>
+        <td>12</td><td class="wdl">7</td><td class="wdl">3</td><td class="wdl">2</td>
+        <td class="goals-for">24:13</td><td>+11</td><td class="points">24</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="loss" href="/bl1/matches/675" title="Niederlage 1:3 gegen FC Bayern München" aria-label="Niederlage 1:3 gegen FC Bayern München">N</a></li><li><a class="win" href="/bl1/matches/678" title="Sieg 2:1 bei FC Augsburg" aria-label="Sieg 2:1 bei FC Augsburg">S</a></li><li><a class="win" href="/bl1/matches/692" title="Sieg 2:0 gegen 1. FC Union Berlin" aria-label="Sieg 2:0 gegen 1. FC Union Berlin">S</a></li><li><a class="win" href="/bl1/matches/699" title="Sieg 1:0 bei SV 07 Elversberg" aria-label="Sieg 1:0 bei SV 07 Elversberg">S</a></li><li><a class="draw" href="/bl1/matches/709" title="Unentschieden 2:2 gegen RB Leipzig" aria-label="Unentschieden 2:2 gegen RB Leipzig">U</a></li></ol></td>
+      </tr>
+      <tr data-clubs="13" class="zone-top">
+        <td class="pos">4</td>
+        <td class="team"><a href="/bl1/teams/13"><img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Borussia Dortmund</span><span class="name-short">Dortmund</span></a></td>
+        <td>11</td><td class="wdl">7</td><td class="wdl">3</td><td class="wdl">1</td>
+        <td class="goals-for">18:9</td><td>+9</td><td class="points">24</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="win" href="/bl1/matches/673" title="Sieg 1:0 gegen Eintracht Frankfurt" aria-label="Sieg 1:0 gegen Eintracht Frankfurt">S</a></li><li><a class="draw" href="/bl1/matches/682" title="Unentschieden 2:2 bei FC Bayern München" aria-label="Unentschieden 2:2 bei FC Bayern München">U</a></li><li><a class="win" href="/bl1/matches/686" title="Sieg 2:1 gegen SV 07 Elversberg" aria-label="Sieg 2:1 gegen SV 07 Elversberg">S</a></li><li><a class="win" href="/bl1/matches/698" title="Sieg 1:0 bei Borussia Mönchengladbach" aria-label="Sieg 1:0 bei Borussia Mönchengladbach">S</a></li><li><a class="loss" href="/bl1/matches/711" title="Niederlage 1:2 gegen Bayer 04 Leverkusen" aria-label="Niederlage 1:2 gegen Bayer 04 Leverkusen">N</a></li></ol></td>
+      </tr>
+      <tr data-clubs="3" class="">
+        <td class="pos">5</td>
+        <td class="team"><a href="/bl1/teams/3"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+ <span class="name-long">RB Leipzig</span><span class="name-short">Leipzig</span></a></td>
+        <td>12</td><td class="wdl">7</td><td class="wdl">1</td><td class="wdl">4</td>
+        <td class="goals-for">35:19</td><td>+16</td><td class="points">22</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="win" href="/bl1/matches/668" title="Sieg 4:0 gegen SV 07 Elversberg" aria-label="Sieg 4:0 gegen SV 07 Elversberg">S</a></li><li><a class="win" href="/bl1/matches/681" title="Sieg 2:0 bei FC Schalke 04" aria-label="Sieg 2:0 bei FC Schalke 04">S</a></li><li><a class="win" href="/bl1/matches/687" title="Sieg 5:2 gegen FC Augsburg" aria-label="Sieg 5:2 gegen FC Augsburg">S</a></li><li><a class="win" href="/bl1/matches/697" title="Sieg 5:1 bei 1. FC Union Berlin" aria-label="Sieg 5:1 bei 1. FC Union Berlin">S</a></li><li><a class="draw" href="/bl1/matches/709" title="Unentschieden 2:2 bei SC Freiburg" aria-label="Unentschieden 2:2 bei SC Freiburg">U</a></li></ol></td>
+      </tr>
+      <tr data-clubs="10" class="">
+        <td class="pos">6</td>
+        <td class="team"><a href="/bl1/teams/10"><img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SV Werder Bremen</span><span class="name-short">Bremen</span></a></td>
+        <td>12</td><td class="wdl">5</td><td class="wdl">4</td><td class="wdl">3</td>
+        <td class="goals-for">25:20</td><td>+5</td><td class="points">19</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="win" href="/bl1/matches/670" title="Sieg 3:2 bei 1. FSV Mainz 05" aria-label="Sieg 3:2 bei 1. FSV Mainz 05">S</a></li><li><a class="win" href="/bl1/matches/680" title="Sieg 2:0 gegen TSG Hoffenheim" aria-label="Sieg 2:0 gegen TSG Hoffenheim">S</a></li><li><a class="loss" href="/bl1/matches/690" title="Niederlage 0:1 bei VfB Stuttgart" aria-label="Niederlage 0:1 bei VfB Stuttgart">N</a></li><li><a class="win" href="/bl1/matches/702" title="Sieg 4:0 gegen Hamburger SV" aria-label="Sieg 4:0 gegen Hamburger SV">S</a></li><li><a class="draw" href="/bl1/matches/703" title="Unentschieden 3:3 gegen Borussia Mönchengladbach" aria-label="Unentschieden 3:3 gegen Borussia Mönchengladbach">U</a></li></ol></td>
+      </tr>
+      <tr data-clubs="14" class="">
+        <td class="pos">7</td>
+        <td class="team"><a href="/bl1/teams/14"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+ <span class="name-long">Eintracht Frankfurt</span><span class="name-short">Frankfurt</span></a></td>
+        <td>12</td><td class="wdl">5</td><td class="wdl">4</td><td class="wdl">3</td>
+        <td class="goals-for">20:23</td><td>-3</td><td class="points">19</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="loss" href="/bl1/matches/673" title="Niederlage 0:1 bei Borussia Dortmund" aria-label="Niederlage 0:1 bei Borussia Dortmund">N</a></li><li><a class="win" href="/bl1/matches/684" title="Sieg 3:1 gegen Hamburger SV" aria-label="Sieg 3:1 gegen Hamburger SV">S</a></li><li><a class="draw" href="/bl1/matches/689" title="Unentschieden 2:2 bei SC Paderborn 07" aria-label="Unentschieden 2:2 bei SC Paderborn 07">U</a></li><li><a class="win" href="/bl1/matches/696" title="Sieg 1:0 gegen TSG Hoffenheim" aria-label="Sieg 1:0 gegen TSG Hoffenheim">S</a></li><li><a class="draw" href="/bl1/matches/708" title="Unentschieden 2:2 bei VfB Stuttgart" aria-label="Unentschieden 2:2 bei VfB Stuttgart">U</a></li></ol></td>
+      </tr>
+      <tr data-clubs="9" class="">
+        <td class="pos">8</td>
+        <td class="team"><a href="/bl1/teams/9"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+ <span class="name-long">FC Augsburg</span><span class="name-short">Augsburg</span></a></td>
+        <td>12</td><td class="wdl">5</td><td class="wdl">3</td><td class="wdl">4</td>
+        <td class="goals-for">29:21</td><td>+8</td><td class="points">18</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="draw" href="/bl1/matches/669" title="Unentschieden 1:1 gegen 1. FC Union Berlin" aria-label="Unentschieden 1:1 gegen 1. FC Union Berlin">U</a></li><li><a class="loss" href="/bl1/matches/678" title="Niederlage 1:2 gegen SC Freiburg" aria-label="Niederlage 1:2 gegen SC Freiburg">N</a></li><li><a class="loss" href="/bl1/matches/687" title="Niederlage 2:5 bei RB Leipzig" aria-label="Niederlage 2:5 bei RB Leipzig">N</a></li><li><a class="win" href="/bl1/matches/701" title="Sieg 3:1 gegen 1. FSV Mainz 05" aria-label="Sieg 3:1 gegen 1. FSV Mainz 05">S</a></li><li><a class="win" href="/bl1/matches/710" title="Sieg 4:0 bei TSG Hoffenheim" aria-label="Sieg 4:0 bei TSG Hoffenheim">S</a></li></ol></td>
+      </tr>
+      <tr data-clubs="11" class="">
+        <td class="pos">9</td>
+        <td class="team"><a href="/bl1/teams/11"><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FSV Mainz 05</span><span class="name-short">Mainz</span></a></td>
+        <td>12</td><td class="wdl">5</td><td class="wdl">1</td><td class="wdl">6</td>
+        <td class="goals-for">24:24</td><td>0</td><td class="points">16</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="loss" href="/bl1/matches/670" title="Niederlage 2:3 gegen SV Werder Bremen" aria-label="Niederlage 2:3 gegen SV Werder Bremen">N</a></li><li><a class="loss" href="/bl1/matches/676" title="Niederlage 1:4 bei SV 07 Elversberg" aria-label="Niederlage 1:4 bei SV 07 Elversberg">N</a></li><li><a class="loss" href="/bl1/matches/688" title="Niederlage 1:2 gegen FC Bayern München" aria-label="Niederlage 1:2 gegen FC Bayern München">N</a></li><li><a class="loss" href="/bl1/matches/701" title="Niederlage 1:3 bei FC Augsburg" aria-label="Niederlage 1:3 bei FC Augsburg">N</a></li><li><a class="win" href="/bl1/matches/704" title="Sieg 2:1 gegen 1. FC Union Berlin" aria-label="Sieg 2:1 gegen 1. FC Union Berlin">S</a></li></ol></td>
+      </tr>
+      <tr data-clubs="20" class="">
+        <td class="pos">10</td>
+        <td class="team"><a href="/bl1/teams/20"><img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">Hamburger SV</span><span class="name-short">HSV</span></a></td>
+        <td>12</td><td class="wdl">5</td><td class="wdl">1</td><td class="wdl">6</td>
+        <td class="goals-for">12:25</td><td>-13</td><td class="points">16</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="loss" href="/bl1/matches/672" title="Niederlage 0:1 bei SC Paderborn 07" aria-label="Niederlage 0:1 bei SC Paderborn 07">N</a></li><li><a class="loss" href="/bl1/matches/684" title="Niederlage 1:3 bei Eintracht Frankfurt" aria-label="Niederlage 1:3 bei Eintracht Frankfurt">N</a></li><li><a class="win" href="/bl1/matches/685" title="Sieg 3:1 gegen Borussia Mönchengladbach" aria-label="Sieg 3:1 gegen Borussia Mönchengladbach">S</a></li><li><a class="loss" href="/bl1/matches/702" title="Niederlage 0:4 bei SV Werder Bremen" aria-label="Niederlage 0:4 bei SV Werder Bremen">N</a></li><li><a class="draw" href="/bl1/matches/705" title="Unentschieden 0:0 gegen FC Bayern München" aria-label="Unentschieden 0:0 gegen FC Bayern München">U</a></li></ol></td>
+      </tr>
+      <tr data-clubs="8" class="">
+        <td class="pos">11</td>
+        <td class="team"><a href="/bl1/teams/8"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+ <span class="name-long">VfB Stuttgart</span><span class="name-short">Stuttgart</span></a></td>
+        <td>11</td><td class="wdl">4</td><td class="wdl">2</td><td class="wdl">5</td>
+        <td class="goals-for">17:17</td><td>0</td><td class="points">14</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="loss" href="/bl1/matches/667" title="Niederlage 2:3 gegen Borussia Mönchengladbach" aria-label="Niederlage 2:3 gegen Borussia Mönchengladbach">N</a></li><li><a class="win" href="/bl1/matches/677" title="Sieg 4:2 bei Bayer 04 Leverkusen" aria-label="Sieg 4:2 bei Bayer 04 Leverkusen">S</a></li><li><a class="win" href="/bl1/matches/690" title="Sieg 1:0 gegen SV Werder Bremen" aria-label="Sieg 1:0 gegen SV Werder Bremen">S</a></li><li><a class="draw" href="/bl1/matches/700" title="Unentschieden 0:0 bei FC Schalke 04" aria-label="Unentschieden 0:0 bei FC Schalke 04">U</a></li><li><a class="draw" href="/bl1/matches/708" title="Unentschieden 2:2 gegen Eintracht Frankfurt" aria-label="Unentschieden 2:2 gegen Eintracht Frankfurt">U</a></li></ol></td>
+      </tr>
+      <tr data-clubs="19" class="">
+        <td class="pos">12</td>
+        <td class="team"><a href="/bl1/teams/19"><img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FC Köln</span><span class="name-short">Köln</span></a></td>
+        <td>12</td><td class="wdl">3</td><td class="wdl">4</td><td class="wdl">5</td>
+        <td class="goals-for">16:17</td><td>-1</td><td class="points">13</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="draw" href="/bl1/matches/671" title="Unentschieden 0:0 gegen FC Schalke 04" aria-label="Unentschieden 0:0 gegen FC Schalke 04">U</a></li><li><a class="draw" href="/bl1/matches/683" title="Unentschieden 1:1 bei 1. FC Union Berlin" aria-label="Unentschieden 1:1 bei 1. FC Union Berlin">U</a></li><li><a class="loss" href="/bl1/matches/691" title="Niederlage 1:2 gegen Bayer 04 Leverkusen" aria-label="Niederlage 1:2 gegen Bayer 04 Leverkusen">N</a></li><li><a class="draw" href="/bl1/matches/694" title="Unentschieden 1:1 bei FC Bayern München" aria-label="Unentschieden 1:1 bei FC Bayern München">U</a></li><li><a class="win" href="/bl1/matches/706" title="Sieg 5:0 gegen SV 07 Elversberg" aria-label="Sieg 5:0 gegen SV 07 Elversberg">S</a></li></ol></td>
+      </tr>
+      <tr data-clubs="21" class="">
+        <td class="pos">13</td>
+        <td class="team"><a href="/bl1/teams/21"><img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SC Paderborn 07</span><span class="name-short">Paderborn</span></a></td>
+        <td>12</td><td class="wdl">3</td><td class="wdl">4</td><td class="wdl">5</td>
+        <td class="goals-for">16:17</td><td>-1</td><td class="points">13</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="win" href="/bl1/matches/672" title="Sieg 1:0 gegen Hamburger SV" aria-label="Sieg 1:0 gegen Hamburger SV">S</a></li><li><a class="draw" href="/bl1/matches/679" title="Unentschieden 0:0 bei Borussia Mönchengladbach" aria-label="Unentschieden 0:0 bei Borussia Mönchengladbach">U</a></li><li><a class="draw" href="/bl1/matches/689" title="Unentschieden 2:2 gegen Eintracht Frankfurt" aria-label="Unentschieden 2:2 gegen Eintracht Frankfurt">U</a></li><li><a class="loss" href="/bl1/matches/695" title="Niederlage 0:4 bei Bayer 04 Leverkusen" aria-label="Niederlage 0:4 bei Bayer 04 Leverkusen">N</a></li><li><a class="win" href="/bl1/matches/707" title="Sieg 8:1 gegen FC Schalke 04" aria-label="Sieg 8:1 gegen FC Schalke 04">S</a></li></ol></td>
+      </tr>
+      <tr data-clubs="5" class="">
+        <td class="pos">14</td>
+        <td class="team"><a href="/bl1/teams/5"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+ <span class="name-long">TSG Hoffenheim</span><span class="name-short">Hoffenheim</span></a></td>
+        <td>12</td><td class="wdl">4</td><td class="wdl">1</td><td class="wdl">7</td>
+        <td class="goals-for">17:23</td><td>-6</td><td class="points">13</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="win" href="/bl1/matches/674" title="Sieg 3:0 gegen Bayer 04 Leverkusen" aria-label="Sieg 3:0 gegen Bayer 04 Leverkusen">S</a></li><li><a class="loss" href="/bl1/matches/680" title="Niederlage 0:2 bei SV Werder Bremen" aria-label="Niederlage 0:2 bei SV Werder Bremen">N</a></li><li><a class="win" href="/bl1/matches/693" title="Sieg 2:1 gegen FC Schalke 04" aria-label="Sieg 2:1 gegen FC Schalke 04">S</a></li><li><a class="loss" href="/bl1/matches/696" title="Niederlage 0:1 bei Eintracht Frankfurt" aria-label="Niederlage 0:1 bei Eintracht Frankfurt">N</a></li><li><a class="loss" href="/bl1/matches/710" title="Niederlage 0:4 gegen FC Augsburg" aria-label="Niederlage 0:4 gegen FC Augsburg">N</a></li></ol></td>
+      </tr>
+      <tr data-clubs="22" class="">
+        <td class="pos">15</td>
+        <td class="team"><a href="/bl1/teams/22"><img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">SV 07 Elversberg</span><span class="name-short">Elversberg</span></a></td>
+        <td>11</td><td class="wdl">4</td><td class="wdl">1</td><td class="wdl">6</td>
+        <td class="goals-for">17:24</td><td>-7</td><td class="points">13</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="loss" href="/bl1/matches/668" title="Niederlage 0:4 bei RB Leipzig" aria-label="Niederlage 0:4 bei RB Leipzig">N</a></li><li><a class="win" href="/bl1/matches/676" title="Sieg 4:1 gegen 1. FSV Mainz 05" aria-label="Sieg 4:1 gegen 1. FSV Mainz 05">S</a></li><li><a class="loss" href="/bl1/matches/686" title="Niederlage 1:2 bei Borussia Dortmund" aria-label="Niederlage 1:2 bei Borussia Dortmund">N</a></li><li><a class="loss" href="/bl1/matches/699" title="Niederlage 0:1 gegen SC Freiburg" aria-label="Niederlage 0:1 gegen SC Freiburg">N</a></li><li><a class="loss" href="/bl1/matches/706" title="Niederlage 0:5 bei 1. FC Köln" aria-label="Niederlage 0:5 bei 1. FC Köln">N</a></li></ol></td>
+      </tr>
+      <tr data-clubs="23" class="zone-bottom-playoff">
+        <td class="pos">16</td>
+        <td class="team"><a href="/bl1/teams/23"><img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">FC Schalke 04</span><span class="name-short">S04</span></a></td>
+        <td>11</td><td class="wdl">1</td><td class="wdl">4</td><td class="wdl">6</td>
+        <td class="goals-for">6:19</td><td>-13</td><td class="points">7</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="draw" href="/bl1/matches/671" title="Unentschieden 0:0 bei 1. FC Köln" aria-label="Unentschieden 0:0 bei 1. FC Köln">U</a></li><li><a class="loss" href="/bl1/matches/681" title="Niederlage 0:2 gegen RB Leipzig" aria-label="Niederlage 0:2 gegen RB Leipzig">N</a></li><li><a class="loss" href="/bl1/matches/693" title="Niederlage 1:2 bei TSG Hoffenheim" aria-label="Niederlage 1:2 bei TSG Hoffenheim">N</a></li><li><a class="draw" href="/bl1/matches/700" title="Unentschieden 0:0 gegen VfB Stuttgart" aria-label="Unentschieden 0:0 gegen VfB Stuttgart">U</a></li><li><a class="loss" href="/bl1/matches/707" title="Niederlage 1:8 bei SC Paderborn 07" aria-label="Niederlage 1:8 bei SC Paderborn 07">N</a></li></ol></td>
+      </tr>
+      <tr data-clubs="12" class="zone-bottom">
+        <td class="pos">17</td>
+        <td class="team"><a href="/bl1/teams/12"><img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ <span class="name-long">1. FC Union Berlin</span><span class="name-short">Union Berlin</span></a></td>
+        <td>12</td><td class="wdl">1</td><td class="wdl">4</td><td class="wdl">7</td>
+        <td class="goals-for">10:30</td><td>-20</td><td class="points">7</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="draw" href="/bl1/matches/669" title="Unentschieden 1:1 bei FC Augsburg" aria-label="Unentschieden 1:1 bei FC Augsburg">U</a></li><li><a class="draw" href="/bl1/matches/683" title="Unentschieden 1:1 gegen 1. FC Köln" aria-label="Unentschieden 1:1 gegen 1. FC Köln">U</a></li><li><a class="loss" href="/bl1/matches/692" title="Niederlage 0:2 bei SC Freiburg" aria-label="Niederlage 0:2 bei SC Freiburg">N</a></li><li><a class="loss" href="/bl1/matches/697" title="Niederlage 1:5 gegen RB Leipzig" aria-label="Niederlage 1:5 gegen RB Leipzig">N</a></li><li><a class="loss" href="/bl1/matches/704" title="Niederlage 1:2 bei 1. FSV Mainz 05" aria-label="Niederlage 1:2 bei 1. FSV Mainz 05">N</a></li></ol></td>
+      </tr>
+      <tr data-clubs="1" class="zone-bottom">
+        <td class="pos">18</td>
+        <td class="team"><a href="/bl1/teams/1"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+ <span class="name-long">Borussia Mönchengladbach</span><span class="name-short">Gladbach</span></a></td>
+        <td>12</td><td class="wdl">1</td><td class="wdl">2</td><td class="wdl">9</td>
+        <td class="goals-for">16:32</td><td>-16</td><td class="points">5</td>
+        <td class="form-cell"><ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="win" href="/bl1/matches/667" title="Sieg 3:2 bei VfB Stuttgart" aria-label="Sieg 3:2 bei VfB Stuttgart">S</a></li><li><a class="draw" href="/bl1/matches/679" title="Unentschieden 0:0 gegen SC Paderborn 07" aria-label="Unentschieden 0:0 gegen SC Paderborn 07">U</a></li><li><a class="loss" href="/bl1/matches/685" title="Niederlage 1:3 bei Hamburger SV" aria-label="Niederlage 1:3 bei Hamburger SV">N</a></li><li><a class="loss" href="/bl1/matches/698" title="Niederlage 0:1 gegen Borussia Dortmund" aria-label="Niederlage 0:1 gegen Borussia Dortmund">N</a></li><li><a class="draw" href="/bl1/matches/703" title="Unentschieden 3:3 bei SV Werder Bremen" aria-label="Unentschieden 3:3 bei SV Werder Bremen">U</a></li></ol></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Enthält vorläufige Ergebnisse.</p>
+  </div>
+</aside>
+
+<div class="board" data-board hidden role="dialog" aria-modal="true" aria-labelledby="board-title">
+  <div class="board-head">
+    <p class="board-brand">Rasen-Radar</p>
+    <h2 class="board-title" id="board-title" data-board-title></h2>
+    <p class="board-summary" data-board-summary></p>
+    <p class="board-controls" data-board-controls hidden>
+      <button type="button" data-replay-pause>Pause</button>
+      <button type="button" data-replay-step hidden>Nächstes Tor</button>
+      <button type="button" data-replay-again>Nochmal</button>
+    </p>
+    <button type="button" class="board-close" data-board-close>Beenden</button>
+  </div>
+  <p class="board-note" data-board-note hidden></p>
+  <p class="board-ticker" data-board-ticker aria-live="polite" hidden></p>
+  <ol class="board-tiles" data-board-tiles></ol>
+</div>
+<div   ></div>
+
+  </main>
+  <dialog class="customize" data-customize-dialog aria-labelledby="customize-title">
+    <h2 id="customize-title">Diese Seite anpassen</h2>
+    <p>Was ausgeschaltet wird, bleibt in diesem Browser ausgeblendet. Die Spiele selbst bleiben immer da.</p>
+    <p class="customize-blocked" data-customize-blocked hidden>Dieser Browser erlaubt kein Speichern – die Auswahl gilt nur, bis die Seite neu geladen wird.</p>
+    <fieldset>
+      <legend class="sr-only">Abschnitte dieser Seite</legend>
+      <ul class="customize-list" data-customize-list></ul>
+    </fieldset>
+    <p class="customize-actions">
+      <button type="button" class="link-button" data-customize-all>Alles zeigen</button>
+      <button type="button" class="link-button" data-customize-close>Schließen</button>
+    </p>
+  </dialog>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <p class="customize-open" data-customize hidden><button type="button" class="link-button" data-customize-open>Diese Seite anpassen</button></p>
+        <nav class="footer-links" aria-label="Weitere Seiten">
+          <a class="" href="/so-entsteht-eine-prognose" >So entsteht eine Prognose</a>
+          <a class="" href="/trefferbilanz" >Trefferbilanz</a>
+        </nav>
+        <p class="provenance ">
+          Spieldaten zuletzt geprüft gerade eben. Vorläufige Ergebnisse sind als solche markiert. Prognosen entstehen mit KI und können danebenliegen — keine Quoten, keine Wettempfehlungen.
+        </p>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-identity">
+          <p class="footer-wordmark">Rasen-Radar</p>
+          <p class="footer-tagline">Ein privates, nicht kommerzielles Hobbyprojekt von Mark Göricke</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <p class="footer-heading">Kontakt</p>
+            <p><a href="/cdn-cgi/l/email-protection#3d54535b527d575c4b5c505c4f56135958"><span class="__cf_email__" data-cfemail="30595e565f705a5146515d51425b1e5455">[email&#160;protected]</span></a></p>
+            <p class="muted">Bergstr. 3b, 16356 Ahrensfelde</p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-heading">Projekt</p>
+            <p>
+              <a class="repo-link" href="https://github.com/mgoericke/rasenradar" rel="noopener">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                Quellcode
+              </a>
+            </p>
+          </div>
+          <div class="footer-col footer-sources">
+            <p class="footer-heading">Quellen und Dank</p>
+            <p><a href="https://www.openligadb.de" rel="noopener">OpenLigaDB</a> <span class="muted">– Spiele, Ergebnisse, Torschützen; ohne diese Community-Datenbank gäbe es dieses Projekt nicht</span></p>
+            <p><a href="https://www.dwd.de" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev" rel="noopener">Bright Sky</a> <span class="muted">– Wetter am Spielort</span></p>
+            <p>Vereinswappen <span class="muted">– Adressen aus OpenLigaDB, meist von</span> <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a><span class="muted">; die Rechte liegen bei den Vereinen</span></p>
+            <p><a href="https://www.anthropic.com" rel="noopener">Claude von Anthropic</a> <span class="muted">– KI-Vorschau</span></p>
+            <p><a href="https://htmx.org" rel="noopener">htmx</a>, <a href="https://www.chartjs.org" rel="noopener">Chart.js</a>, <a href="https://fonts.google.com/specimen/Sofia+Sans" rel="noopener">Sofia Sans</a> <span class="muted">– freie Software und Schrift</span></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-legal">
+        © 2026 Mark Göricke · <a href="https://www.javamark.de/impressum/" rel="noopener">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a>
+      </p>
+      <p class="footer-build">Stand <a href="https://github.com/mgoericke/rasenradar/commit/03f57390bef4201d0ec8e219856363cdfc6a4d17" rel="noopener">03f5739</a>, gebaut am 1. November 2026, 19:56 Uhr</p>
+    </div>
+  </footer>
+  <nav class="thumb-bar" aria-label="Bereiche">
+    <a href="/bl1" data-area="spieltag">Spieltag</a>
+    <a href="/bl1/saison" data-area="saison">Saison</a>
+    <a href="/trefferbilanz" data-area="bilanz">KI-Bilanz</a>
+    <a href="/mein-verein" data-area="verein" data-my-club-href>Verein</a>
+  </nav>
+  <script>(function () {
+    var path = location.pathname, area = null;
+    var table = document.getElementById('view-tabelle');
+    if (path === '/' && location.hash === '#tabelle' && table) table.checked = true;
+    if (/^\/(trefferbilanz|so-entsteht-eine-prognose)/.test(path)) area = 'bilanz';
+    else if (/^\/mein-verein|\/teams\//.test(path)) area = 'verein';
+    else if (/^\/[a-z0-9]+\/(saison|torschuetzen|vergleich)(\/|$)/.test(path)) area = 'saison';
+    else if (path === '/') area = 'spieltag';
+    else if (/^\/(bl1|bl2|dfb|nla|ucl)(\/|$)/.test(path)) area = 'spieltag';
+    function mark(a) {
+      document.querySelectorAll('.thumb-bar [data-area], .area-tabs [data-area]').forEach(function (l) {
+        if (l.dataset.area === a) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
+      });
+    }
+    mark(area);
+    try {
+      var c = JSON.parse(localStorage.getItem('rr-club') || 'null');
+      if (c && /^\d+$/.test(String(c.id))) document.querySelector('[data-my-club-href]').href = '/mein-verein/' + c.id;
+    } catch (e) {}
+    // on the start page "Spieltag" switches back to the matches instead of loading the page again
+    if (path === '/' && table) {
+      document.querySelectorAll('.thumb-bar [data-area="spieltag"]').forEach(function (l) {
+        l.setAttribute('href', '/');
+        l.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.getElementById('view-spiele').checked = true;
+          history.replaceState(null, '', '/');
+          window.scrollTo(0, 0);
+        });
+      });
+    }
+  })();</script>
+  <aside id="next-match" class="next-match" hx-preserve="true" aria-label="Nächstes Spiel von Mein Verein"></aside>
+<script src="dummy.js"></script>
+</body>
+</html>

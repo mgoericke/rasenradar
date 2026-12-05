@@ -1,0 +1,27 @@
+/* Dummy scaffolding only – nothing here goes into app.css. */
+
+/* app.css is loaded from the dev server (localhost:8080); its fonts are root-relative there and the
+   dev server sends no CORS header, so the dummy declares the same faces from the repo itself. */
+@font-face { font-family: "Sofia Sans"; src: url("../../src/main/resources/META-INF/resources/fonts/sofia-sans-latin.woff2") format("woff2"); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: "Sofia Sans Extra Condensed"; src: url("../../src/main/resources/META-INF/resources/fonts/sofia-sans-extra-condensed-latin.woff2") format("woff2"); font-weight: 1 1000; font-display: swap; }
+
+/* "Vorher" = production today: the dashed empty circle (app.css ~1599), letters hidden. */
+.is-before .crest.is-missing { background: transparent; box-shadow: none; border: 1px dashed var(--line); }
+.is-before .crest-mono { display: none; }
+.is-before .scoreboard .crest.is-missing, .is-before .top-stage .crest.is-missing { background: #fff; }
+/* "Vorher" for the already applied fixes: what production renders today */
+.is-before button.link-button { font: 13.33px system-ui, sans-serif; font-weight: 500; }
+.is-before .objection-badge, .is-before .contrarian-badge, .is-before .backtest-badge { font-size: .7rem; }
+
+/* the dummy's own control bar */
+.dummy-bar {
+  position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center;
+  padding: .5rem 1rem; background: var(--ink); color: var(--on-ink); font: 600 .85rem/1.3 var(--text);
+}
+.dummy-bar a { color: inherit; }
+.dummy-bar fieldset { display: flex; gap: .25rem; border: 0; margin: 0; padding: 0; align-items: center; }
+.dummy-bar legend { float: left; margin-right: .35rem; font-weight: 400; opacity: .8; }
+.dummy-bar button { font: inherit; padding: .2rem .6rem; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.dummy-bar button[aria-pressed="true"] { background: var(--on-ink); color: var(--ink); }
+.dummy-note { margin: 0; font-weight: 400; opacity: .85; }
+.dummy-mark { outline: 2px dashed var(--ki); outline-offset: 4px; }

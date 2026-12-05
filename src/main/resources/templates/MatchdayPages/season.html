@@ -51,7 +51,7 @@
       {#for row in a.rows}
       <li style="--gap: {row.gap}">
         <span class="axis-points">{row.points}<span class="sr-only"> Punkte</span></span>
-        <span class="axis-clubs">{#for c in row.clubs}<a href="{c.link}" title="{c.position}. {c.name}, {row.points} Punkte">{#crest src=c.icon size="small" lazy=true /} {c.name}</a>{/for}</span>
+        <span class="axis-clubs">{#for c in row.clubs}<a href="{c.link}" title="{c.position}. {c.name}, {row.points} Punkte">{#crest of=c.icon size="small" lazy=true /} {c.name}</a>{/for}</span>
         {#for l in row.lines}<span class="axis-line {l.zone}">{l.label}</span>{/for}
       </li>
       {/for}
@@ -90,7 +90,7 @@
     <ol class="reach">
       {#for r in w.rows}
       <li>
-        <a class="team" href="{r.teamLink}"><span class="pos">{r.position}.</span> {#crest src=r.icon size="small" lazy=true /} {r.team}</a>
+        <a class="team" href="{r.teamLink}"><span class="pos">{r.position}.</span> {#crest of=r.icon size="small" lazy=true /} {r.team}</a>
         <span class="reach-track" aria-hidden="true">
           {#for l in w.lines}<span class="reach-line" style="left: {l.at}%"></span>{/for}
           <span class="reach-max" style="width: {r.maximumAt}%"></span>
@@ -124,7 +124,7 @@
           <tr>
             <th scope="row"><a href="{r.teamLink}"><span class="pos">{r.position}.</span> {r.team}</a></th>
             {#for c in r.cells}
-            <td class="{c.state}">{#if c.state == 'open'}<a class="run-in-cell{#if c.light} is-light{/if}" style="--shade: {c.shade}%" href="{c.link}" aria-label="{c.label}">{#crest src=c.icon size="small" lazy=true /}<span class="opp">{c.opponent}</span><span class="meta">{c.venue} · {c.opponentPosition}.</span></a>{#else if c.state == 'played'}<span class="muted">gespielt</span>{#else}<span class="muted">spielfrei</span>{/if}</td>
+            <td class="{c.state}">{#if c.state == 'open'}<a class="run-in-cell{#if c.light} is-light{/if}" style="--shade: {c.shade}%" href="{c.link}" aria-label="{c.label}">{#crest of=c.icon size="small" lazy=true /}<span class="opp">{c.opponent}</span><span class="meta">{c.venue} · {c.opponentPosition}.</span></a>{#else if c.state == 'played'}<span class="muted">gespielt</span>{#else}<span class="muted">spielfrei</span>{/if}</td>
             {/for}
             <td class="run-in-sum"><strong>{r.average}</strong><span class="muted">{r.rank}</span></td>
           </tr>
@@ -152,7 +152,7 @@
     <ol class="last-year">
       {#for r in v.rows}
       <li>
-        <a class="team" href="{r.teamLink}">{#crest src=r.icon size="small" lazy=true /} {r.team}{#if r.otherLeague} <span class="muted">{r.otherLeague}</span>{/if}</a>
+        <a class="team" href="{r.teamLink}">{#crest of=r.icon size="small" lazy=true /} {r.team}{#if r.otherLeague} <span class="muted">{r.otherLeague}</span>{/if}</a>
         <span class="last-year-bar {r.direction}" aria-hidden="true"><span style="width: {r.width}%"></span></span>
         <span class="figures"><strong>{r.difference}</strong> · {r.figures}</span>
       </li>
@@ -240,8 +240,8 @@
         <p>Noch kein Tor dieser Art.</p>
         {#else}
         <ol class="special-clubs">
-          {#for r in c.top}<li><a href="{r.teamLink}" data-clubs="{r.teamId}"><span class="rank">{r.rank}.</span> {#crest src=r.icon size="small" lazy=true /} <span class="name">{r.team}</span> <span class="count">{r.count}</span></a></li>{/for}
-          {#for r in c.others}<li class="my-club-only" data-my-club-row="{r.teamId}"><a href="{r.teamLink}" data-clubs="{r.teamId}"><span class="rank">{r.rank}.</span> {#crest src=r.icon size="small" lazy=true /} <span class="name">{r.team}</span> <span class="count">{r.count}</span></a></li>{/for}
+          {#for r in c.top}<li><a href="{r.teamLink}" data-clubs="{r.teamId}"><span class="rank">{r.rank}.</span> {#crest of=r.icon size="small" lazy=true /} <span class="name">{r.team}</span> <span class="count">{r.count}</span></a></li>{/for}
+          {#for r in c.others}<li class="my-club-only" data-my-club-row="{r.teamId}"><a href="{r.teamLink}" data-clubs="{r.teamId}"><span class="rank">{r.rank}.</span> {#crest of=r.icon size="small" lazy=true /} <span class="name">{r.team}</span> <span class="count">{r.count}</span></a></li>{/for}
         </ol>
         {#if c.latest}<p class="special-latest"><a href="{c.latestLink}">{c.latest}</a></p>{/if}
         {/if}
@@ -264,7 +264,7 @@
     <ol class="comebacks">
       {#for r in c.rows}
       <li>
-        <a class="team" href="{r.teamLink}">{#crest src=r.icon size="small" lazy=true /} {r.team}</a>
+        <a class="team" href="{r.teamLink}">{#crest of=r.icon size="small" lazy=true /} {r.team}</a>
         <span class="comeback-bar" aria-hidden="true"><span class="dropped"><span style="width: {r.droppedWidth}%"></span></span><span class="won"><span style="width: {r.wonWidth}%"></span></span></span>
         <span class="figures">{r.sentence}</span>
       </li>

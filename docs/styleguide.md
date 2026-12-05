@@ -152,7 +152,8 @@ der Navigation erlaubt „Wie System", „Hell" und „Dunkel"; die Wahl liegt n
   gedämpfter Marker (55 % Deckkraft, nur der Marker, nie die Ziffer) = Relegation/Play-off.
 - **Wappen**: `object-fit: contain`, auf der Bühne auf einer weißen runden Scheibe
   (`.crest.large`), sonst ohne Teller. Größen: 1,1 rem (Tabelle), 1,4 rem (Paarungen),
-  2,4 rem (Spielkopf), 5,5 rem (Vereinsseite).
+  2,4 rem (Spielkopf), 5,5 rem (Vereinsseite). Fehlt ein Wappen, steht eine gefüllte Scheibe mit dem
+  Vereinskürzel (`.crest.is-missing` / `.crest-code`, `--line` mit `--ink`, auf der Bühne weiß mit Rasen-Grün).
 - **Schaltflächen**: `.button` (Aktion, gefüllt `--ink`), `.link-button` (Navigation,
   Rahmen). Wege zur KI-Vorschau tragen den lila Rahmen (`.link-button.ai`).
 - **KI-Plakette** (`.ki-chip`): das Wort „KI" in `--ki-deep` auf `--ki-wash`, Radius 4 px, Text-Schrift

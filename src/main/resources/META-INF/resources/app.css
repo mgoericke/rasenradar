@@ -660,7 +660,7 @@ h2 { font-size: 1.35rem; }
   .top-stage-score small { font-size: .78rem; }
   .top-stage-club p { font-size: .9rem; }
   .top-stage-club b { font-size: 1.2rem; }
-  .stage-form li { width: 1.2rem; height: 1.2rem; font-size: .7rem; }
+  .stage-form li { width: 1.25rem; height: 1.25rem; font-size: .75rem; }
   .stage-form { gap: .2rem; }
   .stage-nav { top: auto; bottom: .5rem; width: 2.4rem; height: 2.4rem; }
   .stage-nav.prev { left: 1.4rem; }
@@ -837,7 +837,7 @@ h2 { font-size: 1.35rem; }
   padding: .55rem 1rem; cursor: pointer;
 }
 .button:hover { background: var(--turf-a); color: var(--turf-ink); }
-.link-button { display: inline-block; font-weight: 500; border: 1px solid var(--line); border-radius: 8px; padding: .4rem .8rem; background: var(--surface); }
+.link-button { display: inline-block; font: inherit; font-weight: 500; border: 1px solid var(--line); border-radius: 8px; padding: .4rem .8rem; background: var(--surface); }
 .link-button:hover { border-color: var(--ink); }
 /* the way to the forecast carries the KI lilac — nothing else does */
 .link-button.ai { border-color: var(--accent); }
@@ -1122,8 +1122,8 @@ h2 { font-size: 1.35rem; }
 .older-forecast summary:hover { color: var(--ink); }
 .older-forecast[open] summary { color: var(--ink); }
 .older-forecast .forecast { margin: .8rem 0 1rem; }
-.objection-badge { display: inline-block; font-family: var(--text); font-size: .7rem; font-weight: 600; letter-spacing: 0; color: var(--loss); border: 1px solid var(--loss); border-radius: 4px; padding: .05rem .35rem; vertical-align: middle; }
-.contrarian-badge { display: inline-block; font-family: var(--text); font-size: .7rem; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 4px; padding: .05rem .35rem; vertical-align: middle; }
+.objection-badge { display: inline-block; font-family: var(--text); font-size: .75rem; font-weight: 600; letter-spacing: 0; color: var(--loss); border: 1px solid var(--loss); border-radius: 4px; padding: .05rem .35rem; vertical-align: middle; }
+.contrarian-badge { display: inline-block; font-family: var(--text); font-size: .75rem; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 4px; padding: .05rem .35rem; vertical-align: middle; }
 .blindspots-note { font-size: .82rem; margin: .8rem 0 0; }
 
 /* Spec 05, step 9: the static "So entsteht eine Prognose" page */
@@ -1596,7 +1596,31 @@ h2 { font-size: 1.35rem; }
 @media print { .next-match { display: none !important; } }
 /* story r002: the box stays when there is no crest (an empty disc) or it fails to load (hidden, no broken icon) */
 span.crest { display: inline-block; flex: none; box-sizing: border-box; }
-.crest.is-missing { border: 1px dashed var(--line); border-radius: 50%; }
+/* no crest file yet: a filled disc with the club code (styleguide "Wappen"). The disc is its own size
+   container, so the code scales with every crest size and drops out where three letters no longer fit.
+   display stays untouched: lists hide crests on phones (.fixture .crest, .stream-row .crest).
+   --line, not --mow-b: rows sit on --mow-a/--mow-b stripes, a --mow-b disc vanishes on every other row. */
+.crest.is-missing {
+  vertical-align: middle; container-type: inline-size;
+  border: 0; border-radius: 50%; overflow: hidden;
+  background: var(--line); color: var(--ink);
+}
+.crest-code {
+  display: grid; place-items: center; height: 100%;
+  font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: .01em;
+  font-size: max(.75rem, 36cqi);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap; user-select: none;
+}
+@container (max-width: 16px) { .crest-code { display: none; } }
+/* on a stage the crest sits on the white plate; turf ink would vanish on dark turf, so light-mode turf ink */
+.scoreboard .crest.is-missing, .top-stage .crest.is-missing { background: #fff; color: var(--turf-a); }
+:root[data-theme="dark"] .scoreboard .crest.is-missing,
+:root[data-theme="dark"] .top-stage .crest.is-missing { color: #1C5530; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .scoreboard .crest.is-missing,
+  :root:not([data-theme="light"]) .top-stage .crest.is-missing { color: #1C5530; }
+}
 .crest.is-broken { visibility: hidden; }
 .fixture .home, .fixture .away { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
 .fixture .home { justify-content: flex-end; }
@@ -1660,7 +1684,7 @@ span.crest { display: inline-block; flex: none; box-sizing: border-box; }
 .accuracy-details[open] summary { color: var(--ink); margin-bottom: .8rem; }
 
 /* backtests: clearly marked wherever a forecast appears */
-.backtest-badge { display: inline-block; font-family: var(--text); font-size: .7rem; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 4px; padding: .05rem .35rem; vertical-align: middle; }
+.backtest-badge { display: inline-block; font-family: var(--text); font-size: .75rem; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 4px; padding: .05rem .35rem; vertical-align: middle; }
 .button.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--ink); }
 .actual-result { margin: 0 0 1rem; color: var(--ink-soft); }
 
@@ -1800,7 +1824,7 @@ details.round > summary:focus-visible { outline: 2px solid var(--ink); outline-o
 .cup-tier h3 { display: flex; align-items: center; gap: .45rem; font: 600 .95rem var(--text); margin: 0 0 .5rem; }
 .cup-tier h3 .muted { font-weight: 400; }
 .cup-crests { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .6rem .4rem; }
-.cup-crests a { display: grid; justify-items: center; gap: .3rem; text-decoration: none; color: var(--ink-soft); font-size: .74rem; text-align: center; line-height: 1.2; }
+.cup-crests a { display: grid; justify-items: center; gap: .3rem; text-decoration: none; color: var(--ink-soft); font-size: .75rem; text-align: center; line-height: 1.2; }
 .cup-crests a:hover { color: var(--ink); }
 .cup-crests a:hover span { text-decoration: underline; }
 .cup-crests .crest.large { width: 2.6rem; height: 2.6rem; }

@@ -15,8 +15,8 @@
   </ul>
   {#else}
   <div class="compare-clubs">
-    <a class="compare-club" href="{page.a.link}">{#crest src=page.a.icon size="small" /} <span>{page.a.name}</span>{#if page.a.position} <span class="muted">Platz {page.a.position}</span>{/if}</a>
-    <a class="compare-club is-right" href="{page.b.link}">{#if page.b.position}<span class="muted">Platz {page.b.position}</span> {/if}<span>{page.b.name}</span> {#crest src=page.b.icon size="small" /}</a>
+    <a class="compare-club" href="{page.a.link}">{#crest of=page.a.icon size="small" /} <span>{page.a.name}</span>{#if page.a.position} <span class="muted">Platz {page.a.position}</span>{/if}</a>
+    <a class="compare-club is-right" href="{page.b.link}">{#if page.b.position}<span class="muted">Platz {page.b.position}</span> {/if}<span>{page.b.name}</span> {#crest of=page.b.icon size="small" /}</a>
   </div>
   <section class="compare-block" aria-labelledby="compare-bars-title">
     <h2 id="compare-bars-title">In Zahlen</h2>

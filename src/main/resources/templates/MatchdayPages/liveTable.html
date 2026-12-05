@@ -15,7 +15,7 @@
         <td class="pos">{r.position}</td>
         <td class="move" title="{r.moveDescription}"><span aria-hidden="true">{r.moveLabel}</span><span class="sr-only">{r.moveDescription}</span></td>
         <td class="team">
-          <a href="{r.teamLink}">{#crest src=r.icon size="small" lazy=true /} <span class="name-long">{r.team}</span><span class="name-short">{r.teamShort}</span></a>
+          <a href="{r.teamLink}">{#crest of=r.icon size="small" lazy=true /} <span class="name-long">{r.team}</span><span class="name-short">{r.teamShort}</span></a>
           {#if r.live}<span class="live-chip {r.liveClass}">{r.live}</span>{/if}
         </td>
         <td>{r.played}</td><td>{r.difference}</td><td class="points">{r.points}</td>

@@ -16,13 +16,15 @@ import java.util.Optional;
  * Stories r034 and r060: the home ground of every club, from {@code stadiums.jsonl} on the class
  * path (one JSON object per line, keyed by the OpenLigaDB team id). Read once; a club without a
  * line simply has no ground — no weather, no distance, no error. Covers the 36 clubs of 2026/27.
+ * A line may also carry the club's fan code ({@code "code"}, e.g. BVB), see {@link TeamCodes}.
  */
 public final class Stadiums {
 
     /** Derby threshold of story r060: grounds at most this far apart, as the crow flies. */
     public static final int DERBY_KM = 60;
 
-    public record Stadium(int teamId, String team, String stadium, String city, double lat, double lon) {
+    /** @param code the fan code shown in place of a missing crest; null where none is maintained */
+    public record Stadium(int teamId, String team, String code, String stadium, String city, double lat, double lon) {
     }
 
     private static final Map<Integer, Stadium> BY_TEAM = load();

@@ -20,9 +20,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Story r060: kilometres to the away grounds and the derbies of a season. */
 class TravelCalculatorTest {
 
-    private static final Stadium KOELN = new Stadium(65, "1. FC Köln", "RheinEnergieStadion", "Köln", 50.9335, 6.8752);
-    private static final Stadium LEVERKUSEN = new Stadium(6, "Bayer 04 Leverkusen", "BayArena", "Leverkusen", 51.0383, 7.0022);
-    private static final Stadium MUENCHEN = new Stadium(40, "FC Bayern München", "Allianz Arena", "München", 48.2188, 11.6247);
+    private static final Stadium KOELN = new Stadium(65, "1. FC Köln", null, "RheinEnergieStadion", "Köln", 50.9335, 6.8752);
+    private static final Stadium LEVERKUSEN = new Stadium(6, "Bayer 04 Leverkusen", null, "BayArena", "Leverkusen", 51.0383, 7.0022);
+    private static final Stadium MUENCHEN = new Stadium(40, "FC Bayern München", null, "Allianz Arena", "München", 48.2188, 11.6247);
 
     private static Team team(String name) {
         Team t = new Team();

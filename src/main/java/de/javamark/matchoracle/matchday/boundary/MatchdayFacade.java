@@ -60,7 +60,7 @@ public class MatchdayFacade {
      * Story r007, one club in the table "nach KI-Vorschau": {@code change} is places up (positive) or
      * down against the table now.
      */
-    public record ProjectedClub(long teamId, String name, String shortName, String crest, String link,
+    public record ProjectedClub(long teamId, String name, String shortName, MatchdayPageModels.Crest crest, String link,
                                 int position, int played, int goalDifference, int points, int change) {
 
         public String changeLabel() {
@@ -215,7 +215,7 @@ public class MatchdayFacade {
         List<ProjectedClub> clubs = projected.positions().stream().map(p -> {
             Team t = p.team();
             int was = current.of(t).map(StandingPosition::position).orElse(p.position());
-            return new ProjectedClub(t.id, t.name, shortName(t), MatchdayPageModels.crestLink(t),
+            return new ProjectedClub(t.id, t.name, shortName(t), MatchdayPageModels.crest(t),
                     MatchdayPageModels.teamLink(t, shortcut), p.position(), p.balance().played(),
                     p.balance().goalDifference(), p.balance().points(), was - p.position());
         }).toList();

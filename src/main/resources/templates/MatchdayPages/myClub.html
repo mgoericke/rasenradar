@@ -17,7 +17,7 @@
   <h2>{l.name}</h2>
   <ul class="my-club-list">
     {#for c in l.clubs}
-    <li><button type="button" class="my-club-option" data-club-choose data-club-id="{c.id}" data-club-name="{c.name}" data-club-short="{c.shortName}" aria-pressed="false">{#crest src=c.crest lazy=true /} <span>{c.name}</span></button></li>
+    <li><button type="button" class="my-club-option" data-club-choose data-club-id="{c.id}" data-club-name="{c.name}" data-club-short="{c.shortName}" aria-pressed="false">{#crest of=c.crest lazy=true /} <span>{c.name}</span></button></li>
     {/for}
   </ul>
   {/for}

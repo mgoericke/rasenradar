@@ -1,5 +1,6 @@
 package de.javamark.matchoracle.matchday.boundary;
 
+import de.javamark.matchoracle.matchday.control.TeamCodes;
 import de.javamark.matchoracle.matchday.entity.Balance;
 import de.javamark.matchoracle.matchday.entity.Goal;
 import de.javamark.matchoracle.matchday.entity.GoalTiming;
@@ -217,7 +218,7 @@ public final class MatchdayPageModels {
      * division it plays in.
      */
     record MatchRow(long id, String link, String time, String home, String away, String homeShort, String awayShort,
-                    String homeIcon, String awayIcon,
+                    Crest homeIcon, Crest awayIcon,
                     String score, String halfTime, boolean played, boolean provisional, boolean live,
                     String liveScore, boolean watched, String decision, String homeTier, String awayTier,
                     long homeId, long awayId, String weekday) {
@@ -230,7 +231,7 @@ public final class MatchdayPageModels {
             return new MatchRow(m.id, "/" + leagueShortcut + "/matches/" + m.id,
                     TIME.format(m.kickoff.atZone(DISPLAY_ZONE)),
                     m.homeTeam.name, m.awayTeam.name, m.homeTeam.shortName, m.awayTeam.shortName,
-                    crestLink(m.homeTeam), crestLink(m.awayTeam),
+                    crest(m.homeTeam), crest(m.awayTeam),
                     m.fullTimeScore == null ? null : m.fullTimeScore.home + ":" + m.fullTimeScore.away,
                     m.halfTimeScore == null ? null : m.halfTimeScore.home + ":" + m.halfTimeScore.away,
                     m.isPlayed(), m.isPlayed() && m.resultStatus == ResultStatus.PROVISIONAL,
@@ -255,7 +256,7 @@ public final class MatchdayPageModels {
      * clubs that went out with the round they lost in, latest round first. {@code winner} once the
      * final is played.
      */
-    record CupField(List<CupTierGroup> remaining, List<CupExit> out, String winner, String winnerIcon) {
+    record CupField(List<CupTierGroup> remaining, List<CupExit> out, String winner, Crest winnerIcon) {
         public int remainingCount() {
             return remaining.stream().mapToInt(g -> g.clubs().size()).sum();
         }
@@ -264,7 +265,7 @@ public final class MatchdayPageModels {
     record CupTierGroup(String tier, String cssClass, List<CupClub> clubs) {
     }
 
-    record CupClub(String name, String icon, String link) {
+    record CupClub(String name, Crest icon, String link) {
     }
 
     record CupExit(String round, List<String> clubs) {
@@ -354,7 +355,7 @@ public final class MatchdayPageModels {
     }
 
     /** The winner of the previous edition and its way through the final round. */
-    record Holder(String season, String team, String icon, List<HolderStep> path) {
+    record Holder(String season, String team, Crest icon, List<HolderStep> path) {
     }
 
     record HolderStep(String round, String pairing, String score, String decision, String link) {
@@ -417,7 +418,7 @@ public final class MatchdayPageModels {
         return "";
     }
 
-    record StandingRow(int position, String team, String teamLink, String icon, int played, int wins, int draws, int losses,
+    record StandingRow(int position, String team, String teamLink, Crest icon, int played, int wins, int draws, int losses,
                        String goals, String difference, int points, String zone, String teamShort, List<ResultRow> form,
                        long teamId) {
         static StandingRow of(StandingPosition p, League league) {
@@ -428,7 +429,7 @@ public final class MatchdayPageModels {
         static StandingRow of(StandingPosition p, League league, List<TeamMatchView> form) {
             Balance b = p.balance();
             int diff = b.goalDifference();
-            return new StandingRow(p.position(), p.team().name, MatchdayPageModels.teamLink(p.team(), league.sourceShortcut()), MatchdayPageModels.crestLink(p.team()),
+            return new StandingRow(p.position(), p.team().name, MatchdayPageModels.teamLink(p.team(), league.sourceShortcut()), MatchdayPageModels.crest(p.team()),
                     b.played(), b.wins(), b.draws(), b.losses(),
                     b.goalsFor() + ":" + b.goalsAgainst(), (diff > 0 ? "+" : "") + diff, b.points(), MatchdayPageModels.zone(league, p.position()),
                     p.team().shortName == null ? p.team().name : p.team().shortName,
@@ -443,6 +444,17 @@ public final class MatchdayPageModels {
     /** Must match {@code CrestResource}'s {@code @Path("/crests/{teamId}/{file}")}; null until the crest is downloaded. */
     static String crestLink(Team team) {
         return team.crestFile == null ? null : "/crests/" + team.id + "/" + team.crestFile;
+    }
+
+    /**
+     * A club crest as the pages show it ({@code tags/crest.html}): the served file, or — while none
+     * is stored — the club code for the filled disc that stands in for it (styleguide "Wappen").
+     */
+    public record Crest(String src, String code) {
+    }
+
+    static Crest crest(Team team) {
+        return team == null ? null : new Crest(crestLink(team), TeamCodes.of(team.externalId, team.name, team.shortName));
     }
 
     /** Must match {@code SeasonOutlookPages}'s {@code @Path("/{league}/{season}/teams/{id}/outlook")} (spec 04). */
@@ -684,7 +696,7 @@ public final class MatchdayPageModels {
     }
 
     /** {@code move}: places up (positive) or down against the table before kickoff; {@code live} is empty for a club not playing. */
-    record LiveRow(int position, int move, long teamId, String team, String teamShort, String icon, String teamLink,
+    record LiveRow(int position, int move, long teamId, String team, String teamShort, Crest icon, String teamLink,
                    int played, String difference, int points, String live, String liveClass) {
 
         public String moveLabel() {
@@ -970,7 +982,7 @@ public final class MatchdayPageModels {
 
     /** One match of the club's season schedule from the club's point of view; unplayed matches have no score. */
     /** {@code section} is the round's name in a cup ("Achtelfinale") and "3. Spieltag" elsewhere. */
-    record ScheduleRow(int matchday, String section, String date, String time, String opponent, String opponentIcon,
+    record ScheduleRow(int matchday, String section, String date, String time, String opponent, Crest opponentIcon,
                        boolean home, String score, TeamResult result, boolean provisional, String decision, String link) {
         static ScheduleRow of(Match m, Team team, String leagueShortcut) {
             boolean home = m.homeTeam.equals(team);
@@ -984,7 +996,7 @@ public final class MatchdayPageModels {
             }
             return new ScheduleRow(m.matchday.number, m.matchday.displayName(),
                     DAY_SHORT.format(m.kickoff.atZone(DISPLAY_ZONE)), TIME.format(m.kickoff.atZone(DISPLAY_ZONE)),
-                    opponent.name, MatchdayPageModels.crestLink(opponent), home, score, result,
+                    opponent.name, MatchdayPageModels.crest(opponent), home, score, result,
                     m.isPlayed() && m.resultStatus == ResultStatus.PROVISIONAL,
                     decisionLabel(m.decision, m.penaltyScore), "/" + leagueShortcut + "/matches/" + m.id);
         }
@@ -1092,11 +1104,11 @@ public final class MatchdayPageModels {
         }
     }
 
-    record LeagueScorerRow(int rank, String name, String team, String teamShort, String crest, int goals, int penalties) {
+    record LeagueScorerRow(int rank, String name, String team, String teamShort, Crest crest, int goals, int penalties) {
     }
 
     /** How a club appears beside its scorers: short name for narrow tables, crest link or null. */
-    record ClubLook(String shortName, String crest) {
+    record ClubLook(String shortName, Crest crest) {
     }
 
     /** {@code leagues}: the switch between the two Bundesligas, empty for other competitions. */
@@ -1292,7 +1304,7 @@ public final class MatchdayPageModels {
                        List<DuelRow> duels, boolean provisional, String error) {
     }
 
-    record CompareClub(long id, String name, String shortName, String icon, String link, Integer position) {
+    record CompareClub(long id, String name, String shortName, Crest icon, String link, Integer position) {
     }
 
     /**
@@ -1365,7 +1377,7 @@ public final class MatchdayPageModels {
     }
 
     /** One club in a Heimvorteil list: points per game at home and away, bar widths in percent of 3 points. */
-    record HomeAwayRow(String team, String teamLink, String icon, String home, String away, int homeWidth, int awayWidth,
+    record HomeAwayRow(String team, String teamLink, Crest icon, String home, String away, int homeWidth, int awayWidth,
                        int homeGames, int awayGames) {
         static HomeAwayRow of(de.javamark.matchoracle.matchday.control.HomeAdvantageCalculator.ClubSplit c, String shortcut) {
             Team t = c.team();
@@ -1374,18 +1386,18 @@ public final class MatchdayPageModels {
             String home = same ? String.format(Locale.GERMAN, "%.2f", c.homePerGame()) : decimal(c.homePerGame());
             String away = same ? String.format(Locale.GERMAN, "%.2f", c.awayPerGame()) : decimal(c.awayPerGame());
             return new HomeAwayRow(t.shortName == null || t.shortName.isBlank() ? t.name : t.shortName,
-                    MatchdayPageModels.teamLink(t, shortcut), MatchdayPageModels.crestLink(t), home, away,
+                    MatchdayPageModels.teamLink(t, shortcut), MatchdayPageModels.crest(t), home, away,
                     (int) Math.round(c.homePerGame() / 3 * 100), (int) Math.round(c.awayPerGame() / 3 * 100),
                     c.homeGames(), c.awayGames());
         }
     }
 
     /** Story r068: one running streak — the club, the sentence and its results, oldest first. */
-    record StreakRow(String team, String teamLink, String icon, String sentence, List<ResultRow> results) {
+    record StreakRow(String team, String teamLink, Crest icon, String sentence, List<ResultRow> results) {
         static StreakRow of(de.javamark.matchoracle.matchday.control.StreakCalculator.Streak s, String shortcut) {
             Team t = s.team();
             return new StreakRow(t.shortName == null || t.shortName.isBlank() ? t.name : t.shortName,
-                    MatchdayPageModels.teamLink(t, shortcut), MatchdayPageModels.crestLink(t),
+                    MatchdayPageModels.teamLink(t, shortcut), MatchdayPageModels.crest(t),
                     streakSentence(s.kind(), s.length(), s.wholeSeason()),
                     s.matches().stream().map(v -> ResultRow.of(v, shortcut)).toList());
         }
@@ -1505,10 +1517,10 @@ public final class MatchdayPageModels {
         }
     }
 
-    record SpecialGoalClub(long teamId, int rank, String team, String icon, String teamLink, int count) {
+    record SpecialGoalClub(long teamId, int rank, String team, Crest icon, String teamLink, int count) {
         static SpecialGoalClub of(de.javamark.matchoracle.matchday.control.SpecialGoalsCalculator.ClubCount cc, String shortcut) {
             Team t = cc.team();
-            return new SpecialGoalClub(t.id == null ? 0 : t.id, cc.rank(), shortOrName(t), MatchdayPageModels.crestLink(t),
+            return new SpecialGoalClub(t.id == null ? 0 : t.id, cc.rank(), shortOrName(t), MatchdayPageModels.crest(t),
                     MatchdayPageModels.teamLink(t, shortcut), cc.count());
         }
     }
@@ -1517,7 +1529,7 @@ public final class MatchdayPageModels {
     record ComebackView(int matches, int excluded, boolean any, String lead, String leadLink, List<ComebackRow> rows) {
         static ComebackView of(de.javamark.matchoracle.matchday.control.ComebackCalculator.Comebacks c, String shortcut) {
             int scale = Math.max(1, c.clubs().stream().mapToInt(r -> Math.max(r.won(), r.dropped())).max().orElse(1));
-            var rows = c.clubs().stream().map(r -> new ComebackRow(shortOrName(r.team()), MatchdayPageModels.crestLink(r.team()),
+            var rows = c.clubs().stream().map(r -> new ComebackRow(shortOrName(r.team()), MatchdayPageModels.crest(r.team()),
                     MatchdayPageModels.teamLink(r.team(), shortcut), r.won(), r.dropped(),
                     (int) Math.round(100.0 * r.won() / scale), (int) Math.round(100.0 * r.dropped() / scale))).toList();
             String lead = null, link = null;
@@ -1534,7 +1546,7 @@ public final class MatchdayPageModels {
         }
     }
 
-    record ComebackRow(String team, String icon, String teamLink, int won, int dropped, int wonWidth, int droppedWidth) {
+    record ComebackRow(String team, Crest icon, String teamLink, int won, int dropped, int wonWidth, int droppedWidth) {
         /** "6 geholt, 0 verspielt" — what a screen reader hears per club. */
         public String sentence() {
             return won + " geholt, " + dropped + " verspielt";
@@ -1553,7 +1565,7 @@ public final class MatchdayPageModels {
                 byPair.put(m.homeTeam.id + "-" + m.awayTeam.id, m);
             }
             List<CrossTeam> teams = order.stream().map(t -> new CrossTeam(t.name, shortOrName(t),
-                    MatchdayPageModels.teamLink(t, shortcut), MatchdayPageModels.crestLink(t))).toList();
+                    MatchdayPageModels.teamLink(t, shortcut), MatchdayPageModels.crest(t))).toList();
             List<List<CrossCell>> rows = new java.util.ArrayList<>();
             for (Team home : order) {
                 List<CrossCell> row = new java.util.ArrayList<>();
@@ -1586,7 +1598,7 @@ public final class MatchdayPageModels {
         }
     }
 
-    record CrossTeam(String name, String shortName, String link, String icon) {
+    record CrossTeam(String name, String shortName, String link, Crest icon) {
     }
 
     /** {@code kind}: home, draw, away, open or self (the diagonal). */
@@ -1606,7 +1618,7 @@ public final class MatchdayPageModels {
             List<ReachLine> lines = r.thresholds().stream()
                     .map(t -> new ReachLine(t.label(), t.points(), percent(t.points(), scale))).toList();
             List<ReachRow> rows = r.clubs().stream().map(c -> new ReachRow(c.position(), shortOrName(c.team()),
-                    MatchdayPageModels.crestLink(c.team()), MatchdayPageModels.teamLink(c.team(), shortcut),
+                    MatchdayPageModels.crest(c.team()), MatchdayPageModels.teamLink(c.team(), shortcut),
                     c.points(), c.maximum(), c.pace(), c.titleOutOfReach(),
                     percent(c.points(), scale), percent(c.maximum(), scale), c.pace() == null ? null : percent(c.pace(), scale))).toList();
             var leader = r.clubs().getFirst();
@@ -1637,7 +1649,7 @@ public final class MatchdayPageModels {
             var clubs = r.clubs();
             Map<Integer, List<AxisClub>> byPoints = new java.util.TreeMap<>(java.util.Comparator.reverseOrder());
             clubs.forEach(c -> byPoints.computeIfAbsent(c.points(), p -> new java.util.ArrayList<>())
-                    .add(new AxisClub(shortOrName(c.team()), crestLink(c.team()), teamLink(c.team(), shortcut), c.position())));
+                    .add(new AxisClub(shortOrName(c.team()), crest(c.team()), teamLink(c.team(), shortcut), c.position())));
             List<AxisRow> rows = new java.util.ArrayList<>();
             Integer above = null;
             for (var e : byPoints.entrySet()) {
@@ -1678,7 +1690,7 @@ public final class MatchdayPageModels {
     record AxisRow(int points, int gap, List<AxisClub> clubs, List<AxisLine> lines) {
     }
 
-    record AxisClub(String name, String icon, String link, int position) {
+    record AxisClub(String name, Crest icon, String link, int position) {
     }
 
     record AxisLine(String label, String zone) {
@@ -1687,7 +1699,7 @@ public final class MatchdayPageModels {
     record ReachLine(String label, int points, int at) {
     }
 
-    record ReachRow(int position, String team, String icon, String teamLink, int points, int maximum, Integer pace,
+    record ReachRow(int position, String team, Crest icon, String teamLink, int points, int maximum, Integer pace,
                     boolean titleOutOfReach, int pointsAt, int maximumAt, Integer paceAt) {
     }
 
@@ -1697,7 +1709,7 @@ public final class MatchdayPageModels {
             int clubs = r.clubs().size();
             long ranked = r.clubs().stream().filter(c -> c.rank() != null).count();
             List<RunInRow> rows = r.clubs().stream().map(c -> new RunInRow(c.position(), shortOrName(c.team()),
-                    MatchdayPageModels.crestLink(c.team()), MatchdayPageModels.teamLink(c.team(), shortcut),
+                    MatchdayPageModels.crest(c.team()), MatchdayPageModels.teamLink(c.team(), shortcut),
                     c.cells().stream().map(cell -> RunInCell.of(cell, clubs, shortcut)).toList(),
                     c.averagePosition() == null ? "–" : "Ø " + decimal(c.averagePosition()),
                     c.rank() == null ? "keine Spiele mehr" : c.rank() + ". schwerstes von " + ranked)).toList();
@@ -1705,11 +1717,11 @@ public final class MatchdayPageModels {
         }
     }
 
-    record RunInRow(int position, String team, String icon, String teamLink, List<RunInCell> cells, String average, String rank) {
+    record RunInRow(int position, String team, Crest icon, String teamLink, List<RunInCell> cells, String average, String rank) {
     }
 
     /** {@code state}: open, played or free; {@code shade} in percent of ink — the stronger the opponent, the darker. */
-    record RunInCell(String state, String opponent, String icon, String venue, int opponentPosition, int shade, boolean light,
+    record RunInCell(String state, String opponent, Crest icon, String venue, int opponentPosition, int shade, boolean light,
                      String link, String label) {
         static RunInCell of(de.javamark.matchoracle.matchday.control.RunInCalculator.Cell c, int clubs, String shortcut) {
             return switch (c.state()) {
@@ -1719,7 +1731,7 @@ public final class MatchdayPageModels {
                     var f = c.fixture();
                     int shade = clubs <= 1 ? 10 : 10 + (int) Math.round(65.0 * (clubs - f.opponentPosition()) / (clubs - 1));
                     String venue = f.home() ? "H" : "A";
-                    yield new RunInCell("open", shortOrName(f.opponent()), MatchdayPageModels.crestLink(f.opponent()), venue,
+                    yield new RunInCell("open", shortOrName(f.opponent()), MatchdayPageModels.crest(f.opponent()), venue,
                             f.opponentPosition(), shade, shade > 50, "/" + shortcut + "/matches/" + f.match().id,
                             c.matchday() + ". Spieltag: " + (f.home() ? "zu Hause gegen " : "bei ") + shortOrName(f.opponent())
                                     + ", Platz " + f.opponentPosition());
@@ -1838,7 +1850,7 @@ public final class MatchdayPageModels {
         static LastYearView of(de.javamark.matchoracle.matchday.control.LastYearCalculator.LastYear y, String shortcut) {
             int scale = Math.max(1, y.clubs().stream().mapToInt(c -> Math.abs(c.difference())).max().orElse(1));
             List<LastYearRow> rows = y.clubs().stream().map(c -> new LastYearRow(shortOrName(c.team()),
-                    MatchdayPageModels.crestLink(c.team()), MatchdayPageModels.teamLink(c.team(), shortcut),
+                    MatchdayPageModels.crest(c.team()), MatchdayPageModels.teamLink(c.team(), shortcut),
                     c.otherLeague() == null ? null : "(" + (c.otherLeague() == League.BUNDESLIGA_1 ? "1. Liga" : "2. Liga") + ")",
                     c.points() + " statt " + c.pointsThen() + " nach " + c.games() + (c.games() == 1 ? " Spiel" : " Spielen"),
                     (c.difference() > 0 ? "+" : c.difference() < 0 ? "\u2212" : "±") + Math.abs(c.difference()),
@@ -1856,7 +1868,7 @@ public final class MatchdayPageModels {
     }
 
     /** {@code width}: the bar in percent of the row's half — to the right for more points, to the left for fewer. */
-    record LastYearRow(String team, String icon, String teamLink, String otherLeague, String figures, String difference,
+    record LastYearRow(String team, Crest icon, String teamLink, String otherLeague, String figures, String difference,
                        String direction, int width) {
     }
 
@@ -1916,9 +1928,9 @@ public final class MatchdayPageModels {
      * Story r003: one club of the two Bundesligas as "Mein Verein". The choice lives in the browser
      * only (localStorage, see nav.js); the server just lists the clubs and resolves the club's link.
      */
-    record MyClubChoice(long id, String name, String shortName, String crest) {
+    record MyClubChoice(long id, String name, String shortName, Crest crest) {
         static MyClubChoice of(Team t) {
-            return new MyClubChoice(t.id, t.name, t.shortName == null || t.shortName.isBlank() ? t.name : t.shortName, crestLink(t));
+            return new MyClubChoice(t.id, t.name, t.shortName == null || t.shortName.isBlank() ? t.name : t.shortName, MatchdayPageModels.crest(t));
         }
 
         /** League-free, so the link survives promotion and relegation (MatchdayPages.myClub). */
@@ -1931,7 +1943,7 @@ public final class MatchdayPageModels {
      * Story r092: the bar with the next match of "Mein Verein" on every page. Server-made and
      * fetched by nav.js every minute, so the countdown moves on without a page reload.
      */
-    record NextMatchBar(String title, String when, String countdown, String opponentCrest, String link,
+    record NextMatchBar(String title, String when, String countdown, Crest opponentCrest, String link,
                         boolean live, String score, boolean provisional) {
 
         private static final DateTimeFormatter WEEKDAY_DATE = DateTimeFormatter.ofPattern("EE, d.M.", Locale.GERMAN);
@@ -1958,7 +1970,7 @@ public final class MatchdayPageModels {
             Score shown = m.isPlayed() ? m.fullTimeScore : live ? m.liveScore : null;
             return new NextMatchBar(clubName + (home ? " gegen " : " bei ") + opponentName,
                     when(m.kickoff, now), live || m.isPlayed() ? null : countdown(m.kickoff, now),
-                    crestLink(opponent), "/" + m.matchday.league.sourceShortcut() + "/matches/" + m.id,
+                    crest(opponent), "/" + m.matchday.league.sourceShortcut() + "/matches/" + m.id,
                     live, shown == null ? null : shown.home + ":" + shown.away,
                     m.isPlayed() && m.resultStatus == ResultStatus.PROVISIONAL);
         }
@@ -1993,7 +2005,7 @@ public final class MatchdayPageModels {
     record MyClubPage(Nav nav, List<MyClubLeague> leagues) {
     }
 
-    record TeamPage(Nav nav, String season, int seasonYear, boolean currentSeason, String name, String icon,
+    record TeamPage(Nav nav, String season, int seasonYear, boolean currentSeason, String name, Crest icon,
                     Integer position, String zone, BalanceRow total, boolean standingsProvisional,
                     List<SeasonChip> otherSeasons, List<ScheduleRow> schedule, BalanceRow home, BalanceRow away,
                     List<ScorerRow> scorers, String goalTimingJson, String chartJson, String outlookLink, DataInfo data,
