@@ -16,6 +16,13 @@ class AiTextTest {
     }
 
     @Test
+    void jsonBracketsLeftInTheTextDoNotReachTheReader() {
+        assertEquals("Der jüngste Kantersieg fiel daheim gegen Schalke.", AiText.forDisplay("Der jüngste Kantersieg fiel daheim gegen Schalke.}{"));
+        assertEquals("Die Datenlage ist entsprechend vage.", AiText.forDisplay("Die Datenlage ist entsprechend vage.} "));
+        assertEquals("Ein Satz mit {Klammer} mittendrin.", AiText.forDisplay("Ein Satz mit {Klammer} mittendrin."));
+    }
+
+    @Test
     void outcomeConstantsReadAsGerman() {
         assertEquals("Die Bewertungen stützen klar Heimsieg mit überwiegend hoher Sicherheit.",
                 AiText.forDisplay("Die Bewertungen stützen klar HOME_WIN mit überwiegend hoher Konfidenz."));
