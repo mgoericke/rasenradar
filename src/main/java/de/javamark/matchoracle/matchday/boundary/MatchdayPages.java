@@ -1018,7 +1018,7 @@ public class MatchdayPages {
             int diff = p.balance().goalDifference();
             return new LiveRow(p.position(), was - p.position(), t.id, t.name,
                     t.shortName == null || t.shortName.isBlank() ? t.name : t.shortName,
-                    MatchdayPageModels.crestLink(t), MatchdayPageModels.teamLink(t, shortcut),
+                    MatchdayPageModels.crest(t), MatchdayPageModels.teamLink(t, shortcut),
                     p.balance().played(), (diff > 0 ? "+" : "") + diff, p.balance().points(), text, css);
         }).toList();
         return new LiveTable(link, false, rows);
@@ -1345,7 +1345,7 @@ public class MatchdayPages {
                         MatchdayPageModels.decisionLabel(m.decision, m.penaltyScore),
                         "/" + shortcut + "/matches/" + m.id))
                 .toList();
-        return new MatchdayPageModels.Holder(MatchdayPageModels.seasonLabel(previous.get()), t.name, MatchdayPageModels.crestLink(t), path);
+        return new MatchdayPageModels.Holder(MatchdayPageModels.seasonLabel(previous.get()), t.name, MatchdayPageModels.crest(t), path);
     }
 
     /** Matches in kickoff order, grouped under their day label ("Donnerstag, 24. September"). */
@@ -1435,7 +1435,7 @@ public class MatchdayPages {
         Map<String, ClubLook> clubs = new HashMap<>();
         matches.forEach(m -> {
             for (Team t : List.of(m.homeTeam, m.awayTeam)) {
-                clubs.putIfAbsent(t.name, new ClubLook(t.shortName == null ? t.name : t.shortName, MatchdayPageModels.crestLink(t)));
+                clubs.putIfAbsent(t.name, new ClubLook(t.shortName == null ? t.name : t.shortName, MatchdayPageModels.crest(t)));
             }
         });
         return clubs;
@@ -1500,7 +1500,7 @@ public class MatchdayPages {
             List<CupClub> inTier = clubs.stream()
                     .filter(t -> !outIn.containsKey(t) && tierOf.apply(t) == tier)
                     .sorted(Comparator.comparing(MatchdayPages::shortName))
-                    .map(t -> new CupClub(t.name, MatchdayPageModels.crestLink(t), MatchdayPageModels.teamLink(t, shortcut)))
+                    .map(t -> new CupClub(t.name, MatchdayPageModels.crest(t), MatchdayPageModels.teamLink(t, shortcut)))
                     .toList();
             if (!inTier.isEmpty()) {
                 remaining.add(new CupTierGroup(tier.label(), "tier-" + tier.name().toLowerCase(java.util.Locale.ROOT), inTier));
@@ -1613,7 +1613,7 @@ public class MatchdayPages {
 
         Matchday reference = (played.isEmpty() ? schedule.get(0) : played.get(played.size() - 1)).matchday;
         List<de.javamark.matchoracle.matchday.entity.GoalTiming> timing = goalTimingCalculator.timingFor(team, league, season);
-        return new TeamPage(Nav.of(league), MatchdayPageModels.seasonLabel(season), season, currentSeason, team.name, MatchdayPageModels.crestLink(team),
+        return new TeamPage(Nav.of(league), MatchdayPageModels.seasonLabel(season), season, currentSeason, team.name, MatchdayPageModels.crest(team),
                 standing.map(p -> p.position()).orElse(null),
                 standing.map(p -> MatchdayPageModels.zone(league, p.position())).orElse(""),
                 BalanceRow.of("Gesamt", standing.map(p -> p.balance()).orElse(Balance.EMPTY)), standings.includesProvisional(),
@@ -1691,7 +1691,7 @@ public class MatchdayPages {
 
     private static MatchdayPageModels.CompareClub compareClub(Team t, String shortcut, Integer position) {
         return new MatchdayPageModels.CompareClub(t.id, t.name, t.shortName == null || t.shortName.isBlank() ? t.name : t.shortName,
-                MatchdayPageModels.crestLink(t), "/" + shortcut + "/teams/" + t.id, position);
+                MatchdayPageModels.crest(t), "/" + shortcut + "/teams/" + t.id, position);
     }
 
     /** Story r063: one profile per scorer of the club, keyed by the name the scorer list shows. */

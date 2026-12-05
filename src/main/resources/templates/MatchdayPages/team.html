@@ -7,7 +7,7 @@
 {#body}
 <article class="club">
   <header class="club-head">
-    {#crest src=page.icon size="hero" /}
+    {#crest of=page.icon size="hero" /}
     <div>
       <h1 class="club-name">{page.name}</h1>
       <p class="club-season">{page.nav.leagueName} {page.season}{#if !page.currentSeason} <span class="muted">· Vorsaison</span>{/if}</p>
@@ -60,7 +60,7 @@
         <span class="club-next-when">{r.date}{#if !r.score} · {r.time} Uhr{/if} · {#if page.hasTable}{r.matchday}. Spieltag{#else}{r.section}{/if}</span>
         <span class="club-next-match">
           <span class="venue">{#if r.home}Heim{#else}Ausw.{/if}</span>
-          <span class="opponent">{#crest src=r.opponentIcon size="small" /} {r.opponent}</span>
+          <span class="opponent">{#crest of=r.opponentIcon size="small" /} {r.opponent}</span>
           {#if r.score}<span class="pill {r.result.toString.toLowerCase} {#if r.provisional}is-provisional{/if}">{r.score}</span>{/if}
         </span>
       </a>
@@ -153,7 +153,7 @@
           <li><a href="{r.link}" class="tile {#if r.result}{r.result.toString.toLowerCase}{#else}open{/if}{#if r.provisional} is-provisional{/if}{#if r == page.next && !r.score} is-next{/if}"
                  aria-label="{r.matchday}. Spieltag: {#if r.home}zu Hause gegen{#else}bei{/if} {r.opponent}, {#if r.score}{r.score}, {#if r.provisional}vorläufig{#else}{#switch r.result}{#case WIN}Sieg{#case DRAW}Remis{#case LOSS}Niederlage{/switch}{/if}{#else}{r.date} {r.time} Uhr{#if r == page.next}, nächstes Spiel{/if}{/if}">
             <span class="md">{r.matchday}.</span>
-            {#crest src=r.opponentIcon size="small" lazy=true /}
+            {#crest of=r.opponentIcon size="small" lazy=true /}
             <span class="opp">{r.opponent}</span>
             <span class="venue">{#if r.home}H{#else}A{/if}</span>
             {#if r.score}<span class="res">{r.score}{#if !r.provisional} <b>{#switch r.result}{#case WIN}S{#case DRAW}U{#case LOSS}N{/switch}</b>{#else} <i>vorl.</i>{/if}</span>{#else}<span class="res when">{r.date}</span>{/if}
@@ -196,7 +196,7 @@
             <caption>{mo.label}</caption>
             <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
             <tbody>
-              {#for w in mo.weeks}<tr>{#for d in w}<td class="{#if !d.inMonth}out{/if}{#if d.today} today{/if}">{#if d.inMonth}{#if d.match}{#let r=d.match}<a href="{r.link}" class="cal-match {#if r.home}home{#else}away{/if}{#if r.result} {r.result.toString.toLowerCase}{/if}{#if r.provisional} is-provisional{/if}" title="{d.label(mo.label)}" aria-label="{d.label(mo.label)}"><span class="d">{d.day}</span>{#crest src=r.opponentIcon size="small" lazy=true /}{#if r.score}<span class="r">{#if r.provisional}vorl.{#else}{#switch r.result}{#case WIN}S{#case DRAW}U{#case LOSS}N{/switch}{/if}</span>{/if}</a>{/let}{#else}<span class="d">{d.day}</span>{/if}{/if}</td>{/for}</tr>{/for}
+              {#for w in mo.weeks}<tr>{#for d in w}<td class="{#if !d.inMonth}out{/if}{#if d.today} today{/if}">{#if d.inMonth}{#if d.match}{#let r=d.match}<a href="{r.link}" class="cal-match {#if r.home}home{#else}away{/if}{#if r.result} {r.result.toString.toLowerCase}{/if}{#if r.provisional} is-provisional{/if}" title="{d.label(mo.label)}" aria-label="{d.label(mo.label)}"><span class="d">{d.day}</span>{#crest of=r.opponentIcon size="small" lazy=true /}{#if r.score}<span class="r">{#if r.provisional}vorl.{#else}{#switch r.result}{#case WIN}S{#case DRAW}U{#case LOSS}N{/switch}{/if}</span>{/if}</a>{/let}{#else}<span class="d">{d.day}</span>{/if}{/if}</td>{/for}</tr>{/for}
             </tbody>
           </table>
           {/for}

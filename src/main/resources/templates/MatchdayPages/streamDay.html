@@ -13,11 +13,11 @@
         <a class="fixture" href="{r.match.link}" data-clubs="{r.match.homeId} {r.match.awayId}">
           <span class="home">
             <span class="team-name">{r.match.homeShort}</span>
-            {#crest src=r.match.homeIcon lazy=true /}
+            {#crest of=r.match.homeIcon lazy=true /}
           </span>
           {#score m=r.match /}
           <span class="away">
-            {#crest src=r.match.awayIcon lazy=true /}
+            {#crest of=r.match.awayIcon lazy=true /}
             <span class="team-name">{r.match.awayShort}</span>
           </span>
         </a>

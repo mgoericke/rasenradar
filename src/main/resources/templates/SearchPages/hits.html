@@ -5,7 +5,7 @@
 {#else}
 <ul class="search-hits">
   {#for h in hits}
-  <li><a href="{h.link}">{#crest src=h.icon lazy=true /}<span class="search-hit-text"><b>{h.label}</b><small>{h.hint}</small></span><em>{h.kind}</em></a></li>
+  <li><a href="{h.link}">{#crest of=h.icon lazy=true /}<span class="search-hit-text"><b>{h.label}</b><small>{h.hint}</small></span><em>{h.kind}</em></a></li>
   {/for}
 </ul>
 {/if}

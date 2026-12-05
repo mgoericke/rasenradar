@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy · Iteration 1 – Übersicht</title>
+<link rel="stylesheet" href="http://localhost:8080/app.css">
+<link rel="stylesheet" href="prototype.css">
+<link rel="stylesheet" href="dummy.css">
+<style>
+  .sizes { display:flex; flex-wrap:wrap; gap:1.6rem; align-items:end; margin:1rem 0 2rem; }
+  .sizes figure { margin:0; display:grid; justify-items:center; gap:.4rem; }
+  .sizes figcaption, .code-wall small { font-size:.8rem; color:var(--ink-mute); }
+  .code-wall { list-style:none; padding:0; margin:1rem 0 2rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr)); gap:1rem .5rem; }
+  .code-wall li { display:grid; justify-items:center; gap:.3rem; text-align:center; }
+  .codes { border-collapse:collapse; font-size:.9rem; }
+  .codes td, .codes th { text-align:left; padding:.25rem .8rem .25rem 0; }
+  .codes tr:nth-child(odd) td { background:var(--mow-a); }
+  .dummy-doc { grid-column: 1 / -1; max-width: 62rem; }
+  .dummy-doc section { margin-bottom:2.4rem; }
+  .page ul.plain { padding-left:1.1rem; }
+</style>
+</head>
+<body>
+<main class="page"><div class="dummy-doc">
+  <h1>Iteration 1: Feinschliff</h1>
+  <p>Fehlende Wappen sehen heute aus wie ein kaputtes Bild: ein gestrichelter Leerkreis. Auf rasen-radar.de
+     trifft das gerade 7 von 18 Vereinen der 1. Liga (Freiburg, Leipzig, Frankfurt, Augsburg, Stuttgart, Gladbach, Hoffenheim),
+     dazu Hertha, Bochum und Fürth: 42 Leerkreise allein auf <code>/bl1</code>. Vorschlag: eine Monogramm-Scheibe mit dem Kürzel des Vereins.</p>
+
+  <section>
+    <h2>Bildschirme</h2>
+    <ul class="plain">
+      <li><a href="spieltag.html">Spieltag + Tabelle</a> (<code>/bl1</code>): Paarungen mit Wappen 1,4 rem, Tabelle 1,1 rem</li>
+      <li><a href="startseite.html">Startseite</a> (<code>/</code>): Spieltags-Strom (Wappen dort mobil ausgeblendet), Tabelle</li>
+      <li><a href="verein.html">Vereinsseite SC Freiburg</a>: Wappen 5,5 rem im Kopf, Saisonwand, Spielplan</li>
+      <li><a href="spiel.html">Spielbühne Freiburg – Hoffenheim</a>: beide Wappen fehlen, weiße Scheibe auf dem Rasen</li>
+      <li><a href="fixes.html">Schrift-Fixes</a>: <code>.link-button</code> in der Textschrift, Plaketten ab 0,75 rem (schon im Branch)</li>
+    </ul>
+    <p class="muted">Die Leiste oben schaltet zwischen „Vorher (heute)“ und „Nachher“, zwischen Variante A und B und
+       zwischen hellem und dunklem Modus. Die Seiten sind echte Seiten von rasen-radar.de (heute gespeichert),
+       gestylt mit dem <code>app.css</code> des laufenden Dev-Servers und <code>prototype.css</code>.</p>
+  </section>
+
+  <section>
+    <h2>Größen</h2>
+    <div class="sizes"><figure><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span><figcaption>Tabelle 1,1 rem</figcaption></figure><figure><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span><figcaption>Paarungen 1,4 rem</figcaption></figure><figure><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span><figcaption>Spielkopf 2,4 rem</figcaption></figure><figure><span class="crest hero is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span><figcaption>Vereinsseite 5,5 rem</figcaption></figure><figure><span class="crest is-missing" aria-hidden="true"></span><figcaption>ohne Kürzel</figcaption></figure><figure><span class="crest is-missing" aria-hidden="true" style="width:.9rem;height:.9rem"><span class="crest-mono">FRE</span></span><figcaption>Kalender 0,9 rem: nur Scheibe</figcaption></figure></div>
+    <p class="muted">Die Buchstaben wachsen mit der Scheibe (Container-Abfrage) und gehen nie unter 0,75 rem.
+       Wo drei Buchstaben nicht mehr passen (Kalender, 0,9 rem), bleibt nur die volle Scheibe.</p>
+  </section>
+
+  <section>
+    <h2>Alle 40 Vereine</h2>
+    <ul class="code-wall"><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span><small>Gladbach</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">LEV</span></span><small>Leverkusen</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span><small>Leipzig</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">BOC</span></span><small>Bochum</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span><small>Hoffenheim</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">KIE</span></span><small>Kiel</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span><small>Freiburg</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span><small>Stuttgart</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span><small>Augsburg</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">BRE</span></span><small>Bremen</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">MAI</span></span><small>Mainz</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">UNI</span></span><small>Union Berlin</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">DOR</span></span><small>Dortmund</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span><small>Frankfurt</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">WOL</span></span><small>Wolfsburg</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">BAY</span></span><small>Bayern</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">STP</span></span><small>St. Pauli</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">HEI</span></span><small>Heidenheim</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">KÖL</span></span><small>Köln</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">HSV</span></span><small>HSV</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">PAD</span></span><small>Paderborn</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">ELV</span></span><small>Elversberg</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">S04</span></span><small>S04</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">KAR</span></span><small>Karlsruhe</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">NÜR</span></span><small>Nürnberg</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">HAN</span></span><small>Hannover</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">REG</span></span><small>Regensburg</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">HER</span></span><small>Hertha</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">MAG</span></span><small>Magdeburg</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">BRA</span></span><small>Braunschweig</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">DAR</span></span><small>Darmstadt</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">DÜS</span></span><small>Düsseldorf</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">FÜR</span></span><small>Fürth</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">MÜN</span></span><small>Münster</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">ULM</span></span><small>SSV Ulm 1846</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">KAI</span></span><small>Kaiserslautern</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">BIE</span></span><small>Bielefeld</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">DRE</span></span><small>Dresden</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">OSN</span></span><small>Osnabrück</small></li><li><span class="crest large is-missing" aria-hidden="true"><span class="crest-mono">COT</span></span><small>Cottbus</small></li></ul>
+  </section>
+
+  <section>
+    <h2>Regel für das Kürzel</h2>
+    <ol>
+      <li>Ist der Kurzname schon ein Kürzel (höchstens 4 Zeichen, keine Kleinbuchstaben: <strong>HSV</strong>, <strong>S04</strong>), bleibt er.</li>
+      <li>Sonst fallen Vereinsform-Wörter (FC, SC, SV, SSV, VfB, VfL, TSG, SpVgg, DSC, FSV, RB, „1.“) und Zahlen weg;
+          von den restlichen Buchstaben zählen die ersten drei, groß geschrieben:
+          Gladbach → <strong>GLA</strong>, St. Pauli → <strong>STP</strong>, SSV Ulm 1846 → <strong>ULM</strong>, Köln → <strong>KÖL</strong>.</li>
+    </ol>
+    <p>Berechnet auf dem Server aus <code>Team.shortName</code> (Ersatz: <code>name</code>). Alle 40 Kürzel sind eindeutig.</p>
+    <table class="codes"><thead><tr><th>Verein</th><th>Kurzname</th><th>Kürzel</th><th>Liga</th></tr></thead><tbody><tr><td>Borussia Mönchengladbach</td><td>Gladbach</td><td><strong>GLA</strong></td><td>1.</td></tr><tr><td>Bayer 04 Leverkusen</td><td>Leverkusen</td><td><strong>LEV</strong></td><td>1.</td></tr><tr><td>RB Leipzig</td><td>Leipzig</td><td><strong>LEI</strong></td><td>1.</td></tr><tr><td>VfL Bochum</td><td>Bochum</td><td><strong>BOC</strong></td><td>2.</td></tr><tr><td>TSG Hoffenheim</td><td>Hoffenheim</td><td><strong>HOF</strong></td><td>1.</td></tr><tr><td>Holstein Kiel</td><td>Kiel</td><td><strong>KIE</strong></td><td>2.</td></tr><tr><td>SC Freiburg</td><td>Freiburg</td><td><strong>FRE</strong></td><td>1.</td></tr><tr><td>VfB Stuttgart</td><td>Stuttgart</td><td><strong>STU</strong></td><td>1.</td></tr><tr><td>FC Augsburg</td><td>Augsburg</td><td><strong>AUG</strong></td><td>1.</td></tr><tr><td>SV Werder Bremen</td><td>Bremen</td><td><strong>BRE</strong></td><td>1.</td></tr><tr><td>1. FSV Mainz 05</td><td>Mainz</td><td><strong>MAI</strong></td><td>1.</td></tr><tr><td>1. FC Union Berlin</td><td>Union Berlin</td><td><strong>UNI</strong></td><td>1.</td></tr><tr><td>Borussia Dortmund</td><td>Dortmund</td><td><strong>DOR</strong></td><td>1.</td></tr><tr><td>Eintracht Frankfurt</td><td>Frankfurt</td><td><strong>FRA</strong></td><td>1.</td></tr><tr><td>VfL Wolfsburg</td><td>Wolfsburg</td><td><strong>WOL</strong></td><td>2.</td></tr><tr><td>FC Bayern München</td><td>Bayern</td><td><strong>BAY</strong></td><td>1.</td></tr><tr><td>FC St. Pauli</td><td>St. Pauli</td><td><strong>STP</strong></td><td>2.</td></tr><tr><td>1. FC Heidenheim 1846</td><td>Heidenheim</td><td><strong>HEI</strong></td><td>2.</td></tr><tr><td>1. FC Köln</td><td>Köln</td><td><strong>KÖL</strong></td><td>1.</td></tr><tr><td>Hamburger SV</td><td>HSV</td><td><strong>HSV</strong></td><td>1.</td></tr><tr><td>SC Paderborn 07</td><td>Paderborn</td><td><strong>PAD</strong></td><td>1.</td></tr><tr><td>SV 07 Elversberg</td><td>Elversberg</td><td><strong>ELV</strong></td><td>1.</td></tr><tr><td>FC Schalke 04</td><td>S04</td><td><strong>S04</strong></td><td>1.</td></tr><tr><td>Karlsruher SC</td><td>Karlsruhe</td><td><strong>KAR</strong></td><td>2.</td></tr><tr><td>1. FC Nürnberg</td><td>Nürnberg</td><td><strong>NÜR</strong></td><td>2.</td></tr><tr><td>Hannover 96</td><td>Hannover</td><td><strong>HAN</strong></td><td>2.</td></tr><tr><td>Jahn Regensburg</td><td>Regensburg</td><td><strong>REG</strong></td><td>2.</td></tr><tr><td>Hertha BSC</td><td>Hertha</td><td><strong>HER</strong></td><td>2.</td></tr><tr><td>1. FC Magdeburg</td><td>Magdeburg</td><td><strong>MAG</strong></td><td>2.</td></tr><tr><td>Eintracht Braunschweig</td><td>Braunschweig</td><td><strong>BRA</strong></td><td>2.</td></tr><tr><td>SV Darmstadt 98</td><td>Darmstadt</td><td><strong>DAR</strong></td><td>2.</td></tr><tr><td>Fortuna Düsseldorf</td><td>Düsseldorf</td><td><strong>DÜS</strong></td><td>2.</td></tr><tr><td>SpVgg Greuther Fürth</td><td>Fürth</td><td><strong>FÜR</strong></td><td>2.</td></tr><tr><td>Preußen Münster</td><td>Münster</td><td><strong>MÜN</strong></td><td>2.</td></tr><tr><td>SSV Ulm 1846</td><td>SSV Ulm 1846</td><td><strong>ULM</strong></td><td>2.</td></tr><tr><td>1. FC Kaiserslautern</td><td>Kaiserslautern</td><td><strong>KAI</strong></td><td>2.</td></tr><tr><td>DSC Arminia Bielefeld</td><td>Bielefeld</td><td><strong>BIE</strong></td><td>2.</td></tr><tr><td>Dynamo Dresden</td><td>Dresden</td><td><strong>DRE</strong></td><td>2.</td></tr><tr><td>VfL Osnabrück</td><td>Osnabrück</td><td><strong>OSN</strong></td><td>2.</td></tr><tr><td>Energie Cottbus</td><td>Cottbus</td><td><strong>COT</strong></td><td>2.</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>Zu entscheiden</h2>
+    <ol>
+      <li><strong>Variante A (Scheibe) oder B (Ring)?</strong> A ist gefüllt in <code>--line</code>, B ein Ring in <code>--line</code> auf dem Streifen.
+          Beide nutzen nur vorhandene Tokens; kein neues Token nötig.</li>
+      <li><strong>Automatische Kürzel oder Fan-Kürzel?</strong> Die Regel braucht keine Pflege, auch nicht für Aufsteiger.
+          Fan-Kürzel (BVB statt DOR, SGE statt FRA, BMG statt GLA) wären vertrauter, brauchen aber eine gepflegte Liste,
+          z. B. als optionales Feld <code>code</code> in <code>stadiums.jsonl</code>.</li>
+      <li><strong>Styleguide:</strong> Der Abschnitt „Wappen“ bekommt einen Satz zum Ersatz: „Fehlt ein Wappen, steht eine Scheibe mit dem Kürzel.“</li>
+    </ol>
+    <p class="muted">Nebenbefund: lokal fehlt kein Wappen, auf rasen-radar.de 42 auf <code>/bl1</code>. Der Abruf der Wappen
+       (<code>CrestFetcher</code>) scheitert in Produktion offenbar für diese Vereine; das ist ein eigener Punkt neben der Gestaltung.</p>
+  </section>
+</div></main>
+<script src="dummy.js"></script>
+</body>
+</html>

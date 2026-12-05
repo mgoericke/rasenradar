@@ -1,7 +1,7 @@
 {! Story r092: the next match of "Mein Verein", loaded into the bar in base.html by nav.js.
    No live region: the minute updates are not announced to screen readers. !}
 <a class="next-match-link" href="{bar.link}">
-  {#crest src=bar.opponentCrest /}
+  {#crest of=bar.opponentCrest /}
   <span class="next-match-text">
     <span class="next-match-title">{bar.title}</span>
     <span class="next-match-when">{bar.when}{#if bar.countdown} · {bar.countdown}{/if}</span>

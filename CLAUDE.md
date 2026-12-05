@@ -151,6 +151,7 @@ Fachliche Abhängigkeiten: `forecast` liest Daten aus `matchday` und die Rücksc
 | Bühne der Nations-League-Seite (nur mit „Mein Verein" und dessen Spiel am Spieltag) | `MatchdayPages.groupStage` |
 | Titelverteidiger (Sieger der vorigen Ausgabe mit seinem Weg durch die Endrunde) | `Holder` / `HolderStep` |
 | Versionsstempel (Commit und Bauzeit im Footer, vom Build in GitHub Actions geschrieben) | `BuildStamp` / `BuildInfo` |
+| Vereinskürzel (Scheibe statt fehlendem Wappen: Fan-Kürzel aus `stadiums.jsonl`, sonst aus dem Namen abgeleitet) | `TeamCodes` / `MatchdayPageModels.Crest.code` |
 
 Neue Fachbegriffe hier ergänzen, bevor sie im Code verwendet werden.
 

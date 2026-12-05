@@ -29,9 +29,9 @@
       <li data-end="{r.endsAt}" hidden>
         <a href="{r.match.link}" data-clubs="{r.match.homeId} {r.match.awayId}">
           <span class="badge">{r.badge}</span>
-          <span class="home">{r.match.homeShort} {#crest src=r.match.homeIcon lazy=true /}</span>
+          <span class="home">{r.match.homeShort} {#crest of=r.match.homeIcon lazy=true /}</span>
           {#score m=r.match /}
-          <span class="away">{#crest src=r.match.awayIcon lazy=true /} {r.match.awayShort}</span>
+          <span class="away">{#crest of=r.match.awayIcon lazy=true /} {r.match.awayShort}</span>
           {#if r.match.provisional}<span class="muted">vorläufig</span>{/if}
         </a>
       </li>
@@ -149,7 +149,7 @@
               {#for r in l.table}
               <tr data-clubs="{r.teamId}" class="{r.zone}">
                 <td class="pos">{r.position}</td>
-                <td class="team"><a href="{r.teamLink}">{#crest src=r.icon size="small" lazy=true /} {r.teamShort}</a></td>
+                <td class="team"><a href="{r.teamLink}">{#crest of=r.icon size="small" lazy=true /} {r.teamShort}</a></td>
                 <td>{r.played}</td><td>{r.difference}</td><td class="points">{r.points}</td>
               </tr>
               {/for}

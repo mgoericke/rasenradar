@@ -53,11 +53,11 @@
           <span class="home">
             <span class="team-name full">{m.home}</span><span class="team-name short">{m.homeShort}</span>
             {#if m.homeTier}<span class="tier">{m.homeTier}</span>{/if}
-            {#crest src=m.homeIcon lazy=true /}
+            {#crest of=m.homeIcon lazy=true /}
           </span>
           {#score m=m /}
           <span class="away">
-            {#crest src=m.awayIcon lazy=true /}
+            {#crest of=m.awayIcon lazy=true /}
             <span class="team-name full">{m.away}</span><span class="team-name short">{m.awayShort}</span>
             {#if m.awayTier}<span class="tier">{m.awayTier}</span>{/if}
           </span>
@@ -80,7 +80,7 @@
   <section class="cup-field" data-section="pokal-feld" aria-labelledby="cup-field">
     {#if page.field.winner}
     <h2 class="round-name" id="cup-field">Pokalsieger</h2>
-    <p class="cup-winner">{#crest src=page.field.winnerIcon size="large" /} <strong>{page.field.winner}</strong></p>
+    <p class="cup-winner">{#crest of=page.field.winnerIcon size="large" /} <strong>{page.field.winner}</strong></p>
     {#else}
     <h2 class="round-name" id="cup-field">Noch im Wettbewerb</h2>
     <p class="round-meta">{page.field.remainingCount} {#if page.field.remainingCount == 1}Mannschaft{#else}Mannschaften{/if}, nach Spielklasse</p>
@@ -88,7 +88,7 @@
     <div class="cup-tier">
       <h3><span class="funnel-key {g.cssClass}" aria-hidden="true"></span>{g.tier} <span class="muted">{g.clubs.size}</span></h3>
       <ul class="cup-crests">
-        {#for c in g.clubs}<li><a href="{c.link}" title="{c.name}">{#crest src=c.icon size="large" lazy=true /}<span>{c.name}</span></a></li>{/for}
+        {#for c in g.clubs}<li><a href="{c.link}" title="{c.name}">{#crest of=c.icon size="large" lazy=true /}<span>{c.name}</span></a></li>{/for}
       </ul>
     </div>
     {/for}
@@ -157,7 +157,7 @@
       <thead><tr><th class="pos">#</th><th class="team">Name</th><th class="team">Verein</th><th>Tore</th></tr></thead>
       <tbody>
         {#for s in page.scorers}
-        <tr><td class="pos">{s.rank}</td><td class="team">{s.name}</td><td class="team club">{#crest src=s.crest size="small" lazy=true /} {s.teamShort}</td><td class="points">{s.goals}</td></tr>
+        <tr><td class="pos">{s.rank}</td><td class="team">{s.name}</td><td class="team club">{#crest of=s.crest size="small" lazy=true /} {s.teamShort}</td><td class="points">{s.goals}</td></tr>
         {/for}
       </tbody>
     </table>

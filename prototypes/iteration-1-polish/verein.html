@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dummy · Vereinsseite SC Freiburg</title>
+  <meta name="description" content="SC Freiburg in der 1. Bundesliga 2026/27: Tabellenplatz, Form, Bilanz und Torschützen – dazu eine KI-Prognose zu jeder kommenden Begegnung.">
+  <meta property="og:site_name" content="Rasen-Radar">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SC Freiburg 2026/27: Form, Spielplan und KI-Prognosen">
+  <meta property="og:description" content="SC Freiburg in der 1. Bundesliga 2026/27: Tabellenplatz, Form, Bilanz und Torschützen – dazu eine KI-Prognose zu jeder kommenden Begegnung.">
+  <meta property="og:url" content="https://rasen-radar.de/bl1/teams/7">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SC Freiburg 2026/27: Form, Spielplan und KI-Prognosen">
+  <meta name="twitter:description" content="SC Freiburg in der 1. Bundesliga 2026/27: Tabellenplatz, Form, Bilanz und Torschützen – dazu eine KI-Prognose zu jeder kommenden Begegnung.">
+  <meta name="theme-color" content="#1C5530">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Rasen-Radar">
+  <script>document.documentElement.classList.add('js'); document.addEventListener('error', function (e) { var t = e.target; if (t.classList && t.classList.contains('crest')) t.classList.add('is-broken'); }, true); try { var t = localStorage.getItem('rr-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} try { if (localStorage.getItem('rr-view') === 'kompakt') document.documentElement.classList.add('rr-compact'); } catch (e) {} try { if (localStorage.getItem('rr-sort') === 'spannung') document.documentElement.classList.add('rr-by-tension'); } catch (e) {}</script>
+  <link rel="stylesheet" href="http://localhost:8080/app.css">
+<link rel="stylesheet" href="prototype.css">
+<link rel="stylesheet" href="dummy.css">
+  <script>window.rrClubCss = function (id) { var s = '[data-clubs~="' + id + '"]'; return 'a' + s + ', li:has(> a' + s + '), tr' + s + ' > td { background: var(--zone) !important; } a' + s + ', tr' + s + ' > td:first-child { box-shadow: inset 3px 0 0 var(--ink); } a' + s + ' .team-name, tr' + s + ' .team { font-weight: 700; } .my-club-only[data-my-club-row="' + id + '"] { display: list-item; }'; }; try { var c = JSON.parse(localStorage.getItem('rr-club') || 'null'); if (c && /^\d+$/.test(String(c.id))) { var st = document.createElement('style'); st.id = 'rr-club-style'; st.textContent = window.rrClubCss(c.id); document.head.appendChild(st); } } catch (e) {}</script>
+  <script>window.rrHiddenCss = function (keys) { return keys.filter(function (k) { return /^[a-z0-9-]+$/.test(k); }).map(function (k) { return '[data-section="' + k + '"], [data-section-toc="' + k + '"]'; }).join(', ') + ' { display: none !important; }'; }; try { var h = JSON.parse(localStorage.getItem('rr-hidden') || '[]'); if (Array.isArray(h) && h.length) { var hs = document.createElement('style'); hs.id = 'rr-hidden-style'; hs.textContent = window.rrHiddenCss(h); document.head.appendChild(hs); } } catch (e) {}</script>
+  </head>
+<body hx-boost="true">
+  <header class="topnav">
+    <nav class="topnav-inner" aria-label="Hauptnavigation">
+      <a class="brand" href="/">Rasen-Radar <span class="tagline">mit KI-Vorschau</span></a>
+      <ul class="nav-links">
+        <li><a class="nav-link is-active" href="/bl1" aria-current="page"><span class="badge">1</span>1. Bundesliga</a></li>
+        <li><a class="nav-link " href="/bl2" ><span class="badge">2</span>2. Bundesliga</a></li>
+        <li><a class="nav-link " href="/dfb" ><span class="badge">DFB</span>DFB-Pokal</a></li>
+        <li><a class="nav-link " href="/nla" ><span class="badge">NL</span>Nations League</a></li>
+        <li><a class="nav-link " href="/ucl" ><span class="badge">CL</span>Champions League</a></li>
+      </ul>
+      <form class="site-search" action="/suche" method="get" role="search">
+        <svg class="site-search-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="site-search-q" type="search" name="q" placeholder="Suchen" autocomplete="off" aria-label="Verein, Spiel oder Torjäger suchen"
+                 hx-target="#site-search-hits"  hx-sync="this:replace">
+        <kbd aria-hidden="true">/</kbd>
+        <div id="site-search-hits" class="site-search-hits" aria-live="polite"></div>
+      </form>
+      <a class="my-club-link" href="/mein-verein" data-my-club-link title="Mein Verein wählen">Mein Verein</a>
+      <details class="theme-menu">
+        <summary aria-label="Darstellung" title="Darstellung"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></summary>
+        <div class="theme-options">
+          <button type="button" data-theme-choice="system">Wie System</button>
+          <button type="button" data-theme-choice="light">Hell</button>
+          <button type="button" data-theme-choice="dark">Dunkel</button>
+        </div>
+      </details>
+    </nav>
+  </header>
+  <nav class="area-tabs" aria-label="Bereiche">
+    <a href="/bl1" data-area="spieltag">Spieltag</a>
+    <a href="/bl1/saison" data-area="saison">Saison</a>
+    <a href="/trefferbilanz" data-area="bilanz">KI-Bilanz</a>
+  </nav>
+  <main class="page">
+
+<article class="club">
+  <header class="club-head">
+<span class="crest hero is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+    <div>
+      <h1 class="club-name">SC Freiburg</h1>
+      <p class="club-season">1. Bundesliga 2026/27</p>
+      <p class="club-standing zone-top">
+        <span class="place">Platz 3</span> mit 24 Punkten aus 12 Spielen
+        · 7 Siege, 3 Unentschieden, 2 Niederlagen · Tore 24:13
+        
+        <span class="muted">(enthält vorläufige Ergebnisse)</span>
+      </p>
+      <div class="club-form"><span class="muted">Form</span>
+        <ol class="form-strip" aria-label="Form, letzte Spiele, ältestes links"><li><a class="loss" href="/bl1/matches/675" title="Niederlage 1:3 gegen FC Bayern München" aria-label="Niederlage 1:3 gegen FC Bayern München">N</a></li><li><a class="win" href="/bl1/matches/678" title="Sieg 2:1 bei FC Augsburg" aria-label="Sieg 2:1 bei FC Augsburg">S</a></li><li><a class="win" href="/bl1/matches/692" title="Sieg 2:0 gegen 1. FC Union Berlin" aria-label="Sieg 2:0 gegen 1. FC Union Berlin">S</a></li><li><a class="win" href="/bl1/matches/699" title="Sieg 1:0 bei SV 07 Elversberg" aria-label="Sieg 1:0 bei SV 07 Elversberg">S</a></li><li><a class="draw" href="/bl1/matches/709" title="Unentschieden 2:2 gegen RB Leipzig" aria-label="Unentschieden 2:2 gegen RB Leipzig">U</a></li></ol>
+      </div>
+      <p class="club-choice">
+        <button type="button" class="link-button" data-club-choose data-club-id="7" data-club-name="SC Freiburg" data-club-short="Freiburg" hidden>Als Mein Verein wählen</button>
+        <button type="button" class="link-button" data-club-clear data-club-id="7" hidden>Auswahl entfernen</button>
+      </p>
+      <form class="compare-pick" action="/bl1/vergleich" method="get">
+        <input type="hidden" name="a" value="7">
+        <label for="compare-b">Vergleichen mit</label>
+        <select id="compare-b" name="b" required>
+          <option value="19">1. FC Köln</option><option value="12">1. FC Union Berlin</option><option value="11">1. FSV Mainz 05</option><option value="2">Bayer 04 Leverkusen</option><option value="13">Borussia Dortmund</option><option value="1">Borussia Mönchengladbach</option><option value="14">Eintracht Frankfurt</option><option value="9">FC Augsburg</option><option value="16">FC Bayern München</option><option value="23">FC Schalke 04</option><option value="20">Hamburger SV</option><option value="3">RB Leipzig</option><option value="21">SC Paderborn 07</option><option value="22">SV 07 Elversberg</option><option value="10">SV Werder Bremen</option><option value="5">TSG Hoffenheim</option><option value="8">VfB Stuttgart</option>
+        </select>
+        <button type="submit" class="link-button">Vergleichen</button>
+      </form>
+    </div>
+  </header>
+
+  <div class="club-top">
+    <section class="club-next" aria-labelledby="club-next-title">
+      <h2 id="club-next-title">Als Nächstes</h2>
+      <a class="club-next-card" href="/bl1/matches/724">
+        <span class="club-next-when">13.12.26 · 15:30 Uhr · 13. Spieltag</span>
+        <span class="club-next-match">
+          <span class="venue">Ausw.</span>
+          <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async">
+ 1. FSV Mainz 05</span>
+          
+        </span>
+      </a>
+      
+      <p class="calendar-link"><a href="/bl1/2026/teams/7/spielplan.ics" hx-boost="false" download>Spielplan in den Kalender</a></p>
+    </section>
+
+    <section class="club-scorers" data-section="verein-torschuetzen" aria-labelledby="club-scorers-title">
+      <h2 id="club-scorers-title">Torschützen</h2>
+      <ol class="scorers">
+        <li><button type="button" class="name scorer-open" popovertarget="scorer-2">I. Matanovic</button>
+<div class="scorer-profile" id="scorer-2" popover>
+  <h3>I. Matanovic</h3>
+  <p class="summary">6 Tore in 5 Spielen</p>
+  <p>26 % der Tore von Freiburg, 6 von 23</p>
+  <p class="muted">Heim 4 : Auswärts 2 · 1. Halbzeit 3 : 2. Halbzeit 3</p>
+  <ol class="scorer-goals">
+    <li><a href="/bl1/matches/709"><span class="md">11.</span> <span class="opp">gegen Leipzig</span> <span class="min">11&#39;</span> <span class="sc">1:0</span> <span class="muted">Endstand 2:2</span></a></li><li><a href="/bl1/matches/699"><span class="md">10.</span> <span class="opp">bei Elversberg</span> <span class="min">68&#39;</span> <span class="sc">1:0</span> <span class="muted">Endstand 1:0</span></a></li><li><a href="/bl1/matches/678"><span class="md">8.</span> <span class="opp">bei Augsburg</span> <span class="min">66&#39;</span> <span class="sc">1:1</span> <span class="muted">Endstand 2:1</span></a></li><li><a href="/bl1/matches/634"><span class="md">3.</span> <span class="opp">gegen Gladbach</span> <span class="min">77&#39;</span> <span class="sc">3:0</span> <span class="muted">Endstand 5:0</span></a></li><li><a href="/bl1/matches/634"><span class="md">3.</span> <span class="opp">gegen Gladbach</span> <span class="min">29&#39;</span> <span class="sc">2:0</span> <span class="muted">Endstand 5:0</span></a></li><li><a href="/bl1/matches/620"><span class="md">1.</span> <span class="opp">gegen Bremen</span> <span class="min">45&#39;</span> <span class="sc">2:0</span> <span class="muted">Endstand 4:1</span></a></li>
+  </ol>
+  <p class="note">Nur Tore – Einsätze, Minuten oder Karten kennt die Datenquelle nicht. Eigentore zählen nicht für den Schützen.</p>
+  <button type="button" class="link-button" popovertarget="scorer-2" popovertargetaction="hide">Schließen</button>
+</div>
+<span class="count">6</span></li>
+        <li><button type="button" class="name scorer-open" popovertarget="scorer-3">Y. Suzuki</button>
+<div class="scorer-profile" id="scorer-3" popover>
+  <h3>Y. Suzuki</h3>
+  <p class="summary">5 Tore in 3 Spielen</p>
+  <p>22 % der Tore von Freiburg, 5 von 23</p>
+  <p class="muted">Heim 4 : Auswärts 1 · 1. Halbzeit 1 : 2. Halbzeit 4</p>
+  <ol class="scorer-goals">
+    <li><a href="/bl1/matches/692"><span class="md">9.</span> <span class="opp">gegen Union Berlin</span> <span class="min">67&#39;</span> <span class="sc">2:0</span> <span class="muted">Endstand 2:0</span></a></li><li><a href="/bl1/matches/641"><span class="md">4.</span> <span class="opp">bei Frankfurt</span> <span class="min">48&#39;</span> <span class="sc">2:2</span> <span class="muted">Endstand 2:2</span></a></li><li><a href="/bl1/matches/620"><span class="md">1.</span> <span class="opp">gegen Bremen</span> <span class="min">55&#39;</span> <span class="sc">4:0</span> <span class="muted">Endstand 4:1</span></a></li><li><a href="/bl1/matches/620"><span class="md">1.</span> <span class="opp">gegen Bremen</span> <span class="min">48&#39;</span> <span class="sc">3:0</span> <span class="muted">Endstand 4:1</span></a></li><li><a href="/bl1/matches/620"><span class="md">1.</span> <span class="opp">gegen Bremen</span> <span class="min">29&#39;</span> <span class="sc">1:0</span> <span class="muted">Endstand 4:1</span></a></li>
+  </ol>
+  <p class="note">Nur Tore – Einsätze, Minuten oder Karten kennt die Datenquelle nicht. Eigentore zählen nicht für den Schützen.</p>
+  <button type="button" class="link-button" popovertarget="scorer-3" popovertargetaction="hide">Schließen</button>
+</div>
+<span class="count">5</span></li>
+        <li><button type="button" class="name scorer-open" popovertarget="scorer-1">M. Eggestein</button>
+<div class="scorer-profile" id="scorer-1" popover>
+  <h3>M. Eggestein</h3>
+  <p class="summary">4 Tore in 4 Spielen, davon 1 Elfmeter</p>
+  <p>17 % der Tore von Freiburg, 4 von 23</p>
+  <p class="muted">Heim 3 : Auswärts 1 · 1. Halbzeit 3 : 2. Halbzeit 1 · 1 Tor ab der 80. Minute</p>
+  <ol class="scorer-goals">
+    <li><a href="/bl1/matches/709"><span class="md">11.</span> <span class="opp">gegen Leipzig</span> <span class="min">43&#39;</span> <span class="sc">2:0</span> <span class="muted">Endstand 2:2 · Elfmeter</span></a></li><li><a href="/bl1/matches/657"><span class="md">5.</span> <span class="opp">gegen S04</span> <span class="min">10&#39;</span> <span class="sc">1:0</span> <span class="muted">Endstand 2:1</span></a></li><li><a href="/bl1/matches/634"><span class="md">3.</span> <span class="opp">gegen Gladbach</span> <span class="min">86&#39;</span> <span class="sc">5:0</span> <span class="muted">Endstand 5:0</span></a></li><li><a href="/bl1/matches/627"><span class="md">2.</span> <span class="opp">bei Paderborn</span> <span class="min">26&#39;</span> <span class="sc">1:0</span> <span class="muted">Endstand 1:0</span></a></li>
+  </ol>
+  <p class="note">Nur Tore – Einsätze, Minuten oder Karten kennt die Datenquelle nicht. Eigentore zählen nicht für den Schützen.</p>
+  <button type="button" class="link-button" popovertarget="scorer-1" popovertargetaction="hide">Schließen</button>
+</div>
+<span class="count">4 <span class="muted">(1 Elfm.)</span></span></li>
+        <li><button type="button" class="name scorer-open" popovertarget="scorer-5">D. Scherhant</button>
+<div class="scorer-profile" id="scorer-5" popover>
+  <h3>D. Scherhant</h3>
+  <p class="summary">2 Tore in 2 Spielen</p>
+  <p>9 % der Tore von Freiburg, 2 von 23</p>
+  <p class="muted">Heim 0 : Auswärts 2 · 1. Halbzeit 2 : 2. Halbzeit 0</p>
+  <ol class="scorer-goals">
+    <li><a href="/bl1/matches/665"><span class="md">6.</span> <span class="opp">bei Leverkusen</span> <span class="min">14&#39;</span> <span class="sc">1:0</span> <span class="muted">Endstand 1:2</span></a></li><li><a href="/bl1/matches/641"><span class="md">4.</span> <span class="opp">bei Frankfurt</span> <span class="min">34&#39;</span> <span class="sc">1:1</span> <span class="muted">Endstand 2:2</span></a></li>
+  </ol>
+  <p class="note">Nur Tore – Einsätze, Minuten oder Karten kennt die Datenquelle nicht. Eigentore zählen nicht für den Schützen.</p>
+  <button type="button" class="link-button" popovertarget="scorer-5" popovertargetaction="hide">Schließen</button>
+</div>
+<span class="count">2</span></li>
+        <li><button type="button" class="name scorer-open" popovertarget="scorer-7">Y. Engelhardt</button>
+<div class="scorer-profile" id="scorer-7" popover>
+  <h3>Y. Engelhardt</h3>
+  <p class="summary">2 Tore in 1 Spiel</p>
+  <p>9 % der Tore von Freiburg, 2 von 23</p>
+  <p class="muted">Heim 2 : Auswärts 0 · 1. Halbzeit 1 : 2. Halbzeit 1</p>
+  <ol class="scorer-goals">
+    <li><a href="/bl1/matches/634"><span class="md">3.</span> <span class="opp">gegen Gladbach</span> <span class="min">79&#39;</span> <span class="sc">4:0</span> <span class="muted">Endstand 5:0</span></a></li><li><a href="/bl1/matches/634"><span class="md">3.</span> <span class="opp">gegen Gladbach</span> <span class="min">23&#39;</span> <span class="sc">1:0</span> <span class="muted">Endstand 5:0</span></a></li>
+  </ol>
+  <p class="note">Nur Tore – Einsätze, Minuten oder Karten kennt die Datenquelle nicht. Eigentore zählen nicht für den Schützen.</p>
+  <button type="button" class="link-button" popovertarget="scorer-7" popovertargetaction="hide">Schließen</button>
+</div>
+<span class="count">2</span></li>
+      </ol>
+      <details class="more-scorers">
+        <summary>Alle 8 Torschützen</summary>
+        <ol class="scorers" start="6">
+          <li><button type="button" class="name scorer-open" popovertarget="scorer-4">C. Irie</button>
+<div class="scorer-profile" id="scorer-4" popover>
+  <h3>C. Irie</h3>
+  <p class="summary">1 Tor in 1 Spiel</p>
+  <p>4 % der Tore von Freiburg, 1 von 23</p>
+  <p class="muted">Heim 0 : Auswärts 1 · 1. Halbzeit 0 : 2. Halbzeit 1 · 1 Tor ab der 80. Minute</p>
+  <ol class="scorer-goals">
+    <li><a href="/bl1/matches/678"><span class="md">8.</span> <span class="opp">bei Augsburg</span> <span class="min">86&#39;</span> <span class="sc">2:1</span> <span class="muted">Endstand 2:1</span></a></li>
+  </ol>
+  <p class="note">Nur Tore – Einsätze, Minuten oder Karten kennt die Datenquelle nicht. Eigentore zählen nicht für den Schützen.</p>
+  <button type="button" class="link-button" popovertarget="scorer-4" popovertargetaction="hide">Schließen</button>
+</div>
+<span class="count">1</span></li>
+          <li><button type="button" class="name scorer-open" popovertarget="scorer-6">K. Goto</button>
+<div class="scorer-profile" id="scorer-6" popover>
+  <h3>K. Goto</h3>
+  <p class="summary">1 Tor in 1 Spiel</p>
+  <p>4 % der Tore von Freiburg, 1 von 23</p>
+  <p class="muted">Heim 1 : Auswärts 0 · 1. Halbzeit 0 : 2. Halbzeit 1 · 1 Tor ab der 80. Minute</p>
+  <ol class="scorer-goals">
+    <li><a href="/bl1/matches/657"><span class="md">5.</span> <span class="opp">gegen S04</span> <span class="min">85&#39;</span> <span class="sc">2:1</span> <span class="muted">Endstand 2:1</span></a></li>
+  </ol>
+  <p class="note">Nur Tore – Einsätze, Minuten oder Karten kennt die Datenquelle nicht. Eigentore zählen nicht für den Schützen.</p>
+  <button type="button" class="link-button" popovertarget="scorer-6" popovertargetaction="hide">Schließen</button>
+</div>
+<span class="count">1</span></li>
+          <li><button type="button" class="name scorer-open" popovertarget="scorer-0">V. Grifo</button>
+<div class="scorer-profile" id="scorer-0" popover>
+  <h3>V. Grifo</h3>
+  <p class="summary">1 Tor in 1 Spiel</p>
+  <p>0 % der Tore von Freiburg, 0 von 23</p>
+  <p class="muted">Heim 1 : Auswärts 0 · 1. Halbzeit 1 : 2. Halbzeit 0</p>
+  <ol class="scorer-goals">
+    <li><a href="/bl1/matches/715"><span class="md">12.</span> <span class="opp">gegen Hoffenheim</span> <span class="min">26&#39;</span> <span class="sc">1:0</span> <span class="muted">Endstand 1:1 · vorläufig</span></a></li>
+  </ol>
+  <p class="note">Nur Tore – Einsätze, Minuten oder Karten kennt die Datenquelle nicht. Eigentore zählen nicht für den Schützen.</p>
+  <button type="button" class="link-button" popovertarget="scorer-0" popovertargetaction="hide">Schließen</button>
+</div>
+<span class="count">1</span></li>
+        </ol>
+      </details>
+      <p class="note">Eigentore des Gegners zählen für den Verein, nicht für den Schützen.</p>
+    </section>
+  </div>
+
+  <div class="club-tabs">
+    <input class="club-tab-input sr-only" type="radio" name="club-tab" id="club-tab-overview" checked>
+    <input class="club-tab-input sr-only" type="radio" name="club-tab" id="club-tab-season">
+    <input class="club-tab-input sr-only" type="radio" name="club-tab" id="club-tab-matches">
+    <div class="seg club-tab-switch" role="group" aria-label="Bereich">
+      <label for="club-tab-overview">Überblick</label><label for="club-tab-season">Saison</label><label for="club-tab-matches">Spiele</label>
+    </div>
+
+    <div class="club-panel club-panel-overview">
+      <div class="facts-block" data-section="verein-bilanz">
+        <h2>Bilanz</h2>
+        <table class="balance">
+          <tbody>
+            <tr><th>Heim</th><td>7 Sp.</td><td>4-2-1</td><td>17:8</td><td>14 Pkt.</td></tr>
+            <tr><th>Auswärts</th><td>5 Sp.</td><td>3-1-1</td><td>7:5</td><td>10 Pkt.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="facts-block" data-section="verein-saisons">
+        <h2>Weitere Saisons</h2>
+        <ul class="seasons">
+          <li><a href="/dfb/2026/teams/7">2026/27 <span class="muted">DFB-Pokal</span></a></li>
+          <li><a href="/dfb/2025/teams/7">2025/26 <span class="muted">DFB-Pokal</span></a></li>
+          <li><a href="/bl1/2025/teams/7">2025/26 <span class="muted">1. Bundesliga</span> · Platz 7</a></li>
+          <li><a href="/dfb/2024/teams/7">2024/25 <span class="muted">DFB-Pokal</span></a></li>
+          <li><a href="/bl1/2024/teams/7">2024/25 <span class="muted">1. Bundesliga</span> · Platz 5</a></li>
+          <li><a href="/bl1/2023/teams/7">2023/24 <span class="muted">1. Bundesliga</span> · Platz 10</a></li>
+          <li><a href="/dfb/2023/teams/7">2023/24 <span class="muted">DFB-Pokal</span></a></li>
+          <li><a href="/bl1/2022/teams/7">2022/23 <span class="muted">1. Bundesliga</span> · Platz 5</a></li>
+          <li><a href="/bl1/2021/teams/7">2021/22 <span class="muted">1. Bundesliga</span> · Platz 6</a></li>
+        </ul>
+      </div>
+      <div class="facts-block" data-section="verein-saisonaussicht">
+        <h2>Saisonaussicht</h2>
+        <div   >
+          <p class="muted">Wird geladen …</p>
+        </div>
+      </div>
+      <div class="facts-block" data-section="verein-was-braucht">
+        <h2>Was braucht SC Freiburg?</h2>
+        <div   >
+          <p class="muted">Wird geladen …</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="club-panel club-panel-season">
+      <div class="wall-block" data-section="verein-ganze-saison">
+        <h2>Die ganze Saison</h2>
+        <p class="wall-key">7 Siege, 2 Remis, 2 Niederlagen, 22 offen, 1 vorläufig <span class="muted">· neueste Ergebnisse zuerst, dann die offenen Spiele</span></p>
+        <ol class="season-wall">
+          <li><a href="/bl1/matches/715" class="tile draw is-provisional"
+                 aria-label="12. Spieltag: zu Hause gegen TSG Hoffenheim, 1:1, vorläufig">
+            <span class="md">12.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+            <span class="opp">TSG Hoffenheim</span>
+            <span class="venue">H</span>
+            <span class="res">1:1 <i>vorl.</i></span>
+          </a></li>
+          <li><a href="/bl1/matches/709" class="tile draw"
+                 aria-label="11. Spieltag: zu Hause gegen RB Leipzig, 2:2, Remis">
+            <span class="md">11.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+            <span class="opp">RB Leipzig</span>
+            <span class="venue">H</span>
+            <span class="res">2:2 <b>U</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/699" class="tile win"
+                 aria-label="10. Spieltag: bei SV 07 Elversberg, 1:0, Sieg">
+            <span class="md">10.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">SV 07 Elversberg</span>
+            <span class="venue">A</span>
+            <span class="res">1:0 <b>S</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/692" class="tile win"
+                 aria-label="9. Spieltag: zu Hause gegen 1. FC Union Berlin, 2:0, Sieg">
+            <span class="md">9.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">1. FC Union Berlin</span>
+            <span class="venue">H</span>
+            <span class="res">2:0 <b>S</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/678" class="tile win"
+                 aria-label="8. Spieltag: bei FC Augsburg, 2:1, Sieg">
+            <span class="md">8.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+            <span class="opp">FC Augsburg</span>
+            <span class="venue">A</span>
+            <span class="res">2:1 <b>S</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/675" class="tile loss"
+                 aria-label="7. Spieltag: zu Hause gegen FC Bayern München, 1:3, Niederlage">
+            <span class="md">7.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">FC Bayern München</span>
+            <span class="venue">H</span>
+            <span class="res">1:3 <b>N</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/665" class="tile loss"
+                 aria-label="6. Spieltag: bei Bayer 04 Leverkusen, 1:2, Niederlage">
+            <span class="md">6.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">Bayer 04 Leverkusen</span>
+            <span class="venue">A</span>
+            <span class="res">1:2 <b>N</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/657" class="tile win"
+                 aria-label="5. Spieltag: zu Hause gegen FC Schalke 04, 2:1, Sieg">
+            <span class="md">5.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">FC Schalke 04</span>
+            <span class="venue">H</span>
+            <span class="res">2:1 <b>S</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/641" class="tile draw"
+                 aria-label="4. Spieltag: bei Eintracht Frankfurt, 2:2, Remis">
+            <span class="md">4.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+            <span class="opp">Eintracht Frankfurt</span>
+            <span class="venue">A</span>
+            <span class="res">2:2 <b>U</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/634" class="tile win"
+                 aria-label="3. Spieltag: zu Hause gegen Borussia Mönchengladbach, 5:0, Sieg">
+            <span class="md">3.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+            <span class="opp">Borussia Mönchengladbach</span>
+            <span class="venue">H</span>
+            <span class="res">5:0 <b>S</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/627" class="tile win"
+                 aria-label="2. Spieltag: bei SC Paderborn 07, 1:0, Sieg">
+            <span class="md">2.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">SC Paderborn 07</span>
+            <span class="venue">A</span>
+            <span class="res">1:0 <b>S</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/620" class="tile win"
+                 aria-label="1. Spieltag: zu Hause gegen SV Werder Bremen, 4:1, Sieg">
+            <span class="md">1.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">SV Werder Bremen</span>
+            <span class="venue">H</span>
+            <span class="res">4:1 <b>S</b></span>
+          </a></li>
+          <li><a href="/bl1/matches/724" class="tile open is-next"
+                 aria-label="13. Spieltag: bei 1. FSV Mainz 05, 13.12.26 15:30 Uhr, nächstes Spiel">
+            <span class="md">13.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">1. FSV Mainz 05</span>
+            <span class="venue">A</span>
+            <span class="res when">13.12.26</span>
+          </a></li>
+          <li><a href="/bl1/matches/733" class="tile open"
+                 aria-label="14. Spieltag: zu Hause gegen VfB Stuttgart, 19.12.26 15:30 Uhr">
+            <span class="md">14.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+            <span class="opp">VfB Stuttgart</span>
+            <span class="venue">H</span>
+            <span class="res when">19.12.26</span>
+          </a></li>
+          <li><a href="/bl1/matches/745" class="tile open"
+                 aria-label="15. Spieltag: bei 1. FC Köln, 9.1.27 15:30 Uhr">
+            <span class="md">15.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">1. FC Köln</span>
+            <span class="venue">A</span>
+            <span class="res when">9.1.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/750" class="tile open"
+                 aria-label="16. Spieltag: zu Hause gegen Hamburger SV, 12.1.27 20:30 Uhr">
+            <span class="md">16.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">Hamburger SV</span>
+            <span class="venue">H</span>
+            <span class="res when">12.1.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/757" class="tile open"
+                 aria-label="17. Spieltag: bei Borussia Dortmund, 16.1.27 15:30 Uhr">
+            <span class="md">17.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">Borussia Dortmund</span>
+            <span class="venue">A</span>
+            <span class="res when">16.1.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/772" class="tile open"
+                 aria-label="18. Spieltag: bei SV Werder Bremen, 23.1.27 15:30 Uhr">
+            <span class="md">18.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">SV Werder Bremen</span>
+            <span class="venue">A</span>
+            <span class="res when">23.1.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/778" class="tile open"
+                 aria-label="19. Spieltag: zu Hause gegen SC Paderborn 07, 30.1.27 15:30 Uhr">
+            <span class="md">19.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">SC Paderborn 07</span>
+            <span class="venue">H</span>
+            <span class="res when">30.1.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/788" class="tile open"
+                 aria-label="20. Spieltag: bei Borussia Mönchengladbach, 6.2.27 15:30 Uhr">
+            <span class="md">20.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+            <span class="opp">Borussia Mönchengladbach</span>
+            <span class="venue">A</span>
+            <span class="res when">6.2.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/796" class="tile open"
+                 aria-label="21. Spieltag: zu Hause gegen Eintracht Frankfurt, 13.2.27 15:30 Uhr">
+            <span class="md">21.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+            <span class="opp">Eintracht Frankfurt</span>
+            <span class="venue">H</span>
+            <span class="res when">13.2.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/809" class="tile open"
+                 aria-label="22. Spieltag: bei FC Schalke 04, 20.2.27 15:30 Uhr">
+            <span class="md">22.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">FC Schalke 04</span>
+            <span class="venue">A</span>
+            <span class="res when">20.2.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/815" class="tile open"
+                 aria-label="23. Spieltag: zu Hause gegen Bayer 04 Leverkusen, 27.2.27 15:30 Uhr">
+            <span class="md">23.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">Bayer 04 Leverkusen</span>
+            <span class="venue">H</span>
+            <span class="res when">27.2.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/820" class="tile open"
+                 aria-label="24. Spieltag: bei FC Bayern München, 2.3.27 20:30 Uhr">
+            <span class="md">24.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">FC Bayern München</span>
+            <span class="venue">A</span>
+            <span class="res when">2.3.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/833" class="tile open"
+                 aria-label="25. Spieltag: zu Hause gegen FC Augsburg, 6.3.27 15:30 Uhr">
+            <span class="md">25.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+            <span class="opp">FC Augsburg</span>
+            <span class="venue">H</span>
+            <span class="res when">6.3.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/842" class="tile open"
+                 aria-label="26. Spieltag: bei 1. FC Union Berlin, 13.3.27 15:30 Uhr">
+            <span class="md">26.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">1. FC Union Berlin</span>
+            <span class="venue">A</span>
+            <span class="res when">13.3.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/851" class="tile open"
+                 aria-label="27. Spieltag: zu Hause gegen SV 07 Elversberg, 20.3.27 15:30 Uhr">
+            <span class="md">27.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">SV 07 Elversberg</span>
+            <span class="venue">H</span>
+            <span class="res when">20.3.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/857" class="tile open"
+                 aria-label="28. Spieltag: bei RB Leipzig, 3.4.27 15:30 Uhr">
+            <span class="md">28.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+            <span class="opp">RB Leipzig</span>
+            <span class="venue">A</span>
+            <span class="res when">3.4.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/867" class="tile open"
+                 aria-label="29. Spieltag: bei TSG Hoffenheim, 10.4.27 15:30 Uhr">
+            <span class="md">29.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+            <span class="opp">TSG Hoffenheim</span>
+            <span class="venue">A</span>
+            <span class="res when">10.4.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/877" class="tile open"
+                 aria-label="30. Spieltag: zu Hause gegen 1. FSV Mainz 05, 17.4.27 15:30 Uhr">
+            <span class="md">30.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">1. FSV Mainz 05</span>
+            <span class="venue">H</span>
+            <span class="res when">17.4.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/884" class="tile open"
+                 aria-label="31. Spieltag: bei VfB Stuttgart, 24.4.27 15:30 Uhr">
+            <span class="md">31.</span>
+<span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+            <span class="opp">VfB Stuttgart</span>
+            <span class="venue">A</span>
+            <span class="res when">24.4.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/895" class="tile open"
+                 aria-label="32. Spieltag: zu Hause gegen 1. FC Köln, 8.5.27 15:30 Uhr">
+            <span class="md">32.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">1. FC Köln</span>
+            <span class="venue">H</span>
+            <span class="res when">8.5.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/907" class="tile open"
+                 aria-label="33. Spieltag: bei Hamburger SV, 15.5.27 15:30 Uhr">
+            <span class="md">33.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">Hamburger SV</span>
+            <span class="venue">A</span>
+            <span class="res when">15.5.27</span>
+          </a></li>
+          <li><a href="/bl1/matches/912" class="tile open"
+                 aria-label="34. Spieltag: zu Hause gegen Borussia Dortmund, 22.5.27 15:30 Uhr">
+            <span class="md">34.</span>
+<img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="opp">Borussia Dortmund</span>
+            <span class="venue">H</span>
+            <span class="res when">22.5.27</span>
+          </a></li>
+        </ol>
+      </div>
+      <div class="chart-block" data-section="verein-saisonverlauf">
+        <h2>Tabellenplatz im Saisonverlauf</h2>
+        <div class="chart"><canvas id="positions" aria-label="Tabellenplatz je Spieltag"></canvas></div>
+      </div>
+      <div class="chart-block" data-section="verein-torminuten">
+        <h2>Wann fallen die Tore?</h2>
+        <p class="timing-sentence">Freiburg trifft am häufigsten zwischen der 76. und der 90. Minute (6 von 23 Toren).</p>
+        <div class="chart"><canvas id="goal-timing" aria-hidden="true"></canvas></div>
+        <div class="sr-only"><table>
+          <caption>Tore je 15-Minuten-Abschnitt, nur endgültige Ergebnisse</caption>
+          <thead><tr><th scope="col">Minuten</th><th scope="col">Erzielt</th><th scope="col">Kassiert</th></tr></thead>
+          <tbody><tr><th scope="row">1.–15.</th><td>3</td><td>1</td></tr><tr><th scope="row">16.–30.</th><td>4</td><td>4</td></tr><tr><th scope="row">31.–45.</th><td>3</td><td>2</td></tr><tr><th scope="row">46.–60.</th><td>4</td><td>1</td></tr><tr><th scope="row">61.–75.</th><td>3</td><td>0</td></tr><tr><th scope="row">76.–90.</th><td>6</td><td>4</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="club-panel club-panel-matches">
+      <details class="club-calendar">
+        <summary>Saison als Kalender</summary>
+        <p class="note">Gefüllt: Heimspiel · gerahmt: Auswärtsspiel · S/U/N nach dem Spiel · umrandet: heute. Späte Anstoßzeiten stehen oft erst wenige Wochen vorher fest.</p>
+        <div class="months">
+          <table class="month">
+            <caption>August 2026</caption>
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody>
+              <tr><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class=""><span class="d">1</span></td><td class=""><span class="d">2</span></td></tr><tr><td class=""><span class="d">3</span></td><td class=""><span class="d">4</span></td><td class=""><span class="d">5</span></td><td class=""><span class="d">6</span></td><td class=""><span class="d">7</span></td><td class=""><span class="d">8</span></td><td class=""><span class="d">9</span></td></tr><tr><td class=""><span class="d">10</span></td><td class=""><span class="d">11</span></td><td class=""><span class="d">12</span></td><td class=""><span class="d">13</span></td><td class=""><span class="d">14</span></td><td class=""><span class="d">15</span></td><td class=""><span class="d">16</span></td></tr><tr><td class=""><span class="d">17</span></td><td class=""><span class="d">18</span></td><td class=""><span class="d">19</span></td><td class=""><span class="d">20</span></td><td class=""><span class="d">21</span></td><td class=""><span class="d">22</span></td><td class=""><span class="d">23</span></td></tr><tr><td class=""><span class="d">24</span></td><td class=""><span class="d">25</span></td><td class=""><span class="d">26</span></td><td class=""><span class="d">27</span></td><td class=""><span class="d">28</span></td><td class=""><span class="d">29</span></td><td class=""><a href="/bl1/matches/620" class="cal-match home win" title="30. August 2026: gegen SV Werder Bremen, 4:1 Sieg" aria-label="30. August 2026: gegen SV Werder Bremen, 4:1 Sieg"><span class="d">30</span><img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+<span class="r">S</span></a></td></tr><tr><td class=""><span class="d">31</span></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td></tr>
+            </tbody>
+          </table>
+          <table class="month">
+            <caption>September 2026</caption>
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody>
+              <tr><td class="out"></td><td class=""><span class="d">1</span></td><td class=""><span class="d">2</span></td><td class=""><span class="d">3</span></td><td class=""><span class="d">4</span></td><td class=""><a href="/bl1/matches/627" class="cal-match away win" title="5. September 2026: bei SC Paderborn 07, 1:0 Sieg" aria-label="5. September 2026: bei SC Paderborn 07, 1:0 Sieg"><span class="d">5</span><img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+<span class="r">S</span></a></td><td class=""><span class="d">6</span></td></tr><tr><td class=""><span class="d">7</span></td><td class=""><span class="d">8</span></td><td class=""><span class="d">9</span></td><td class=""><span class="d">10</span></td><td class=""><span class="d">11</span></td><td class=""><a href="/bl1/matches/634" class="cal-match home win" title="12. September 2026: gegen Borussia Mönchengladbach, 5:0 Sieg" aria-label="12. September 2026: gegen Borussia Mönchengladbach, 5:0 Sieg"><span class="d">12</span><span class="crest small is-missing" aria-hidden="true"></span>
+<span class="r">S</span></a></td><td class=""><span class="d">13</span></td></tr><tr><td class=""><span class="d">14</span></td><td class=""><span class="d">15</span></td><td class=""><span class="d">16</span></td><td class=""><span class="d">17</span></td><td class=""><span class="d">18</span></td><td class=""><a href="/bl1/matches/641" class="cal-match away draw" title="19. September 2026: bei Eintracht Frankfurt, 2:2 Remis" aria-label="19. September 2026: bei Eintracht Frankfurt, 2:2 Remis"><span class="d">19</span><span class="crest small is-missing" aria-hidden="true"></span>
+<span class="r">U</span></a></td><td class=""><span class="d">20</span></td></tr><tr><td class=""><span class="d">21</span></td><td class=""><span class="d">22</span></td><td class=""><span class="d">23</span></td><td class=""><span class="d">24</span></td><td class=""><span class="d">25</span></td><td class=""><span class="d">26</span></td><td class=""><span class="d">27</span></td></tr><tr><td class=""><span class="d">28</span></td><td class=""><span class="d">29</span></td><td class=""><span class="d">30</span></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td></tr>
+            </tbody>
+          </table>
+          <table class="month">
+            <caption>Oktober 2026</caption>
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody>
+              <tr><td class="out"></td><td class="out"></td><td class="out"></td><td class=""><span class="d">1</span></td><td class=""><span class="d">2</span></td><td class=""><span class="d">3</span></td><td class=""><span class="d">4</span></td></tr><tr><td class=""><span class="d">5</span></td><td class=""><span class="d">6</span></td><td class=""><span class="d">7</span></td><td class=""><span class="d">8</span></td><td class=""><span class="d">9</span></td><td class=""><span class="d">10</span></td><td class=""><a href="/bl1/matches/657" class="cal-match home win" title="11. Oktober 2026: gegen FC Schalke 04, 2:1 Sieg" aria-label="11. Oktober 2026: gegen FC Schalke 04, 2:1 Sieg"><span class="d">11</span><img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+<span class="r">S</span></a></td></tr><tr><td class=""><span class="d">12</span></td><td class=""><span class="d">13</span></td><td class=""><span class="d">14</span></td><td class=""><span class="d">15</span></td><td class=""><span class="d">16</span></td><td class=""><span class="d">17</span></td><td class=""><a href="/bl1/matches/665" class="cal-match away loss" title="18. Oktober 2026: bei Bayer 04 Leverkusen, 1:2 Niederlage" aria-label="18. Oktober 2026: bei Bayer 04 Leverkusen, 1:2 Niederlage"><span class="d">18</span><img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+<span class="r">N</span></a></td></tr><tr><td class=""><span class="d">19</span></td><td class=""><span class="d">20</span></td><td class=""><span class="d">21</span></td><td class=""><span class="d">22</span></td><td class=""><span class="d">23</span></td><td class=""><span class="d">24</span></td><td class=""><a href="/bl1/matches/675" class="cal-match home loss" title="25. Oktober 2026: gegen FC Bayern München, 1:3 Niederlage" aria-label="25. Oktober 2026: gegen FC Bayern München, 1:3 Niederlage"><span class="d">25</span><img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+<span class="r">N</span></a></td></tr><tr><td class=""><span class="d">26</span></td><td class=""><span class="d">27</span></td><td class=""><span class="d">28</span></td><td class=""><span class="d">29</span></td><td class=""><span class="d">30</span></td><td class=""><a href="/bl1/matches/678" class="cal-match away win" title="31. Oktober 2026: bei FC Augsburg, 2:1 Sieg" aria-label="31. Oktober 2026: bei FC Augsburg, 2:1 Sieg"><span class="d">31</span><span class="crest small is-missing" aria-hidden="true"></span>
+<span class="r">S</span></a></td><td class="out"></td></tr>
+            </tbody>
+          </table>
+          <table class="month">
+            <caption>November 2026</caption>
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody>
+              <tr><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class=""><span class="d">1</span></td></tr><tr><td class=""><span class="d">2</span></td><td class=""><span class="d">3</span></td><td class=""><span class="d">4</span></td><td class=""><span class="d">5</span></td><td class=""><span class="d">6</span></td><td class=""><span class="d">7</span></td><td class=""><a href="/bl1/matches/692" class="cal-match home win" title="8. November 2026: gegen 1. FC Union Berlin, 2:0 Sieg" aria-label="8. November 2026: gegen 1. FC Union Berlin, 2:0 Sieg"><span class="d">8</span><img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+<span class="r">S</span></a></td></tr><tr><td class=""><span class="d">9</span></td><td class=""><span class="d">10</span></td><td class=""><span class="d">11</span></td><td class=""><span class="d">12</span></td><td class=""><span class="d">13</span></td><td class=""><span class="d">14</span></td><td class=""><span class="d">15</span></td></tr><tr><td class=""><span class="d">16</span></td><td class=""><span class="d">17</span></td><td class=""><span class="d">18</span></td><td class=""><span class="d">19</span></td><td class=""><span class="d">20</span></td><td class=""><a href="/bl1/matches/699" class="cal-match away win" title="21. November 2026: bei SV 07 Elversberg, 1:0 Sieg" aria-label="21. November 2026: bei SV 07 Elversberg, 1:0 Sieg"><span class="d">21</span><img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+<span class="r">S</span></a></td><td class=""><span class="d">22</span></td></tr><tr><td class=""><span class="d">23</span></td><td class=""><span class="d">24</span></td><td class=""><span class="d">25</span></td><td class=""><span class="d">26</span></td><td class=""><span class="d">27</span></td><td class=""><span class="d">28</span></td><td class=""><a href="/bl1/matches/709" class="cal-match home draw" title="29. November 2026: gegen RB Leipzig, 2:2 Remis" aria-label="29. November 2026: gegen RB Leipzig, 2:2 Remis"><span class="d">29</span><span class="crest small is-missing" aria-hidden="true"></span>
+<span class="r">U</span></a></td></tr><tr><td class=""><span class="d">30</span></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out today"></td><td class="out"></td></tr>
+            </tbody>
+          </table>
+          <table class="month">
+            <caption>Dezember 2026</caption>
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody>
+              <tr><td class="out"></td><td class=""><span class="d">1</span></td><td class=""><span class="d">2</span></td><td class=""><span class="d">3</span></td><td class=""><span class="d">4</span></td><td class=" today"><a href="/bl1/matches/715" class="cal-match home draw is-provisional" title="5. Dezember 2026: gegen TSG Hoffenheim, 1:1 vorläufig" aria-label="5. Dezember 2026: gegen TSG Hoffenheim, 1:1 vorläufig"><span class="d">5</span><span class="crest small is-missing" aria-hidden="true"></span>
+<span class="r">vorl.</span></a></td><td class=""><span class="d">6</span></td></tr><tr><td class=""><span class="d">7</span></td><td class=""><span class="d">8</span></td><td class=""><span class="d">9</span></td><td class=""><span class="d">10</span></td><td class=""><span class="d">11</span></td><td class=""><span class="d">12</span></td><td class=""><a href="/bl1/matches/724" class="cal-match away" title="13. Dezember 2026: bei 1. FSV Mainz 05, 15:30 Uhr" aria-label="13. Dezember 2026: bei 1. FSV Mainz 05, 15:30 Uhr"><span class="d">13</span><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td></tr><tr><td class=""><span class="d">14</span></td><td class=""><span class="d">15</span></td><td class=""><span class="d">16</span></td><td class=""><span class="d">17</span></td><td class=""><span class="d">18</span></td><td class=""><a href="/bl1/matches/733" class="cal-match home" title="19. Dezember 2026: gegen VfB Stuttgart, 15:30 Uhr" aria-label="19. Dezember 2026: gegen VfB Stuttgart, 15:30 Uhr"><span class="d">19</span><span class="crest small is-missing" aria-hidden="true"></span>
+</a></td><td class=""><span class="d">20</span></td></tr><tr><td class=""><span class="d">21</span></td><td class=""><span class="d">22</span></td><td class=""><span class="d">23</span></td><td class=""><span class="d">24</span></td><td class=""><span class="d">25</span></td><td class=""><span class="d">26</span></td><td class=""><span class="d">27</span></td></tr><tr><td class=""><span class="d">28</span></td><td class=""><span class="d">29</span></td><td class=""><span class="d">30</span></td><td class=""><span class="d">31</span></td><td class="out"></td><td class="out"></td><td class="out"></td></tr>
+            </tbody>
+          </table>
+          <table class="month">
+            <caption>Januar 2027</caption>
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody>
+              <tr><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class=""><span class="d">1</span></td><td class=""><span class="d">2</span></td><td class=""><span class="d">3</span></td></tr><tr><td class=""><span class="d">4</span></td><td class=""><span class="d">5</span></td><td class=""><span class="d">6</span></td><td class=""><span class="d">7</span></td><td class=""><span class="d">8</span></td><td class=""><a href="/bl1/matches/745" class="cal-match away" title="9. Januar 2027: bei 1. FC Köln, 15:30 Uhr" aria-label="9. Januar 2027: bei 1. FC Köln, 15:30 Uhr"><span class="d">9</span><img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">10</span></td></tr><tr><td class=""><span class="d">11</span></td><td class=""><a href="/bl1/matches/750" class="cal-match home" title="12. Januar 2027: gegen Hamburger SV, 20:30 Uhr" aria-label="12. Januar 2027: gegen Hamburger SV, 20:30 Uhr"><span class="d">12</span><img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">13</span></td><td class=""><span class="d">14</span></td><td class=""><span class="d">15</span></td><td class=""><a href="/bl1/matches/757" class="cal-match away" title="16. Januar 2027: bei Borussia Dortmund, 15:30 Uhr" aria-label="16. Januar 2027: bei Borussia Dortmund, 15:30 Uhr"><span class="d">16</span><img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">17</span></td></tr><tr><td class=""><span class="d">18</span></td><td class=""><span class="d">19</span></td><td class=""><span class="d">20</span></td><td class=""><span class="d">21</span></td><td class=""><span class="d">22</span></td><td class=""><a href="/bl1/matches/772" class="cal-match away" title="23. Januar 2027: bei SV Werder Bremen, 15:30 Uhr" aria-label="23. Januar 2027: bei SV Werder Bremen, 15:30 Uhr"><span class="d">23</span><img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">24</span></td></tr><tr><td class=""><span class="d">25</span></td><td class=""><span class="d">26</span></td><td class=""><span class="d">27</span></td><td class=""><span class="d">28</span></td><td class=""><span class="d">29</span></td><td class=""><a href="/bl1/matches/778" class="cal-match home" title="30. Januar 2027: gegen SC Paderborn 07, 15:30 Uhr" aria-label="30. Januar 2027: gegen SC Paderborn 07, 15:30 Uhr"><span class="d">30</span><img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">31</span></td></tr>
+            </tbody>
+          </table>
+          <table class="month">
+            <caption>Februar 2027</caption>
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody>
+              <tr><td class=""><span class="d">1</span></td><td class=""><span class="d">2</span></td><td class=""><span class="d">3</span></td><td class=""><span class="d">4</span></td><td class=""><span class="d">5</span></td><td class=""><a href="/bl1/matches/788" class="cal-match away" title="6. Februar 2027: bei Borussia Mönchengladbach, 15:30 Uhr" aria-label="6. Februar 2027: bei Borussia Mönchengladbach, 15:30 Uhr"><span class="d">6</span><span class="crest small is-missing" aria-hidden="true"></span>
+</a></td><td class=""><span class="d">7</span></td></tr><tr><td class=""><span class="d">8</span></td><td class=""><span class="d">9</span></td><td class=""><span class="d">10</span></td><td class=""><span class="d">11</span></td><td class=""><span class="d">12</span></td><td class=""><a href="/bl1/matches/796" class="cal-match home" title="13. Februar 2027: gegen Eintracht Frankfurt, 15:30 Uhr" aria-label="13. Februar 2027: gegen Eintracht Frankfurt, 15:30 Uhr"><span class="d">13</span><span class="crest small is-missing" aria-hidden="true"></span>
+</a></td><td class=""><span class="d">14</span></td></tr><tr><td class=""><span class="d">15</span></td><td class=""><span class="d">16</span></td><td class=""><span class="d">17</span></td><td class=""><span class="d">18</span></td><td class=""><span class="d">19</span></td><td class=""><a href="/bl1/matches/809" class="cal-match away" title="20. Februar 2027: bei FC Schalke 04, 15:30 Uhr" aria-label="20. Februar 2027: bei FC Schalke 04, 15:30 Uhr"><span class="d">20</span><img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">21</span></td></tr><tr><td class=""><span class="d">22</span></td><td class=""><span class="d">23</span></td><td class=""><span class="d">24</span></td><td class=""><span class="d">25</span></td><td class=""><span class="d">26</span></td><td class=""><a href="/bl1/matches/815" class="cal-match home" title="27. Februar 2027: gegen Bayer 04 Leverkusen, 15:30 Uhr" aria-label="27. Februar 2027: gegen Bayer 04 Leverkusen, 15:30 Uhr"><span class="d">27</span><img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">28</span></td></tr>
+            </tbody>
+          </table>
+          <table class="month">
+            <caption>März 2027</caption>
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody>
+              <tr><td class=""><span class="d">1</span></td><td class=""><a href="/bl1/matches/820" class="cal-match away" title="2. März 2027: bei FC Bayern München, 20:30 Uhr" aria-label="2. März 2027: bei FC Bayern München, 20:30 Uhr"><span class="d">2</span><img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">3</span></td><td class=""><span class="d">4</span></td><td class=""><span class="d">5</span></td><td class=""><a href="/bl1/matches/833" class="cal-match home" title="6. März 2027: gegen FC Augsburg, 15:30 Uhr" aria-label="6. März 2027: gegen FC Augsburg, 15:30 Uhr"><span class="d">6</span><span class="crest small is-missing" aria-hidden="true"></span>
+</a></td><td class=""><span class="d">7</span></td></tr><tr><td class=""><span class="d">8</span></td><td class=""><span class="d">9</span></td><td class=""><span class="d">10</span></td><td class=""><span class="d">11</span></td><td class=""><span class="d">12</span></td><td class=""><a href="/bl1/matches/842" class="cal-match away" title="13. März 2027: bei 1. FC Union Berlin, 15:30 Uhr" aria-label="13. März 2027: bei 1. FC Union Berlin, 15:30 Uhr"><span class="d">13</span><img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">14</span></td></tr><tr><td class=""><span class="d">15</span></td><td class=""><span class="d">16</span></td><td class=""><span class="d">17</span></td><td class=""><span class="d">18</span></td><td class=""><span class="d">19</span></td><td class=""><a href="/bl1/matches/851" class="cal-match home" title="20. März 2027: gegen SV 07 Elversberg, 15:30 Uhr" aria-label="20. März 2027: gegen SV 07 Elversberg, 15:30 Uhr"><span class="d">20</span><img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">21</span></td></tr><tr><td class=""><span class="d">22</span></td><td class=""><span class="d">23</span></td><td class=""><span class="d">24</span></td><td class=""><span class="d">25</span></td><td class=""><span class="d">26</span></td><td class=""><span class="d">27</span></td><td class=""><span class="d">28</span></td></tr><tr><td class=""><span class="d">29</span></td><td class=""><span class="d">30</span></td><td class=""><span class="d">31</span></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td></tr>
+            </tbody>
+          </table>
+          <table class="month">
+            <caption>April 2027</caption>
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody>
+              <tr><td class="out"></td><td class="out"></td><td class="out"></td><td class=""><span class="d">1</span></td><td class=""><span class="d">2</span></td><td class=""><a href="/bl1/matches/857" class="cal-match away" title="3. April 2027: bei RB Leipzig, 15:30 Uhr" aria-label="3. April 2027: bei RB Leipzig, 15:30 Uhr"><span class="d">3</span><span class="crest small is-missing" aria-hidden="true"></span>
+</a></td><td class=""><span class="d">4</span></td></tr><tr><td class=""><span class="d">5</span></td><td class=""><span class="d">6</span></td><td class=""><span class="d">7</span></td><td class=""><span class="d">8</span></td><td class=""><span class="d">9</span></td><td class=""><a href="/bl1/matches/867" class="cal-match away" title="10. April 2027: bei TSG Hoffenheim, 15:30 Uhr" aria-label="10. April 2027: bei TSG Hoffenheim, 15:30 Uhr"><span class="d">10</span><span class="crest small is-missing" aria-hidden="true"></span>
+</a></td><td class=""><span class="d">11</span></td></tr><tr><td class=""><span class="d">12</span></td><td class=""><span class="d">13</span></td><td class=""><span class="d">14</span></td><td class=""><span class="d">15</span></td><td class=""><span class="d">16</span></td><td class=""><a href="/bl1/matches/877" class="cal-match home" title="17. April 2027: gegen 1. FSV Mainz 05, 15:30 Uhr" aria-label="17. April 2027: gegen 1. FSV Mainz 05, 15:30 Uhr"><span class="d">17</span><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">18</span></td></tr><tr><td class=""><span class="d">19</span></td><td class=""><span class="d">20</span></td><td class=""><span class="d">21</span></td><td class=""><span class="d">22</span></td><td class=""><span class="d">23</span></td><td class=""><a href="/bl1/matches/884" class="cal-match away" title="24. April 2027: bei VfB Stuttgart, 15:30 Uhr" aria-label="24. April 2027: bei VfB Stuttgart, 15:30 Uhr"><span class="d">24</span><span class="crest small is-missing" aria-hidden="true"></span>
+</a></td><td class=""><span class="d">25</span></td></tr><tr><td class=""><span class="d">26</span></td><td class=""><span class="d">27</span></td><td class=""><span class="d">28</span></td><td class=""><span class="d">29</span></td><td class=""><span class="d">30</span></td><td class="out"></td><td class="out"></td></tr>
+            </tbody>
+          </table>
+          <table class="month">
+            <caption>Mai 2027</caption>
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody>
+              <tr><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class=""><span class="d">1</span></td><td class=""><span class="d">2</span></td></tr><tr><td class=""><span class="d">3</span></td><td class=""><span class="d">4</span></td><td class=""><span class="d">5</span></td><td class=""><span class="d">6</span></td><td class=""><span class="d">7</span></td><td class=""><a href="/bl1/matches/895" class="cal-match home" title="8. Mai 2027: gegen 1. FC Köln, 15:30 Uhr" aria-label="8. Mai 2027: gegen 1. FC Köln, 15:30 Uhr"><span class="d">8</span><img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">9</span></td></tr><tr><td class=""><span class="d">10</span></td><td class=""><span class="d">11</span></td><td class=""><span class="d">12</span></td><td class=""><span class="d">13</span></td><td class=""><span class="d">14</span></td><td class=""><a href="/bl1/matches/907" class="cal-match away" title="15. Mai 2027: bei Hamburger SV, 15:30 Uhr" aria-label="15. Mai 2027: bei Hamburger SV, 15:30 Uhr"><span class="d">15</span><img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">16</span></td></tr><tr><td class=""><span class="d">17</span></td><td class=""><span class="d">18</span></td><td class=""><span class="d">19</span></td><td class=""><span class="d">20</span></td><td class=""><span class="d">21</span></td><td class=""><a href="/bl1/matches/912" class="cal-match home" title="22. Mai 2027: gegen Borussia Dortmund, 15:30 Uhr" aria-label="22. Mai 2027: gegen Borussia Dortmund, 15:30 Uhr"><span class="d">22</span><img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+</a></td><td class=""><span class="d">23</span></td></tr><tr><td class=""><span class="d">24</span></td><td class=""><span class="d">25</span></td><td class=""><span class="d">26</span></td><td class=""><span class="d">27</span></td><td class=""><span class="d">28</span></td><td class=""><span class="d">29</span></td><td class=""><span class="d">30</span></td></tr><tr><td class=""><span class="d">31</span></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td><td class="out"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <div class="schedule-block">
+        <h2>Kommende Spiele</h2>
+        <ol class="schedule">
+<li>
+  <a href="/bl1/matches/724" class="open">
+    <span class="md">13.</span>
+    <span class="date">13.12.26 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ 1. FSV Mainz 05</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/733" class="open">
+    <span class="md">14.</span>
+    <span class="date">19.12.26 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+ VfB Stuttgart</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/745" class="open">
+    <span class="md">15.</span>
+    <span class="date">9.1.27 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ 1. FC Köln</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/750" class="open">
+    <span class="md">16.</span>
+    <span class="date">12.1.27 <span class="muted">20:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Hamburger SV</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/757" class="open">
+    <span class="md">17.</span>
+    <span class="date">16.1.27 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Borussia Dortmund</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/772" class="open">
+    <span class="md">18.</span>
+    <span class="date">23.1.27 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ SV Werder Bremen</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/778" class="open">
+    <span class="md">19.</span>
+    <span class="date">30.1.27 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ SC Paderborn 07</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/788" class="open">
+    <span class="md">20.</span>
+    <span class="date">6.2.27 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+ Borussia Mönchengladbach</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/796" class="open">
+    <span class="md">21.</span>
+    <span class="date">13.2.27 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+ Eintracht Frankfurt</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/809" class="open">
+    <span class="md">22.</span>
+    <span class="date">20.2.27 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ FC Schalke 04</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/815" class="open">
+    <span class="md">23.</span>
+    <span class="date">27.2.27 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Bayer 04 Leverkusen</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/820" class="open">
+    <span class="md">24.</span>
+    <span class="date">2.3.27 <span class="muted">20:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ FC Bayern München</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/833" class="open">
+    <span class="md">25.</span>
+    <span class="date">6.3.27 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+ FC Augsburg</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/842" class="open">
+    <span class="md">26.</span>
+    <span class="date">13.3.27 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ 1. FC Union Berlin</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/851" class="open">
+    <span class="md">27.</span>
+    <span class="date">20.3.27 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ SV 07 Elversberg</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/857" class="open">
+    <span class="md">28.</span>
+    <span class="date">3.4.27 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+ RB Leipzig</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/867" class="open">
+    <span class="md">29.</span>
+    <span class="date">10.4.27 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+ TSG Hoffenheim</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/877" class="open">
+    <span class="md">30.</span>
+    <span class="date">17.4.27 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ 1. FSV Mainz 05</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/884" class="open">
+    <span class="md">31.</span>
+    <span class="date">24.4.27 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+ VfB Stuttgart</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/895" class="open">
+    <span class="md">32.</span>
+    <span class="date">8.5.27 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ 1. FC Köln</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/907" class="open">
+    <span class="md">33.</span>
+    <span class="date">15.5.27 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Hamburger SV</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/912" class="open">
+    <span class="md">34.</span>
+    <span class="date">22.5.27 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Borussia Dortmund</span>
+    <span class="pill open">–:–</span>
+  </a>
+</li>
+        </ol>
+      </div>
+      <div class="schedule-block">
+        <h2>Ergebnisse <small class="muted">neueste zuerst</small></h2>
+        <ol class="schedule">
+<li>
+  <a href="/bl1/matches/715" class="draw">
+    <span class="md">12.</span>
+    <span class="date">5.12.26 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+ TSG Hoffenheim</span>
+    <span class="pill draw is-provisional">1:1</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/709" class="draw">
+    <span class="md">11.</span>
+    <span class="date">29.11.26 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+ RB Leipzig</span>
+    <span class="pill draw ">2:2</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/699" class="win">
+    <span class="md">10.</span>
+    <span class="date">21.11.26 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ SV 07 Elversberg</span>
+    <span class="pill win ">1:0</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/692" class="win">
+    <span class="md">9.</span>
+    <span class="date">8.11.26 <span class="muted">17:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ 1. FC Union Berlin</span>
+    <span class="pill win ">2:0</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/678" class="win">
+    <span class="md">8.</span>
+    <span class="date">31.10.26 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+ FC Augsburg</span>
+    <span class="pill win ">2:1</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/675" class="loss">
+    <span class="md">7.</span>
+    <span class="date">25.10.26 <span class="muted">17:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ FC Bayern München</span>
+    <span class="pill loss ">1:3</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/665" class="loss">
+    <span class="md">6.</span>
+    <span class="date">18.10.26 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Bayer 04 Leverkusen</span>
+    <span class="pill loss ">1:2</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/657" class="win">
+    <span class="md">5.</span>
+    <span class="date">11.10.26 <span class="muted">17:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ FC Schalke 04</span>
+    <span class="pill win ">2:1</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/641" class="draw">
+    <span class="md">4.</span>
+    <span class="date">19.9.26 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+ Eintracht Frankfurt</span>
+    <span class="pill draw ">2:2</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/634" class="win">
+    <span class="md">3.</span>
+    <span class="date">12.9.26 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+ Borussia Mönchengladbach</span>
+    <span class="pill win ">5:0</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/627" class="win">
+    <span class="md">2.</span>
+    <span class="date">5.9.26 <span class="muted">15:30</span></span>
+    <span class="venue">Ausw.</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ SC Paderborn 07</span>
+    <span class="pill win ">1:0</span>
+    
+  </a>
+</li>
+<li>
+  <a href="/bl1/matches/620" class="win">
+    <span class="md">1.</span>
+    <span class="date">30.8.26 <span class="muted">15:30</span></span>
+    <span class="venue">Heim</span>
+    <span class="opponent"><img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ SV Werder Bremen</span>
+    <span class="pill win ">4:1</span>
+    
+  </a>
+</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</article>
+  </main>
+  <dialog class="customize" data-customize-dialog aria-labelledby="customize-title">
+    <h2 id="customize-title">Diese Seite anpassen</h2>
+    <p>Was ausgeschaltet wird, bleibt in diesem Browser ausgeblendet. Die Spiele selbst bleiben immer da.</p>
+    <p class="customize-blocked" data-customize-blocked hidden>Dieser Browser erlaubt kein Speichern – die Auswahl gilt nur, bis die Seite neu geladen wird.</p>
+    <fieldset>
+      <legend class="sr-only">Abschnitte dieser Seite</legend>
+      <ul class="customize-list" data-customize-list></ul>
+    </fieldset>
+    <p class="customize-actions">
+      <button type="button" class="link-button" data-customize-all>Alles zeigen</button>
+      <button type="button" class="link-button" data-customize-close>Schließen</button>
+    </p>
+  </dialog>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <p class="customize-open" data-customize hidden><button type="button" class="link-button" data-customize-open>Diese Seite anpassen</button></p>
+        <nav class="footer-links" aria-label="Weitere Seiten">
+          <a class="" href="/so-entsteht-eine-prognose" >So entsteht eine Prognose</a>
+          <a class="" href="/trefferbilanz" >Trefferbilanz</a>
+        </nav>
+        <p class="provenance ">
+          Spieldaten zuletzt geprüft gerade eben. Vorläufige Ergebnisse sind als solche markiert. Prognosen entstehen mit KI und können danebenliegen — keine Quoten, keine Wettempfehlungen.
+        </p>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-identity">
+          <p class="footer-wordmark">Rasen-Radar</p>
+          <p class="footer-tagline">Ein privates, nicht kommerzielles Hobbyprojekt von Mark Göricke</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <p class="footer-heading">Kontakt</p>
+            <p><a href="/cdn-cgi/l/email-protection#4e272028210e242f382f232f3c25602a2b"><span class="__cf_email__" data-cfemail="98f1f6fef7d8f2f9eef9f5f9eaf3b6fcfd">[email&#160;protected]</span></a></p>
+            <p class="muted">Bergstr. 3b, 16356 Ahrensfelde</p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-heading">Projekt</p>
+            <p>
+              <a class="repo-link" href="https://github.com/mgoericke/rasenradar" rel="noopener">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                Quellcode
+              </a>
+            </p>
+          </div>
+          <div class="footer-col footer-sources">
+            <p class="footer-heading">Quellen und Dank</p>
+            <p><a href="https://www.openligadb.de" rel="noopener">OpenLigaDB</a> <span class="muted">– Spiele, Ergebnisse, Torschützen; ohne diese Community-Datenbank gäbe es dieses Projekt nicht</span></p>
+            <p><a href="https://www.dwd.de" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev" rel="noopener">Bright Sky</a> <span class="muted">– Wetter am Spielort</span></p>
+            <p>Vereinswappen <span class="muted">– Adressen aus OpenLigaDB, meist von</span> <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a><span class="muted">; die Rechte liegen bei den Vereinen</span></p>
+            <p><a href="https://www.anthropic.com" rel="noopener">Claude von Anthropic</a> <span class="muted">– KI-Vorschau</span></p>
+            <p><a href="https://htmx.org" rel="noopener">htmx</a>, <a href="https://www.chartjs.org" rel="noopener">Chart.js</a>, <a href="https://fonts.google.com/specimen/Sofia+Sans" rel="noopener">Sofia Sans</a> <span class="muted">– freie Software und Schrift</span></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-legal">
+        © 2026 Mark Göricke · <a href="https://www.javamark.de/impressum/" rel="noopener">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a>
+      </p>
+      <p class="footer-build">Stand <a href="https://github.com/mgoericke/rasenradar/commit/03f57390bef4201d0ec8e219856363cdfc6a4d17" rel="noopener">03f5739</a>, gebaut am 1. November 2026, 19:56 Uhr</p>
+    </div>
+  </footer>
+  <nav class="thumb-bar" aria-label="Bereiche">
+    <a href="/bl1" data-area="spieltag">Spieltag</a>
+    <a href="/bl1/saison" data-area="saison">Saison</a>
+    <a href="/trefferbilanz" data-area="bilanz">KI-Bilanz</a>
+    <a href="/mein-verein" data-area="verein" data-my-club-href>Verein</a>
+  </nav>
+  <script>(function () {
+    var path = location.pathname, area = null;
+    var table = document.getElementById('view-tabelle');
+    if (path === '/' && location.hash === '#tabelle' && table) table.checked = true;
+    if (/^\/(trefferbilanz|so-entsteht-eine-prognose)/.test(path)) area = 'bilanz';
+    else if (/^\/mein-verein|\/teams\//.test(path)) area = 'verein';
+    else if (/^\/[a-z0-9]+\/(saison|torschuetzen|vergleich)(\/|$)/.test(path)) area = 'saison';
+    else if (path === '/') area = 'spieltag';
+    else if (/^\/(bl1|bl2|dfb|nla|ucl)(\/|$)/.test(path)) area = 'spieltag';
+    function mark(a) {
+      document.querySelectorAll('.thumb-bar [data-area], .area-tabs [data-area]').forEach(function (l) {
+        if (l.dataset.area === a) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
+      });
+    }
+    mark(area);
+    try {
+      var c = JSON.parse(localStorage.getItem('rr-club') || 'null');
+      if (c && /^\d+$/.test(String(c.id))) document.querySelector('[data-my-club-href]').href = '/mein-verein/' + c.id;
+    } catch (e) {}
+    // on the start page "Spieltag" switches back to the matches instead of loading the page again
+    if (path === '/' && table) {
+      document.querySelectorAll('.thumb-bar [data-area="spieltag"]').forEach(function (l) {
+        l.setAttribute('href', '/');
+        l.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.getElementById('view-spiele').checked = true;
+          history.replaceState(null, '', '/');
+          window.scrollTo(0, 0);
+        });
+      });
+    }
+  })();</script>
+  <aside id="next-match" class="next-match" hx-preserve="true" aria-label="Nächstes Spiel von Mein Verein"></aside>
+<script id="chart-data" type="application/json">{"labels":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34"],"teams":[{"name":"2026/27","positions":[2,2,1,3,1,3,3,3,3,3,3,3,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dashed":false},{"name":"2025/26","positions":[15,18,13,7,8,8,10,11,11,10,11,8,9,9,9,8,8,8,7,7,7,8,7,8,8,8,8,8,8,7,8,7,7,7],"dashed":true}],"teamCount":18}</script>
+<script id="goal-timing-data" type="application/json">{"labels":["1.-15.","16.-30.","31.-45.","46.-60.","61.-75.","76.-90."],"scored":[3,4,3,4,3,6],"conceded":[1,4,2,1,0,4]}</script>
+<script>
+  // story r024: a chart drawn in a hidden tab has no size; measure again once its tab shows
+  document.querySelectorAll('.club-tab-input').forEach(function (input) {
+    input.addEventListener('change', function () {
+      if (window.Chart) Object.values(Chart.instances).forEach(function (c) { c.resize(); });
+    });
+  });
+</script>
+<script src="dummy.js"></script>
+</body>
+</html>

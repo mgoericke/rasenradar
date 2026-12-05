@@ -1,0 +1,1835 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dummy · Startseite</title>
+  <meta name="description" content="Rasen-Radar: Ergebnisse, Tabellen und Formkurven aus 1. und 2. Bundesliga – dazu eine KI-Vorschau je Spieltag, ohne Quoten oder Wettempfehlungen.">
+  <meta property="og:site_name" content="Rasen-Radar">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aktueller Spieltag">
+  <meta property="og:description" content="Rasen-Radar: Ergebnisse, Tabellen und Formkurven aus 1. und 2. Bundesliga – dazu eine KI-Vorschau je Spieltag, ohne Quoten oder Wettempfehlungen.">
+  <meta property="og:url" content="https://rasen-radar.de/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Aktueller Spieltag">
+  <meta name="twitter:description" content="Rasen-Radar: Ergebnisse, Tabellen und Formkurven aus 1. und 2. Bundesliga – dazu eine KI-Vorschau je Spieltag, ohne Quoten oder Wettempfehlungen.">
+  <meta name="theme-color" content="#1C5530">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Rasen-Radar">
+  <script>document.documentElement.classList.add('js'); document.addEventListener('error', function (e) { var t = e.target; if (t.classList && t.classList.contains('crest')) t.classList.add('is-broken'); }, true); try { var t = localStorage.getItem('rr-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} try { if (localStorage.getItem('rr-view') === 'kompakt') document.documentElement.classList.add('rr-compact'); } catch (e) {} try { if (localStorage.getItem('rr-sort') === 'spannung') document.documentElement.classList.add('rr-by-tension'); } catch (e) {}</script>
+  <link rel="stylesheet" href="http://localhost:8080/app.css">
+<link rel="stylesheet" href="prototype.css">
+<link rel="stylesheet" href="dummy.css">
+  <script>window.rrClubCss = function (id) { var s = '[data-clubs~="' + id + '"]'; return 'a' + s + ', li:has(> a' + s + '), tr' + s + ' > td { background: var(--zone) !important; } a' + s + ', tr' + s + ' > td:first-child { box-shadow: inset 3px 0 0 var(--ink); } a' + s + ' .team-name, tr' + s + ' .team { font-weight: 700; } .my-club-only[data-my-club-row="' + id + '"] { display: list-item; }'; }; try { var c = JSON.parse(localStorage.getItem('rr-club') || 'null'); if (c && /^\d+$/.test(String(c.id))) { var st = document.createElement('style'); st.id = 'rr-club-style'; st.textContent = window.rrClubCss(c.id); document.head.appendChild(st); } } catch (e) {}</script>
+  <script>window.rrHiddenCss = function (keys) { return keys.filter(function (k) { return /^[a-z0-9-]+$/.test(k); }).map(function (k) { return '[data-section="' + k + '"], [data-section-toc="' + k + '"]'; }).join(', ') + ' { display: none !important; }'; }; try { var h = JSON.parse(localStorage.getItem('rr-hidden') || '[]'); if (Array.isArray(h) && h.length) { var hs = document.createElement('style'); hs.id = 'rr-hidden-style'; hs.textContent = window.rrHiddenCss(h); document.head.appendChild(hs); } } catch (e) {}</script>
+  </head>
+<body hx-boost="true">
+  <header class="topnav">
+    <nav class="topnav-inner" aria-label="Hauptnavigation">
+      <a class="brand" href="/">Rasen-Radar <span class="tagline">mit KI-Vorschau</span></a>
+      <ul class="nav-links">
+        <li><a class="nav-link " href="/bl1" ><span class="badge">1</span>1. Bundesliga</a></li>
+        <li><a class="nav-link " href="/bl2" ><span class="badge">2</span>2. Bundesliga</a></li>
+        <li><a class="nav-link " href="/dfb" ><span class="badge">DFB</span>DFB-Pokal</a></li>
+        <li><a class="nav-link " href="/nla" ><span class="badge">NL</span>Nations League</a></li>
+        <li><a class="nav-link " href="/ucl" ><span class="badge">CL</span>Champions League</a></li>
+      </ul>
+      <form class="site-search" action="/suche" method="get" role="search">
+        <svg class="site-search-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="site-search-q" type="search" name="q" placeholder="Suchen" autocomplete="off" aria-label="Verein, Spiel oder Torjäger suchen"
+                 hx-target="#site-search-hits"  hx-sync="this:replace">
+        <kbd aria-hidden="true">/</kbd>
+        <div id="site-search-hits" class="site-search-hits" aria-live="polite"></div>
+      </form>
+      <a class="my-club-link" href="/mein-verein" data-my-club-link title="Mein Verein wählen">Mein Verein</a>
+      <details class="theme-menu">
+        <summary aria-label="Darstellung" title="Darstellung"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></summary>
+        <div class="theme-options">
+          <button type="button" data-theme-choice="system">Wie System</button>
+          <button type="button" data-theme-choice="light">Hell</button>
+          <button type="button" data-theme-choice="dark">Dunkel</button>
+        </div>
+      </details>
+    </nav>
+  </header>
+  <nav class="area-tabs" aria-label="Bereiche">
+    <a href="/bl1" data-area="spieltag">Spieltag</a>
+    <a href="/bl1/saison" data-area="saison">Saison</a>
+    <a href="/trefferbilanz" data-area="bilanz">KI-Bilanz</a>
+  </nav>
+  <main class="page">
+
+<section class="landing" aria-labelledby="landing-heading">
+  <input class="view-input sr-only" type="radio" name="landing-view" id="view-spiele" checked>
+  <input class="view-input sr-only" type="radio" name="landing-view" id="view-tabelle">
+  <input class="view-input sr-only" type="radio" name="landing-view" id="view-bilanz">
+
+  <div id="top-stage" hidden></div>
+
+  <section class="since" data-section="start-seit-besuch" data-section-default="off" data-since data-places="13:1:Dortmund;16:2:Bayern;7:3:Freiburg;3:4:Leipzig;2:5:Leverkusen;10:6:Bremen;14:7:Frankfurt;9:8:Augsburg;8:9:Stuttgart;19:10:Köln;21:11:Paderborn;11:12:Mainz;22:13:Elversberg;20:14:HSV;5:15:Hoffenheim;23:16:S04;12:17:Union Berlin;1:18:Gladbach;28:1:Hertha;29:2:Magdeburg;25:3:Nürnberg;15:4:Wolfsburg;36:5:Kaiserslautern;37:6:Bielefeld;18:7:Heidenheim;26:8:Hannover;4:9:Bochum;38:10:Dresden;30:11:Braunschweig;17:12:St. Pauli;40:13:Cottbus;33:14:Fürth;39:15:Osnabrück;31:16:Darmstadt;24:17:Karlsruhe;6:18:Kiel" aria-labelledby="since-title" hidden>
+    <div class="since-head">
+      <h2 id="since-title">Seit dem letzten Besuch</h2>
+      <button type="button" class="link-button" data-since-close>Ausblenden</button>
+    </div>
+    <p class="since-move" hidden></p>
+    <ol class="since-results">
+      <li data-end="1796505900" hidden>
+        <a href="/bl2/matches/1650" data-clubs="26 28">
+          <span class="badge">2</span>
+          <span class="home">Hannover <img class="crest" src="https://rasen-radar.de/crests/26/3489130b6f26.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played is-provisional" data-match="1650">3:3</span>
+          <span class="away"><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HER</span></span>
+ Hertha</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796498700" hidden>
+        <a href="/bl1/matches/716" data-clubs="14 10">
+          <span class="badge">1</span>
+          <span class="home">Frankfurt <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+</span>
+<span class="score is-played is-provisional" data-match="716">2:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Bremen</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796487900" hidden>
+        <a href="/bl1/matches/713" data-clubs="3 11">
+          <span class="badge">1</span>
+          <span class="home">Leipzig <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+</span>
+<span class="score is-played is-provisional" data-match="713">1:3</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Mainz</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796487900" hidden>
+        <a href="/bl1/matches/717" data-clubs="9 19">
+          <span class="badge">1</span>
+          <span class="home">Augsburg <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+</span>
+<span class="score is-played is-provisional" data-match="717">2:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Köln</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796487900" hidden>
+        <a href="/bl1/matches/714" data-clubs="2 1">
+          <span class="badge">1</span>
+          <span class="home">Leverkusen <img class="crest" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played is-provisional" data-match="714">3:1</span>
+          <span class="away"><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+ Gladbach</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796487900" hidden>
+        <a href="/bl1/matches/715" data-clubs="7 5">
+          <span class="badge">1</span>
+          <span class="home">Freiburg <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+</span>
+<span class="score is-played is-provisional" data-match="715">1:1</span>
+          <span class="away"><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+ Hoffenheim</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796487900" hidden>
+        <a href="/bl1/matches/718" data-clubs="12 20">
+          <span class="badge">1</span>
+          <span class="home">Union Berlin <img class="crest" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played is-provisional" data-match="718">1:2</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ HSV</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796478900" hidden>
+        <a href="/bl2/matches/1652" data-clubs="36 33">
+          <span class="badge">2</span>
+          <span class="home">Kaiserslautern <img class="crest" src="https://rasen-radar.de/crests/36/12b60401ad41.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played is-provisional" data-match="1652">3:2</span>
+          <span class="away"><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FÜR</span></span>
+ Fürth</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796478900" hidden>
+        <a href="/bl2/matches/1653" data-clubs="25 4">
+          <span class="badge">2</span>
+          <span class="home">Nürnberg <img class="crest" src="https://rasen-radar.de/crests/25/cfb727f68a91.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played is-provisional" data-match="1653">1:3</span>
+          <span class="away"><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">BOC</span></span>
+ Bochum</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796478900" hidden>
+        <a href="/bl2/matches/1654" data-clubs="24 6">
+          <span class="badge">2</span>
+          <span class="home">Karlsruhe <img class="crest" src="https://rasen-radar.de/crests/24/ad635dbf7616.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played is-provisional" data-match="1654">0:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/6/5348bf2b84e1.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Kiel</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796419500" hidden>
+        <a href="/bl1/matches/712" data-clubs="16 21">
+          <span class="badge">1</span>
+          <span class="home">Bayern <img class="crest" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played is-provisional" data-match="712">1:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Paderborn</span>
+          <span class="muted">vorläufig</span>
+        </a>
+      </li>
+      <li data-end="1796412300" hidden>
+        <a href="/bl2/matches/1656" data-clubs="40 39">
+          <span class="badge">2</span>
+          <span class="home">Cottbus <img class="crest" src="https://rasen-radar.de/crests/40/afd5d1f06b57.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1656">2:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/39/bbabb15dc95c.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Osnabrück</span>
+          
+        </a>
+      </li>
+      <li data-end="1796412300" hidden>
+        <a href="/bl2/matches/1655" data-clubs="37 38">
+          <span class="badge">2</span>
+          <span class="home">Bielefeld <img class="crest" src="https://rasen-radar.de/crests/37/89728bb256e8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1655">0:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/38/b69ba020c6d8.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Dresden</span>
+          
+        </a>
+      </li>
+      <li data-end="1795983900" hidden>
+        <a href="/bl1/matches/711" data-clubs="13 2">
+          <span class="badge">1</span>
+          <span class="home">Dortmund <img class="crest" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="711">1:2</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Leverkusen</span>
+          
+        </a>
+      </li>
+      <li data-end="1795976700" hidden>
+        <a href="/bl1/matches/710" data-clubs="5 9">
+          <span class="badge">1</span>
+          <span class="home">Hoffenheim <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+</span>
+<span class="score is-played" data-match="710">0:4</span>
+          <span class="away"><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+ Augsburg</span>
+          
+        </a>
+      </li>
+      <li data-end="1795969500" hidden>
+        <a href="/bl1/matches/709" data-clubs="7 3">
+          <span class="badge">1</span>
+          <span class="home">Freiburg <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+</span>
+<span class="score is-played" data-match="709">2:2</span>
+          <span class="away"><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+ Leipzig</span>
+          
+        </a>
+      </li>
+      <li data-end="1795962300" hidden>
+        <a href="/bl2/matches/1646" data-clubs="30 15">
+          <span class="badge">2</span>
+          <span class="home">Braunschweig <img class="crest" src="https://rasen-radar.de/crests/30/1a81db4fbf6f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1646">1:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/15/92a24bfc62fb.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Wolfsburg</span>
+          
+        </a>
+      </li>
+      <li data-end="1795962300" hidden>
+        <a href="/bl2/matches/1647" data-clubs="33 37">
+          <span class="badge">2</span>
+          <span class="home">Fürth <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FÜR</span></span>
+</span>
+<span class="score is-played" data-match="1647">0:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/37/89728bb256e8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Bielefeld</span>
+          
+        </a>
+      </li>
+      <li data-end="1795962300" hidden>
+        <a href="/bl2/matches/1645" data-clubs="29 40">
+          <span class="badge">2</span>
+          <span class="home">Magdeburg <img class="crest" src="https://rasen-radar.de/crests/29/4e19f8432295.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1645">2:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/40/afd5d1f06b57.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Cottbus</span>
+          
+        </a>
+      </li>
+      <li data-end="1795901100" hidden>
+        <a href="/bl2/matches/1644" data-clubs="39 26">
+          <span class="badge">2</span>
+          <span class="home">Osnabrück <img class="crest" src="https://rasen-radar.de/crests/39/bbabb15dc95c.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1644">0:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/26/3489130b6f26.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Hannover</span>
+          
+        </a>
+      </li>
+      <li data-end="1795893900" hidden>
+        <a href="/bl1/matches/708" data-clubs="8 14">
+          <span class="badge">1</span>
+          <span class="home">Stuttgart <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+</span>
+<span class="score is-played" data-match="708">2:2</span>
+          <span class="away"><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+ Frankfurt</span>
+          
+        </a>
+      </li>
+      <li data-end="1795883100" hidden>
+        <a href="/bl1/matches/707" data-clubs="21 23">
+          <span class="badge">1</span>
+          <span class="home">Paderborn <img class="crest" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="707">8:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ S04</span>
+          
+        </a>
+      </li>
+      <li data-end="1795883100" hidden>
+        <a href="/bl1/matches/706" data-clubs="19 22">
+          <span class="badge">1</span>
+          <span class="home">Köln <img class="crest" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="706">5:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Elversberg</span>
+          
+        </a>
+      </li>
+      <li data-end="1795883100" hidden>
+        <a href="/bl1/matches/705" data-clubs="20 16">
+          <span class="badge">1</span>
+          <span class="home">HSV <img class="crest" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="705">0:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Bayern</span>
+          
+        </a>
+      </li>
+      <li data-end="1795883100" hidden>
+        <a href="/bl1/matches/704" data-clubs="11 12">
+          <span class="badge">1</span>
+          <span class="home">Mainz <img class="crest" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="704">2:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Union Berlin</span>
+          
+        </a>
+      </li>
+      <li data-end="1795874100" hidden>
+        <a href="/bl2/matches/1642" data-clubs="38 17">
+          <span class="badge">2</span>
+          <span class="home">Dresden <img class="crest" src="https://rasen-radar.de/crests/38/b69ba020c6d8.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1642">2:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/17/82d2bc7f629c.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ St. Pauli</span>
+          
+        </a>
+      </li>
+      <li data-end="1795874100" hidden>
+        <a href="/bl2/matches/1643" data-clubs="6 36">
+          <span class="badge">2</span>
+          <span class="home">Kiel <img class="crest" src="https://rasen-radar.de/crests/6/5348bf2b84e1.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1643">3:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/36/12b60401ad41.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Kaiserslautern</span>
+          
+        </a>
+      </li>
+      <li data-end="1795874100" hidden>
+        <a href="/bl2/matches/1641" data-clubs="28 24">
+          <span class="badge">2</span>
+          <span class="home">Hertha <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HER</span></span>
+</span>
+<span class="score is-played" data-match="1641">4:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/24/ad635dbf7616.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Karlsruhe</span>
+          
+        </a>
+      </li>
+      <li data-end="1795814700" hidden>
+        <a href="/bl1/matches/703" data-clubs="10 1">
+          <span class="badge">1</span>
+          <span class="home">Bremen <img class="crest" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="703">3:3</span>
+          <span class="away"><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+ Gladbach</span>
+          
+        </a>
+      </li>
+      <li data-end="1795807500" hidden>
+        <a href="/bl2/matches/1640" data-clubs="4 31">
+          <span class="badge">2</span>
+          <span class="home">Bochum <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">BOC</span></span>
+</span>
+<span class="score is-played" data-match="1640">2:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/31/881bac5b7c99.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Darmstadt</span>
+          
+        </a>
+      </li>
+      <li data-end="1795807500" hidden>
+        <a href="/bl2/matches/1639" data-clubs="18 25">
+          <span class="badge">2</span>
+          <span class="home">Heidenheim <img class="crest" src="https://rasen-radar.de/crests/18/53023d3875ea.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1639">3:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/25/cfb727f68a91.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Nürnberg</span>
+          
+        </a>
+      </li>
+      <li data-end="1795371900" hidden>
+        <a href="/bl1/matches/702" data-clubs="10 20">
+          <span class="badge">1</span>
+          <span class="home">Bremen <img class="crest" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="702">4:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ HSV</span>
+          
+        </a>
+      </li>
+      <li data-end="1795364700" hidden>
+        <a href="/bl1/matches/701" data-clubs="9 11">
+          <span class="badge">1</span>
+          <span class="home">Augsburg <span class="crest is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+</span>
+<span class="score is-played" data-match="701">3:1</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Mainz</span>
+          
+        </a>
+      </li>
+      <li data-end="1795357500" hidden>
+        <a href="/bl2/matches/1637" data-clubs="24 39">
+          <span class="badge">2</span>
+          <span class="home">Karlsruhe <img class="crest" src="https://rasen-radar.de/crests/24/ad635dbf7616.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1637">0:0</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/39/bbabb15dc95c.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Osnabrück</span>
+          
+        </a>
+      </li>
+      <li data-end="1795357500" hidden>
+        <a href="/bl2/matches/1638" data-clubs="40 28">
+          <span class="badge">2</span>
+          <span class="home">Cottbus <img class="crest" src="https://rasen-radar.de/crests/40/afd5d1f06b57.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1638">0:4</span>
+          <span class="away"><span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HER</span></span>
+ Hertha</span>
+          
+        </a>
+      </li>
+      <li data-end="1795357500" hidden>
+        <a href="/bl2/matches/1636" data-clubs="36 38">
+          <span class="badge">2</span>
+          <span class="home">Kaiserslautern <img class="crest" src="https://rasen-radar.de/crests/36/12b60401ad41.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+</span>
+<span class="score is-played" data-match="1636">2:2</span>
+          <span class="away"><img class="crest" src="https://rasen-radar.de/crests/38/b69ba020c6d8.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Dresden</span>
+          
+        </a>
+      </li>
+    </ol>
+    <p class="since-more muted" hidden></p>
+  </section>
+  <div class="seg view-switch" role="group" aria-label="Ansicht">
+    <label for="view-spiele">Spiele</label><label for="view-tabelle">Tabelle</label><label for="view-bilanz">KI-Bilanz</label>
+  </div>
+
+  <div class="landing-layout">
+    <div class="stream" data-watch-root data-watch-over="false">
+      <header class="landing-head">
+        <h1 id="landing-heading" class="landing-heading">Spieltag</h1>
+        <p class="landing-sub"><a href="/bl1"><b>1. Liga</b> 12. Spieltag</a> · <a href="/bl2"><b>2. Liga</b> 14. Spieltag</a> · <a href="/dfb"><b>DFB-Pokal</b> Achtelfinale</a> · 1.–6. Dezember</p>
+        <div class="seg stream-leagues" role="group" aria-label="Wettbewerb" hidden>
+          <button type="button" data-league="alle" aria-pressed="true">Alle</button><button type="button" data-league="bl1" aria-pressed="false">1. Liga</button><button type="button" data-league="bl2" aria-pressed="false">2. Liga</button><button type="button" data-league="dfb" aria-pressed="false">Pokal</button>
+        </div>
+        <details class="md-menu">
+          <summary>Mehr zum Spieltag</summary>
+          <div class="md-menu-panel">
+            <div class="md-menu-status" hidden>
+              <p class="md-menu-label">Spiele zeigen</p>
+              <span class="seg" role="group" aria-label="Status">
+                <button type="button" data-status="alle" aria-pressed="true">Alle</button>
+                <button type="button" data-status="live" aria-pressed="false" disabled>Live (0)</button>
+                <button type="button" data-status="beendet" aria-pressed="false">Beendet</button>
+                <button type="button" data-status="anstehend" aria-pressed="false">Anstehend</button>
+              </span>
+            </div>
+            <p class="md-menu-label">1. Bundesliga</p>
+            <ul>
+              <li><a href="/bl1">12. Spieltag und Tabelle</a></li>
+              <li><a href="/bl1/torschuetzen">Torschützen</a></li>
+              <li><a href="/bl1/saison">Saison in Zahlen</a></li>
+            </ul>
+            <p class="md-menu-label">2. Bundesliga</p>
+            <ul>
+              <li><a href="/bl2">14. Spieltag und Tabelle</a></li>
+              <li><a href="/bl2/torschuetzen">Torschützen</a></li>
+              <li><a href="/bl2/saison">Saison in Zahlen</a></li>
+            </ul>
+            <p class="md-menu-label">DFB-Pokal</p>
+            <ul>
+              <li><a href="/dfb">Achtelfinale und alle Runden</a></li>
+              <li><a href="/dfb/torschuetzen">Torschützen</a></li>
+              <li><a href="/dfb/saison">Pokal in Zahlen</a></li>
+            </ul>
+            <ul><li><a href="/trefferbilanz">KI-Bilanz</a></li></ul>
+          </div>
+        </details>
+        <div class="md-tools">
+          <nav class="md-step" aria-label="Spieltag wählen">
+            <a href="/?versatz=-1" aria-label="Einen Spieltag zurück">‹</a>
+            <span class="md-step-label" aria-current="page">Aktueller Spieltag</span>
+            <a href="/?versatz=1" aria-label="Einen Spieltag weiter">›</a>
+            
+          </nav>
+          <p class="seg view-choice" role="group" aria-label="Darstellung der Spiele">
+            <button type="button" data-view-choice="liste" aria-pressed="true">Liste</button><button type="button" data-view-choice="kompakt" aria-pressed="false">Kompakt</button>
+          </p>
+        </div>
+      </header>
+      <aside class="brief" data-section="start-vorbericht" aria-labelledby="brief-title">
+        <h2 id="brief-title">Vorbericht</h2>
+        <ul>
+          <li><b>Spiel des Spieltags:</b> S04 – Dortmund (So. 15:30).</li><li class="my-club-only" data-my-club-row="15"><b>Wolfsburg:</b> gegen Magdeburg (So. 13:30) – mit einem Sieg ginge es auf Platz 2.</li><li class="my-club-only" data-my-club-row="29"><b>Magdeburg:</b> bei Wolfsburg (So. 13:30) – zurzeit Platz 2.</li><li class="my-club-only" data-my-club-row="17"><b>St. Pauli:</b> gegen Heidenheim (So. 13:30) – mit einem Sieg ginge es auf Platz 8.</li><li class="my-club-only" data-my-club-row="18"><b>Heidenheim:</b> bei St. Pauli (So. 13:30) – mit einem Sieg ginge es auf Platz 5.</li><li class="my-club-only" data-my-club-row="31"><b>Darmstadt:</b> gegen Braunschweig (So. 13:30) – mit einem Sieg ginge es auf Platz 13.</li><li class="my-club-only" data-my-club-row="30"><b>Braunschweig:</b> bei Darmstadt (So. 13:30) – mit einem Sieg ginge es auf Platz 8.</li><li class="my-club-only" data-my-club-row="22"><b>Elversberg:</b> gegen Stuttgart (So. 17:30) – mit einem Sieg ginge es auf Platz 8.</li><li class="my-club-only" data-my-club-row="8"><b>Stuttgart:</b> bei Elversberg (So. 17:30) – mit einem Sieg ginge es auf Platz 7.</li><li><b>Serie auf dem Spiel:</b> Wolfsburg, seit 8 Spielen mit eigenem Tor. Hält das gegen Magdeburg?</li>
+        </ul>
+      </aside>
+      <section class="stream-part watched" data-watch-block hidden aria-labelledby="stream-watched">
+        <h2 id="stream-watched" class="stream-title">Beobachtet</h2>
+        <ol class="stream-rows"></ol>
+      </section>
+      <section class="stream-part" aria-labelledby="stream-now">
+        <h2 id="stream-now" class="stream-title sr-only">Spieltag <small>mit Urteil über die KI-Vorschau nach dem Abpfiff</small></h2>
+        <div   ></div>
+<div class="stream-day">
+  <h3 class="stream-day-label">Dienstag, 1. Dezember</h3>
+  <section class="stream-slot" aria-label="Anstoß 18:00 Uhr">
+    <div class="stream-slot-head"><span>18:00 Uhr</span><span id="slot-ki-1796144400" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-dfb is-played" data-watch="4402">
+        <span class="stream-when"><span class="watch-when">Di. </span><time>18:00</time> <span class="badge" title="2. Bundesliga">DFB</span></span>
+        <a class="fixture" href="/dfb/matches/4402" data-clubs="8 38">
+          <span class="home">
+            <span class="team-name">Stuttgart</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+          </span>
+<span class="score is-played" data-match="4402">2:1</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/38/b69ba020c6d8.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Dresden</span>
+          </span>
+        </a>
+        <span id="ki-4402" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 22&#39; 1:0, 47&#39; 1:1, 53&#39; 2:1"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H23.2 V7.0 H49.5 V12.0 H55.8 V7.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">22&#39;</span> 1:0 C. Führich</li><li><span class="min">47&#39;</span> 1:1 Thomas Keller <span class="muted">(Elfmeter)</span></li><li><span class="min">53&#39;</span> 2:1 B. El Khannouss</li></ol>
+</details>
+      </li>
+      <li class="stream-row lg-dfb is-played" data-watch="4407">
+        <span class="stream-when"><span class="watch-when">Di. </span><time>18:00</time> <span class="badge" title="2. Bundesliga">DFB</span></span>
+        <a class="fixture" href="/dfb/matches/4407" data-clubs="6 19">
+          <span class="home">
+            <span class="team-name">Kiel</span>
+<img class="crest" src="https://rasen-radar.de/crests/6/5348bf2b84e1.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played" data-match="4407">5:2</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Köln</span>
+          </span>
+        </a>
+        <span id="ki-4407" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 7&#39; 1:0, 9&#39; 2:0, 17&#39; 2:1, 50&#39; 2:2, 63&#39; 3:2, 68&#39; 4:2, 87&#39; 5:2"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H7.4 V7.0 H9.5 V2.0 H17.9 V7.0 H52.6 V12.0 H66.3 V7.0 H71.6 V2.0 H91.6 V2.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">7&#39;</span> 1:0 Gyan de Regt</li><li><span class="min">9&#39;</span> 2:0 J. Therkelsen</li><li><span class="min">17&#39;</span> 2:1 S. El Mala <span class="muted">(Elfmeter)</span></li><li><span class="min">50&#39;</span> 2:2 L. Maina</li><li><span class="min">63&#39;</span> 3:2 Gyan de Regt</li><li><span class="min">68&#39;</span> 4:2 Gyan de Regt</li><li><span class="min">87&#39;</span> 5:2 Phil Harres <span class="muted">(Elfmeter)</span></li></ol>
+</details>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 20:45 Uhr">
+    <div class="stream-slot-head"><span>20:45 Uhr</span><span id="slot-ki-1796154300" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-dfb is-played" data-watch="4404">
+        <span class="stream-when"><span class="watch-when">Di. </span><time>20:45</time> <span class="badge" title="2. Bundesliga">DFB</span></span>
+        <a class="fixture" href="/dfb/matches/4404" data-clubs="16 28">
+          <span class="home">
+            <span class="team-name">Bayern</span>
+<img class="crest" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played" data-match="4404">6:1</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HER</span></span>
+            <span class="team-name">Hertha</span>
+          </span>
+        </a>
+        <span id="ki-4404" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 2&#39; 1:0, 12&#39; 2:0, 22&#39; 3:0, 45&#39; 3:1, 67&#39; 4:1, 82&#39; 5:1, 91&#39; 6:1"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H2.1 V7.0 H12.6 V2.0 H23.2 V2.0 H47.4 V2.0 H70.5 V2.0 H86.3 V2.0 H95.8 V2.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">2&#39;</span> 1:0 M. Olise</li><li><span class="min">12&#39;</span> 2:0 J. Kimmich</li><li><span class="min">22&#39;</span> 3:0 Aleksandar Pavlovic</li><li><span class="min">45&#39;</span> 3:1 K. Sessa</li><li><span class="min">67&#39;</span> 4:1 D. Upamecano</li><li><span class="min">82&#39;</span> 5:1 Aleksandar Pavlovic</li><li><span class="min">91&#39;</span> 6:1 Aleksandar Pavlovic</li></ol>
+</details>
+      </li>
+      <li class="stream-row lg-dfb is-played" data-watch="4405">
+        <span class="stream-when"><span class="watch-when">Di. </span><time>20:45</time> <span class="badge" title="2. Bundesliga">DFB</span></span>
+        <a class="fixture" href="/dfb/matches/4405" data-clubs="1 31">
+          <span class="home">
+            <span class="team-name">Gladbach</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+          </span>
+<span class="score is-played" data-match="4405">1:2</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/31/881bac5b7c99.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Darmstadt</span>
+          </span>
+        </a>
+        <span id="ki-4405" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 50&#39; 0:1, 59&#39; 1:1, 83&#39; 1:2"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H52.6 V17.0 H62.1 V12.0 H87.4 V17.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">50&#39;</span> 0:1 Milan Smit</li><li><span class="min">59&#39;</span> 1:1 K. Itakura</li><li><span class="min">83&#39;</span> 1:2 Fynn Lakenmacher</li></ol>
+</details>
+      </li>
+    </ol>
+  </section>
+</div>
+<div class="stream-day">
+  <h3 class="stream-day-label">Mittwoch, 2. Dezember</h3>
+  <section class="stream-slot" aria-label="Anstoß 18:00 Uhr">
+    <div class="stream-slot-head"><span>18:00 Uhr</span><span id="slot-ki-1796230800" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-dfb is-played" data-watch="4403">
+        <span class="stream-when"><span class="watch-when">Mi. </span><time>18:00</time> <span class="badge" title="2. Bundesliga">DFB</span></span>
+        <a class="fixture" href="/dfb/matches/4403" data-clubs="2 3">
+          <span class="home">
+            <span class="team-name">Leverkusen</span>
+<img class="crest" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played" data-match="4403">4:5</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+            <span class="team-name">Leipzig</span>
+          </span>
+        </a>
+        <span id="ki-4403" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 17&#39; 1:0, 36&#39; 1:1, 38&#39; 1:2, 53&#39; 2:2, 66&#39; 3:2, 74&#39; 3:3, 105&#39; 3:4, 113&#39; 4:4, 119&#39; 4:5"><line class="ht" x1="36.0" x2="36.0" y1="2" y2="22"/><line class="ht" x1="72.0" x2="72.0" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H13.6 V7.0 H28.8 V12.0 H30.4 V17.0 H42.4 V12.0 H52.8 V7.0 H59.2 V12.0 H84.0 V17.0 H90.4 V12.0 H95.2 V17.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">17&#39;</span> 1:0 P. Schick</li><li><span class="min">36&#39;</span> 1:1 A. Nusa</li><li><span class="min">38&#39;</span> 1:2 E. Banzuzi</li><li><span class="min">53&#39;</span> 2:2 J. Quansah</li><li><span class="min">66&#39;</span> 3:2 Ibrahim Maza</li><li><span class="min">74&#39;</span> 3:3 R. Reitz</li><li><span class="min">105&#39;</span> 3:4 B. Henrichs</li><li><span class="min">113&#39;</span> 4:4 C. Kofane</li><li><span class="min">119&#39;</span> 4:5 C. Nkunku</li></ol>
+</details>
+      </li>
+      <li class="stream-row lg-dfb is-played" data-watch="4406">
+        <span class="stream-when"><span class="watch-when">Mi. </span><time>18:00</time> <span class="badge" title="2. Bundesliga">DFB</span></span>
+        <a class="fixture" href="/dfb/matches/4406" data-clubs="36 7">
+          <span class="home">
+            <span class="team-name">Kaiserslautern</span>
+<img class="crest" src="https://rasen-radar.de/crests/36/12b60401ad41.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played" data-match="4406">1:2</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+            <span class="team-name">Freiburg</span>
+          </span>
+        </a>
+        <span id="ki-4406" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 42&#39; 0:1, 54&#39; 1:1, 71&#39; 1:2"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H44.2 V17.0 H56.8 V12.0 H74.7 V17.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">42&#39;</span> 0:1 Y. Suzuki</li><li><span class="min">54&#39;</span> 1:1 Ibrahim Kanaté</li><li><span class="min">71&#39;</span> 1:2 I. Matanovic</li></ol>
+</details>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 20:45 Uhr">
+    <div class="stream-slot-head"><span>20:45 Uhr</span><span id="slot-ki-1796240700" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-dfb is-played" data-watch="4401">
+        <span class="stream-when"><span class="watch-when">Mi. </span><time>20:45</time> <span class="badge" title="2. Bundesliga">DFB</span></span>
+        <a class="fixture" href="/dfb/matches/4401" data-clubs="14 13">
+          <span class="home">
+            <span class="team-name">Frankfurt</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+          </span>
+<span class="score is-played" data-match="4401">5:2</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Dortmund</span>
+          </span>
+        </a>
+        <span id="ki-4401" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 15&#39; 1:0, 52&#39; 1:1, 67&#39; 2:1, 81&#39; 3:1, 86&#39; 3:2, 92&#39; 4:2, 94&#39; 5:2"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H15.8 V7.0 H54.7 V12.0 H70.5 V7.0 H85.3 V2.0 H90.5 V7.0 H96.8 V2.0 H98.9 V2.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">15&#39;</span> 1:0 J. Burkardt <span class="muted">(Elfmeter)</span></li><li><span class="min">52&#39;</span> 1:1 Fabio Silva</li><li><span class="min">67&#39;</span> 2:1 Younes Ebnoutalib</li><li><span class="min">81&#39;</span> 3:1 Younes Ebnoutalib</li><li><span class="min">86&#39;</span> 3:2 F. Nmecha</li><li><span class="min">92&#39;</span> 4:2 F. Chaïbi</li><li><span class="min">94&#39;</span> 5:2 Younes Ebnoutalib</li></ol>
+</details>
+      </li>
+      <li class="stream-row lg-dfb is-played" data-watch="4408">
+        <span class="stream-when"><span class="watch-when">Mi. </span><time>20:45</time> <span class="badge" title="2. Bundesliga">DFB</span></span>
+        <a class="fixture" href="/dfb/matches/4408" data-clubs="4 9">
+          <span class="home">
+            <span class="team-name">Bochum</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">BOC</span></span>
+          </span>
+<span class="score is-played" data-match="4408">1:2</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+            <span class="team-name">Augsburg</span>
+          </span>
+        </a>
+        <span id="ki-4408" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 14&#39; 1:0, 54&#39; 1:1, 88&#39; 1:2"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H14.7 V7.0 H56.8 V12.0 H92.6 V17.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">14&#39;</span> 1:0 Koji Miyoshi</li><li><span class="min">54&#39;</span> 1:1 M. Gregoritsch</li><li><span class="min">88&#39;</span> 1:2 F. Rieder <span class="muted">(Elfmeter)</span></li></ol>
+</details>
+      </li>
+    </ol>
+  </section>
+</div>
+<div class="stream-day">
+  <h3 class="stream-day-label">Freitag, 4. Dezember</h3>
+  <section class="stream-slot" aria-label="Anstoß 18:30 Uhr">
+    <div class="stream-slot-head"><span>18:30 Uhr</span><span id="slot-ki-1796405400" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl2 is-played" data-watch="1655">
+        <span class="stream-when"><span class="watch-when">Fr. </span><time>18:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1655" data-clubs="37 38">
+          <span class="home">
+            <span class="team-name">Bielefeld</span>
+<img class="crest" src="https://rasen-radar.de/crests/37/89728bb256e8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played" data-match="1655">0:0</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/38/b69ba020c6d8.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Dresden</span>
+          </span>
+        </a>
+        <span id="ki-1655" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: keine Tore"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <p class="muted">Keine Tore.</p>
+</details>
+      </li>
+      <li class="stream-row lg-bl2 is-played" data-watch="1656">
+        <span class="stream-when"><span class="watch-when">Fr. </span><time>18:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1656" data-clubs="40 39">
+          <span class="home">
+            <span class="team-name">Cottbus</span>
+<img class="crest" src="https://rasen-radar.de/crests/40/afd5d1f06b57.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played" data-match="1656">2:1</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/39/bbabb15dc95c.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Osnabrück</span>
+          </span>
+        </a>
+        <span id="ki-1656" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 10&#39; 0:1, 37&#39; 1:1, 60&#39; 2:1"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H10.5 V17.0 H38.9 V12.0 H63.2 V7.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">10&#39;</span> 0:1 D. Kyereh <span class="muted">(Elfmeter)</span></li><li><span class="min">37&#39;</span> 1:1 J. Butler</li><li><span class="min">60&#39;</span> 2:1 C. Kinsombi</li></ol>
+</details>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 20:30 Uhr">
+    <div class="stream-slot-head"><span>20:30 Uhr</span><span id="slot-ki-1796412600" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-played" data-watch="712">
+        <span class="stream-when"><span class="watch-when">Fr. </span><time>20:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/712" data-clubs="16 21">
+          <span class="home">
+            <span class="team-name">Bayern</span>
+<img class="crest" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played is-provisional" data-match="712">1:0</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Paderborn</span>
+          </span>
+        </a>
+        <span id="ki-712" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 11&#39; 1:0"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H11.6 V7.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">11&#39;</span> 1:0 M. Olise</li></ol>
+</details>
+      </li>
+    </ol>
+  </section>
+</div>
+<div class="stream-day">
+  <h3 class="stream-day-label">Samstag, 5. Dezember</h3>
+  <section class="stream-slot" aria-label="Anstoß 13:00 Uhr">
+    <div class="stream-slot-head"><span>13:00 Uhr</span><span id="slot-ki-1796472000" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl2 is-played" data-watch="1652">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>13:00</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1652" data-clubs="36 33">
+          <span class="home">
+            <span class="team-name">Kaiserslautern</span>
+<img class="crest" src="https://rasen-radar.de/crests/36/12b60401ad41.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played is-provisional" data-match="1652">3:2</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FÜR</span></span>
+            <span class="team-name">Fürth</span>
+          </span>
+        </a>
+        <span id="ki-1652" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 31&#39; 1:0, 35&#39; 1:1, 63&#39; 2:1, 76&#39; 3:1, 90&#39; 3:2"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H32.6 V7.0 H36.8 V12.0 H66.3 V7.0 H80.0 V2.0 H94.7 V7.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">31&#39;</span> 1:0 A. Murphy</li><li><span class="min">35&#39;</span> 1:1 F. Ademi</li><li><span class="min">63&#39;</span> 2:1 Paul Joly</li><li><span class="min">76&#39;</span> 3:1 M. Ritter <span class="muted">(Elfmeter)</span></li><li><span class="min">90&#39;</span> 3:2 D. Srbeny</li></ol>
+</details>
+      </li>
+      <li class="stream-row lg-bl2 is-played" data-watch="1653">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>13:00</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1653" data-clubs="25 4">
+          <span class="home">
+            <span class="team-name">Nürnberg</span>
+<img class="crest" src="https://rasen-radar.de/crests/25/cfb727f68a91.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played is-provisional" data-match="1653">1:3</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">BOC</span></span>
+            <span class="team-name">Bochum</span>
+          </span>
+        </a>
+        <span id="ki-1653" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 30&#39; 0:1, 35&#39; 0:2, 63&#39; 0:3, 90&#39; 1:3"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H31.6 V17.0 H36.8 V22.0 H66.3 V22.0 H94.7 V22.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">30&#39;</span> 0:1 C. Rasmussen</li><li><span class="min">35&#39;</span> 0:2 J.Steuckers</li><li><span class="min">63&#39;</span> 0:3 G. Holtmann</li><li><span class="min">90&#39;</span> 1:3 F. Otto</li></ol>
+</details>
+      </li>
+      <li class="stream-row lg-bl2 is-played" data-watch="1654">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>13:00</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1654" data-clubs="24 6">
+          <span class="home">
+            <span class="team-name">Karlsruhe</span>
+<img class="crest" src="https://rasen-radar.de/crests/24/ad635dbf7616.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played is-provisional" data-match="1654">0:1</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/6/5348bf2b84e1.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Kiel</span>
+          </span>
+        </a>
+        <span id="ki-1654" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 4&#39; 0:1"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H4.2 V17.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">4&#39;</span> 0:1 G. Balzi</li></ol>
+</details>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 15:30 Uhr">
+    <div class="stream-slot-head"><span>15:30 Uhr</span><span id="slot-ki-1796481000" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-played" data-watch="713">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/713" data-clubs="3 11">
+          <span class="home">
+            <span class="team-name">Leipzig</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+          </span>
+<span class="score is-played is-provisional" data-match="713">1:3</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Mainz</span>
+          </span>
+        </a>
+        <span id="ki-713" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 2&#39; 0:1, 10&#39; 1:1, 82&#39; 1:2, 85&#39; 1:3"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H2.1 V17.0 H10.5 V12.0 H86.3 V17.0 H89.5 V22.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">2&#39;</span> 0:1 P. Tietz</li><li><span class="min">10&#39;</span> 1:1 R. Reitz</li><li><span class="min">82&#39;</span> 1:2 Lee Jae-sung</li><li><span class="min">85&#39;</span> 1:3 M. Finkgräfe <span class="muted">(Eigentor)</span></li></ol>
+</details>
+      </li>
+      <li class="stream-row lg-bl1 is-played" data-watch="714">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/714" data-clubs="2 1">
+          <span class="home">
+            <span class="team-name">Leverkusen</span>
+<img class="crest" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played is-provisional" data-match="714">3:1</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+            <span class="team-name">Gladbach</span>
+          </span>
+        </a>
+        <span id="ki-714" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 4&#39; 0:1, 80&#39; 1:1, 89&#39; 2:1, 96&#39; 3:1"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H4.2 V17.0 H84.2 V12.0 H93.7 V7.0 H100.0 V2.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">4&#39;</span> 0:1 W. Mohya</li><li><span class="min">80&#39;</span> 1:1 P. Schick</li><li><span class="min">89&#39;</span> 2:1 P. Schick</li><li><span class="min">96&#39;</span> 3:1 P. Schick <span class="muted">(Elfmeter)</span></li></ol>
+</details>
+      </li>
+      <li class="stream-row lg-bl1 is-played" data-watch="715">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/715" data-clubs="7 5">
+          <span class="home">
+            <span class="team-name">Freiburg</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+          </span>
+<span class="score is-played is-provisional" data-match="715">1:1</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+            <span class="team-name">Hoffenheim</span>
+          </span>
+        </a>
+        <span id="ki-715" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 26&#39; 1:0, 37&#39; 1:1"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H27.4 V7.0 H38.9 V12.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">26&#39;</span> 1:0 V. Grifo</li><li><span class="min">37&#39;</span> 1:1 A. Daghim</li></ol>
+</details>
+      </li>
+      <li class="stream-row lg-bl1 is-played" data-watch="717">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/717" data-clubs="9 19">
+          <span class="home">
+            <span class="team-name">Augsburg</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+          </span>
+<span class="score is-played is-provisional" data-match="717">2:0</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Köln</span>
+          </span>
+        </a>
+        <span id="ki-717" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 75&#39; 1:0, 91&#39; 2:0"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H78.9 V7.0 H95.8 V2.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">75&#39;</span> 1:0 B. Sosa <span class="muted">(Eigentor)</span></li><li><span class="min">91&#39;</span> 2:0 J. Simpson-Pusey</li></ol>
+</details>
+      </li>
+      <li class="stream-row lg-bl1 is-played" data-watch="718">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/718" data-clubs="12 20">
+          <span class="home">
+            <span class="team-name">Union Berlin</span>
+<img class="crest" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played is-provisional" data-match="718">1:2</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">HSV</span>
+          </span>
+        </a>
+        <span id="ki-718" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 17&#39; 0:1, 20&#39; 1:1, 92&#39; 1:2"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H17.9 V17.0 H21.1 V12.0 H96.8 V17.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">17&#39;</span> 0:1 Fábio Vieira <span class="muted">(Elfmeter)</span></li><li><span class="min">20&#39;</span> 1:1 A. Ilic</li><li><span class="min">92&#39;</span> 1:2 N. Capaldo</li></ol>
+</details>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 18:30 Uhr">
+    <div class="stream-slot-head"><span>18:30 Uhr</span><span id="slot-ki-1796491800" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-played" data-watch="716">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>18:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/716" data-clubs="14 10">
+          <span class="home">
+            <span class="team-name">Frankfurt</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+          </span>
+<span class="score is-played is-provisional" data-match="716">2:1</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Bremen</span>
+          </span>
+        </a>
+        <span id="ki-716" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 20&#39; 0:1, 29&#39; 1:1, 64&#39; 2:1"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H21.1 V17.0 H30.5 V12.0 H67.4 V7.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">20&#39;</span> 0:1 M.Schmetgens</li><li><span class="min">29&#39;</span> 1:1 Friend <span class="muted">(Eigentor)</span></li><li><span class="min">64&#39;</span> 2:1 F. Chaïbi</li></ol>
+</details>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 20:30 Uhr">
+    <div class="stream-slot-head"><span>20:30 Uhr</span><span id="slot-ki-1796499000" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl2 is-played" data-watch="1650">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>20:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1650" data-clubs="26 28">
+          <span class="home">
+            <span class="team-name">Hannover</span>
+<img class="crest" src="https://rasen-radar.de/crests/26/3489130b6f26.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score is-played is-provisional" data-match="1650">3:3</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HER</span></span>
+            <span class="team-name">Hertha</span>
+          </span>
+        </a>
+        <span id="ki-1650" class="stream-ki is-pending"></span>
+        
+<details class="lead-line">
+  <summary><svg viewBox="0 0 100 24" preserveAspectRatio="none" role="img" aria-label="Spielverlauf: 15&#39; 0:1, 18&#39; 0:2, 74&#39; 1:2, 75&#39; 1:3, 86&#39; 2:3, 95&#39; 3:3"><line class="ht" x1="47.4" x2="47.4" y1="2" y2="22"/><line class="zero" x1="0" x2="100" y1="12" y2="12"/><path d="M0 12 H15.8 V17.0 H18.9 V22.0 H77.9 V17.0 H78.9 V22.0 H90.5 V17.0 H100.0 V12.0 H100"/></svg><span class="sr-only">Torfolge zeigen</span></summary>
+  <ol><li><span class="min">15&#39;</span> 0:1 J. Brekalo</li><li><span class="min">18&#39;</span> 0:2 Jón Dagur Thorsteinsson</li><li><span class="min">74&#39;</span> 1:2 Ime Okon</li><li><span class="min">75&#39;</span> 1:3 O. Adewumi</li><li><span class="min">86&#39;</span> 2:3 S. Teitur Thórdarson</li><li><span class="min">95&#39;</span> 3:3 L.Weinkauf</li></ol>
+</details>
+      </li>
+    </ol>
+  </section>
+</div>
+<div class="stream-day">
+  <h3 class="stream-day-label">Sonntag, 6. Dezember</h3>
+  <section class="stream-slot" aria-label="Anstoß 13:30 Uhr">
+    <div class="stream-slot-head"><span>13:30 Uhr</span><span id="slot-ki-1796560200" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl2 is-open" data-watch="1648">
+        <span class="stream-when"><span class="watch-when">So. </span><time>13:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1648" data-clubs="15 29">
+          <span class="home">
+            <span class="team-name">Wolfsburg</span>
+<img class="crest" src="https://rasen-radar.de/crests/15/92a24bfc62fb.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="1648" data-teams="Wolfsburg – Magdeburg">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/29/4e19f8432295.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Magdeburg</span>
+          </span>
+        </a>
+        <span id="ki-1648" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1648" aria-pressed="false" aria-label="Wolfsburg – Magdeburg beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="stream-row lg-bl2 is-open" data-watch="1649">
+        <span class="stream-when"><span class="watch-when">So. </span><time>13:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1649" data-clubs="17 18">
+          <span class="home">
+            <span class="team-name">St. Pauli</span>
+<img class="crest" src="https://rasen-radar.de/crests/17/82d2bc7f629c.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="1649" data-teams="St. Pauli – Heidenheim">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/18/53023d3875ea.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Heidenheim</span>
+          </span>
+        </a>
+        <span id="ki-1649" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1649" aria-pressed="false" aria-label="St. Pauli – Heidenheim beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="stream-row lg-bl2 is-open" data-watch="1651">
+        <span class="stream-when"><span class="watch-when">So. </span><time>13:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1651" data-clubs="31 30">
+          <span class="home">
+            <span class="team-name">Darmstadt</span>
+<img class="crest" src="https://rasen-radar.de/crests/31/881bac5b7c99.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="1651" data-teams="Darmstadt – Braunschweig">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/30/1a81db4fbf6f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Braunschweig</span>
+          </span>
+        </a>
+        <span id="ki-1651" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1651" aria-pressed="false" aria-label="Darmstadt – Braunschweig beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 15:30 Uhr">
+    <div class="stream-slot-head"><span>15:30 Uhr</span><span id="slot-ki-1796567400" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-open" data-watch="719">
+        <span class="stream-when"><span class="watch-when">So. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/719" data-clubs="23 13">
+          <span class="home">
+            <span class="team-name">S04</span>
+<img class="crest" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="719" data-teams="S04 – Dortmund">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Dortmund</span>
+          </span>
+        </a>
+        <span id="ki-719" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="719" aria-pressed="false" aria-label="S04 – Dortmund beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 17:30 Uhr">
+    <div class="stream-slot-head"><span>17:30 Uhr</span><span id="slot-ki-1796574600" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-open" data-watch="720">
+        <span class="stream-when"><span class="watch-when">So. </span><time>17:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/720" data-clubs="22 8">
+          <span class="home">
+            <span class="team-name">Elversberg</span>
+<img class="crest" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="720" data-teams="Elversberg – Stuttgart">–:–</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+            <span class="team-name">Stuttgart</span>
+          </span>
+        </a>
+        <span id="ki-720" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="720" aria-pressed="false" aria-label="Elversberg – Stuttgart beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+</div>
+        <p class="stream-empty" hidden>Keine Spiele für diese Auswahl. <button type="button" class="chip" data-reset>Filter zurücksetzen</button></p>
+      </section>
+      <section class="stream-part" aria-labelledby="stream-next">
+        <h2 id="stream-next" class="stream-title">Nächster Spieltag <small>KI-Richtwerte vor dem Anstoß</small></h2>
+        <div   ></div>
+<div class="stream-day">
+  <h3 class="stream-day-label">Freitag, 11. Dezember</h3>
+  <section class="stream-slot" aria-label="Anstoß 18:30 Uhr">
+    <div class="stream-slot-head"><span>18:30 Uhr</span><span id="slot-ki-1797010200" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl2 is-open" data-watch="1661">
+        <span class="stream-when"><span class="watch-when">Fr. </span><time>18:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1661" data-clubs="37 36">
+          <span class="home">
+            <span class="team-name">Bielefeld</span>
+<img class="crest" src="https://rasen-radar.de/crests/37/89728bb256e8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="1661" data-teams="Bielefeld – Kaiserslautern">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/36/12b60401ad41.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Kaiserslautern</span>
+          </span>
+        </a>
+        <span id="ki-1661" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1661" aria-pressed="false" aria-label="Bielefeld – Kaiserslautern beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="stream-row lg-bl2 is-open" data-watch="1662">
+        <span class="stream-when"><span class="watch-when">Fr. </span><time>18:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1662" data-clubs="29 25">
+          <span class="home">
+            <span class="team-name">Magdeburg</span>
+<img class="crest" src="https://rasen-radar.de/crests/29/4e19f8432295.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="1662" data-teams="Magdeburg – Nürnberg">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/25/cfb727f68a91.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Nürnberg</span>
+          </span>
+        </a>
+        <span id="ki-1662" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1662" aria-pressed="false" aria-label="Magdeburg – Nürnberg beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 20:30 Uhr">
+    <div class="stream-slot-head"><span>20:30 Uhr</span><span id="slot-ki-1797017400" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-open" data-watch="726">
+        <span class="stream-when"><span class="watch-when">Fr. </span><time>20:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/726" data-clubs="20 23">
+          <span class="home">
+            <span class="team-name">HSV</span>
+<img class="crest" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="726" data-teams="HSV – S04">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">S04</span>
+          </span>
+        </a>
+        <span id="ki-726" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="726" aria-pressed="false" aria-label="HSV – S04 beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+</div>
+<div class="stream-day">
+  <h3 class="stream-day-label">Samstag, 12. Dezember</h3>
+  <section class="stream-slot" aria-label="Anstoß 13:00 Uhr">
+    <div class="stream-slot-head"><span>13:00 Uhr</span><span id="slot-ki-1797076800" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl2 is-open" data-watch="1657">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>13:00</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1657" data-clubs="28 31">
+          <span class="home">
+            <span class="team-name">Hertha</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HER</span></span>
+          </span>
+<span class="score" data-match="1657" data-teams="Hertha – Darmstadt">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/31/881bac5b7c99.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Darmstadt</span>
+          </span>
+        </a>
+        <span id="ki-1657" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1657" aria-pressed="false" aria-label="Hertha – Darmstadt beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="stream-row lg-bl2 is-open" data-watch="1660">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>13:00</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1660" data-clubs="6 26">
+          <span class="home">
+            <span class="team-name">Kiel</span>
+<img class="crest" src="https://rasen-radar.de/crests/6/5348bf2b84e1.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="1660" data-teams="Kiel – Hannover">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/26/3489130b6f26.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Hannover</span>
+          </span>
+        </a>
+        <span id="ki-1660" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1660" aria-pressed="false" aria-label="Kiel – Hannover beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="stream-row lg-bl2 is-open" data-watch="1663">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>13:00</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1663" data-clubs="30 24">
+          <span class="home">
+            <span class="team-name">Braunschweig</span>
+<img class="crest" src="https://rasen-radar.de/crests/30/1a81db4fbf6f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="1663" data-teams="Braunschweig – Karlsruhe">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/24/ad635dbf7616.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Karlsruhe</span>
+          </span>
+        </a>
+        <span id="ki-1663" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1663" aria-pressed="false" aria-label="Braunschweig – Karlsruhe beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 15:30 Uhr">
+    <div class="stream-slot-head"><span>15:30 Uhr</span><span id="slot-ki-1797085800" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-open" data-watch="721">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/721" data-clubs="13 9">
+          <span class="home">
+            <span class="team-name">Dortmund</span>
+<img class="crest" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="721" data-teams="Dortmund – Augsburg">–:–</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+            <span class="team-name">Augsburg</span>
+          </span>
+        </a>
+        <span id="ki-721" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="721" aria-pressed="false" aria-label="Dortmund – Augsburg beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="stream-row lg-bl1 is-open" data-watch="722">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/722" data-clubs="8 12">
+          <span class="home">
+            <span class="team-name">Stuttgart</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+          </span>
+<span class="score" data-match="722" data-teams="Stuttgart – Union Berlin">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Union Berlin</span>
+          </span>
+        </a>
+        <span id="ki-722" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="722" aria-pressed="false" aria-label="Stuttgart – Union Berlin beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="stream-row lg-bl1 is-open" data-watch="727">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/727" data-clubs="19 3">
+          <span class="home">
+            <span class="team-name">Köln</span>
+<img class="crest" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="727" data-teams="Köln – Leipzig">–:–</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+            <span class="team-name">Leipzig</span>
+          </span>
+        </a>
+        <span id="ki-727" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="727" aria-pressed="false" aria-label="Köln – Leipzig beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="stream-row lg-bl1 is-open" data-watch="729">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/729" data-clubs="21 22">
+          <span class="home">
+            <span class="team-name">Paderborn</span>
+<img class="crest" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="729" data-teams="Paderborn – Elversberg">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Elversberg</span>
+          </span>
+        </a>
+        <span id="ki-729" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="729" aria-pressed="false" aria-label="Paderborn – Elversberg beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 18:30 Uhr">
+    <div class="stream-slot-head"><span>18:30 Uhr</span><span id="slot-ki-1797096600" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-open" data-watch="725">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>18:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/725" data-clubs="1 14">
+          <span class="home">
+            <span class="team-name">Gladbach</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+          </span>
+<span class="score" data-match="725" data-teams="Gladbach – Frankfurt">–:–</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+            <span class="team-name">Frankfurt</span>
+          </span>
+        </a>
+        <span id="ki-725" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="725" aria-pressed="false" aria-label="Gladbach – Frankfurt beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 20:30 Uhr">
+    <div class="stream-slot-head"><span>20:30 Uhr</span><span id="slot-ki-1797103800" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl2 is-open" data-watch="1659">
+        <span class="stream-when"><span class="watch-when">Sa. </span><time>20:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1659" data-clubs="38 40">
+          <span class="home">
+            <span class="team-name">Dresden</span>
+<img class="crest" src="https://rasen-radar.de/crests/38/b69ba020c6d8.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="1659" data-teams="Dresden – Cottbus">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/40/afd5d1f06b57.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Cottbus</span>
+          </span>
+        </a>
+        <span id="ki-1659" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1659" aria-pressed="false" aria-label="Dresden – Cottbus beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+</div>
+<div class="stream-day">
+  <h3 class="stream-day-label">Sonntag, 13. Dezember</h3>
+  <section class="stream-slot" aria-label="Anstoß 13:30 Uhr">
+    <div class="stream-slot-head"><span>13:30 Uhr</span><span id="slot-ki-1797165000" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl2 is-open" data-watch="1658">
+        <span class="stream-when"><span class="watch-when">So. </span><time>13:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1658" data-clubs="4 18">
+          <span class="home">
+            <span class="team-name">Bochum</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">BOC</span></span>
+          </span>
+<span class="score" data-match="1658" data-teams="Bochum – Heidenheim">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/18/53023d3875ea.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Heidenheim</span>
+          </span>
+        </a>
+        <span id="ki-1658" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1658" aria-pressed="false" aria-label="Bochum – Heidenheim beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="stream-row lg-bl2 is-open" data-watch="1664">
+        <span class="stream-when"><span class="watch-when">So. </span><time>13:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1664" data-clubs="33 15">
+          <span class="home">
+            <span class="team-name">Fürth</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FÜR</span></span>
+          </span>
+<span class="score" data-match="1664" data-teams="Fürth – Wolfsburg">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/15/92a24bfc62fb.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Wolfsburg</span>
+          </span>
+        </a>
+        <span id="ki-1664" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1664" aria-pressed="false" aria-label="Fürth – Wolfsburg beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="stream-row lg-bl2 is-open" data-watch="1665">
+        <span class="stream-when"><span class="watch-when">So. </span><time>13:30</time> <span class="badge" title="2. Bundesliga">2</span></span>
+        <a class="fixture" href="/bl2/matches/1665" data-clubs="39 17">
+          <span class="home">
+            <span class="team-name">Osnabrück</span>
+<img class="crest" src="https://rasen-radar.de/crests/39/bbabb15dc95c.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="1665" data-teams="Osnabrück – St. Pauli">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/17/82d2bc7f629c.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">St. Pauli</span>
+          </span>
+        </a>
+        <span id="ki-1665" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="1665" aria-pressed="false" aria-label="Osnabrück – St. Pauli beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 15:30 Uhr">
+    <div class="stream-slot-head"><span>15:30 Uhr</span><span id="slot-ki-1797172200" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-open" data-watch="724">
+        <span class="stream-when"><span class="watch-when">So. </span><time>15:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/724" data-clubs="11 7">
+          <span class="home">
+            <span class="team-name">Mainz</span>
+<img class="crest" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="724" data-teams="Mainz – Freiburg">–:–</span>
+          <span class="away">
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+            <span class="team-name">Freiburg</span>
+          </span>
+        </a>
+        <span id="ki-724" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="724" aria-pressed="false" aria-label="Mainz – Freiburg beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 17:30 Uhr">
+    <div class="stream-slot-head"><span>17:30 Uhr</span><span id="slot-ki-1797179400" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-open" data-watch="723">
+        <span class="stream-when"><span class="watch-when">So. </span><time>17:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/723" data-clubs="5 16">
+          <span class="home">
+            <span class="team-name">Hoffenheim</span>
+<span class="crest is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+          </span>
+<span class="score" data-match="723" data-teams="Hoffenheim – Bayern">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Bayern</span>
+          </span>
+        </a>
+        <span id="ki-723" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="723" aria-pressed="false" aria-label="Hoffenheim – Bayern beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+  <section class="stream-slot" aria-label="Anstoß 19:30 Uhr">
+    <div class="stream-slot-head"><span>19:30 Uhr</span><span id="slot-ki-1797186600" class="slot-ki"></span></div>
+    <ol class="stream-rows">
+      <li class="stream-row lg-bl1 is-open" data-watch="728">
+        <span class="stream-when"><span class="watch-when">So. </span><time>19:30</time> <span class="badge" title="1. Bundesliga">1</span></span>
+        <a class="fixture" href="/bl1/matches/728" data-clubs="10 2">
+          <span class="home">
+            <span class="team-name">Bremen</span>
+<img class="crest" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+          </span>
+<span class="score" data-match="728" data-teams="Bremen – Leverkusen">–:–</span>
+          <span class="away">
+<img class="crest" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+            <span class="team-name">Leverkusen</span>
+          </span>
+        </a>
+        <span id="ki-728" class="stream-ki is-pending"></span>
+        <button type="button" class="star" data-star="728" aria-pressed="false" aria-label="Bremen – Leverkusen beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ol>
+  </section>
+</div>
+      </section>
+    </div>
+
+    <aside class="landing-rail">
+      <section class="rail-card rail-table" data-section="start-tabelle" aria-labelledby="rail-table">
+        <h2 id="rail-table">Tabelle</h2>
+        <input class="table-input sr-only" type="radio" name="rail-table" id="table-bl1" checked><input class="table-input sr-only" type="radio" name="rail-table" id="table-bl2" >
+        <div class="rail-tabs"><label for="table-bl1">1. Bundesliga</label><label for="table-bl2">2. Bundesliga</label></div>
+        <div class="rail-panel table-bl1">
+          <table class="stream-table">
+            <caption class="sr-only">Tabelle 1. Bundesliga</caption>
+            <thead><tr><th class="pos">#</th><th class="team">Mannschaft</th><th>Sp.</th><th>Diff.</th><th>Pkt.</th></tr></thead>
+            <tbody>
+              <tr data-clubs="16" class="zone-top">
+                <td class="pos">1</td>
+                <td class="team"><a href="/bl1/teams/16"><img class="crest small" src="https://rasen-radar.de/crests/16/24527fe321bc.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Bayern</a></td>
+                <td>12</td><td>+21</td><td class="points">26</td>
+              </tr>
+              <tr data-clubs="2" class="zone-top">
+                <td class="pos">2</td>
+                <td class="team"><a href="/bl1/teams/2"><img class="crest small" src="https://rasen-radar.de/crests/2/a01c045d5d15.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Leverkusen</a></td>
+                <td>12</td><td>+10</td><td class="points">25</td>
+              </tr>
+              <tr data-clubs="7" class="zone-top">
+                <td class="pos">3</td>
+                <td class="team"><a href="/bl1/teams/7"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRE</span></span>
+ Freiburg</a></td>
+                <td>12</td><td>+11</td><td class="points">24</td>
+              </tr>
+              <tr data-clubs="13" class="zone-top">
+                <td class="pos">4</td>
+                <td class="team"><a href="/bl1/teams/13"><img class="crest small" src="https://rasen-radar.de/crests/13/4fcf4d2f76e4.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Dortmund</a></td>
+                <td>11</td><td>+9</td><td class="points">24</td>
+              </tr>
+              <tr data-clubs="3" class="">
+                <td class="pos">5</td>
+                <td class="team"><a href="/bl1/teams/3"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">LEI</span></span>
+ Leipzig</a></td>
+                <td>12</td><td>+16</td><td class="points">22</td>
+              </tr>
+              <tr data-clubs="10" class="">
+                <td class="pos">6</td>
+                <td class="team"><a href="/bl1/teams/10"><img class="crest small" src="https://rasen-radar.de/crests/10/dcdcd84a9af8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Bremen</a></td>
+                <td>12</td><td>+5</td><td class="points">19</td>
+              </tr>
+              <tr data-clubs="14" class="">
+                <td class="pos">7</td>
+                <td class="team"><a href="/bl1/teams/14"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FRA</span></span>
+ Frankfurt</a></td>
+                <td>12</td><td>-3</td><td class="points">19</td>
+              </tr>
+              <tr data-clubs="9" class="">
+                <td class="pos">8</td>
+                <td class="team"><a href="/bl1/teams/9"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">AUG</span></span>
+ Augsburg</a></td>
+                <td>12</td><td>+8</td><td class="points">18</td>
+              </tr>
+              <tr data-clubs="11" class="">
+                <td class="pos">9</td>
+                <td class="team"><a href="/bl1/teams/11"><img class="crest small" src="https://rasen-radar.de/crests/11/8d582463de24.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Mainz</a></td>
+                <td>12</td><td>0</td><td class="points">16</td>
+              </tr>
+              <tr data-clubs="20" class="">
+                <td class="pos">10</td>
+                <td class="team"><a href="/bl1/teams/20"><img class="crest small" src="https://rasen-radar.de/crests/20/41d5bfd7ba1f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ HSV</a></td>
+                <td>12</td><td>-13</td><td class="points">16</td>
+              </tr>
+              <tr data-clubs="8" class="">
+                <td class="pos">11</td>
+                <td class="team"><a href="/bl1/teams/8"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">STU</span></span>
+ Stuttgart</a></td>
+                <td>11</td><td>0</td><td class="points">14</td>
+              </tr>
+              <tr data-clubs="19" class="">
+                <td class="pos">12</td>
+                <td class="team"><a href="/bl1/teams/19"><img class="crest small" src="https://rasen-radar.de/crests/19/9791e87f2216.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Köln</a></td>
+                <td>12</td><td>-1</td><td class="points">13</td>
+              </tr>
+              <tr data-clubs="21" class="">
+                <td class="pos">13</td>
+                <td class="team"><a href="/bl1/teams/21"><img class="crest small" src="https://rasen-radar.de/crests/21/300383eeeb2e.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Paderborn</a></td>
+                <td>12</td><td>-1</td><td class="points">13</td>
+              </tr>
+              <tr data-clubs="5" class="">
+                <td class="pos">14</td>
+                <td class="team"><a href="/bl1/teams/5"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HOF</span></span>
+ Hoffenheim</a></td>
+                <td>12</td><td>-6</td><td class="points">13</td>
+              </tr>
+              <tr data-clubs="22" class="">
+                <td class="pos">15</td>
+                <td class="team"><a href="/bl1/teams/22"><img class="crest small" src="https://rasen-radar.de/crests/22/dfd38b829273.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Elversberg</a></td>
+                <td>11</td><td>-7</td><td class="points">13</td>
+              </tr>
+              <tr data-clubs="23" class="zone-bottom-playoff">
+                <td class="pos">16</td>
+                <td class="team"><a href="/bl1/teams/23"><img class="crest small" src="https://rasen-radar.de/crests/23/23a9d768985d.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ S04</a></td>
+                <td>11</td><td>-13</td><td class="points">7</td>
+              </tr>
+              <tr data-clubs="12" class="zone-bottom">
+                <td class="pos">17</td>
+                <td class="team"><a href="/bl1/teams/12"><img class="crest small" src="https://rasen-radar.de/crests/12/f56f9526e33a.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Union Berlin</a></td>
+                <td>12</td><td>-20</td><td class="points">7</td>
+              </tr>
+              <tr data-clubs="1" class="zone-bottom">
+                <td class="pos">18</td>
+                <td class="team"><a href="/bl1/teams/1"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">GLA</span></span>
+ Gladbach</a></td>
+                <td>12</td><td>-16</td><td class="points">5</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">Enthält vorläufige Ergebnisse · <a href="/bl1">Spieltag und ganze Tabelle</a></p>
+        </div>
+        <div class="rail-panel table-bl2">
+          <table class="stream-table">
+            <caption class="sr-only">Tabelle 2. Bundesliga</caption>
+            <thead><tr><th class="pos">#</th><th class="team">Mannschaft</th><th>Sp.</th><th>Diff.</th><th>Pkt.</th></tr></thead>
+            <tbody>
+              <tr data-clubs="28" class="zone-top">
+                <td class="pos">1</td>
+                <td class="team"><a href="/bl2/teams/28"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">HER</span></span>
+ Hertha</a></td>
+                <td>14</td><td>+24</td><td class="points">38</td>
+              </tr>
+              <tr data-clubs="29" class="zone-top">
+                <td class="pos">2</td>
+                <td class="team"><a href="/bl2/teams/29"><img class="crest small" src="https://rasen-radar.de/crests/29/4e19f8432295.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Magdeburg</a></td>
+                <td>13</td><td>+13</td><td class="points">26</td>
+              </tr>
+              <tr data-clubs="36" class="zone-top-playoff">
+                <td class="pos">3</td>
+                <td class="team"><a href="/bl2/teams/36"><img class="crest small" src="https://rasen-radar.de/crests/36/12b60401ad41.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Kaiserslautern</a></td>
+                <td>14</td><td>+1</td><td class="points">25</td>
+              </tr>
+              <tr data-clubs="25" class="">
+                <td class="pos">4</td>
+                <td class="team"><a href="/bl2/teams/25"><img class="crest small" src="https://rasen-radar.de/crests/25/cfb727f68a91.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Nürnberg</a></td>
+                <td>14</td><td>+8</td><td class="points">24</td>
+              </tr>
+              <tr data-clubs="15" class="">
+                <td class="pos">5</td>
+                <td class="team"><a href="/bl2/teams/15"><img class="crest small" src="https://rasen-radar.de/crests/15/92a24bfc62fb.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Wolfsburg</a></td>
+                <td>13</td><td>+13</td><td class="points">23</td>
+              </tr>
+              <tr data-clubs="4" class="">
+                <td class="pos">6</td>
+                <td class="team"><a href="/bl2/teams/4"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">BOC</span></span>
+ Bochum</a></td>
+                <td>14</td><td>0</td><td class="points">20</td>
+              </tr>
+              <tr data-clubs="37" class="">
+                <td class="pos">7</td>
+                <td class="team"><a href="/bl2/teams/37"><img class="crest small" src="https://rasen-radar.de/crests/37/89728bb256e8.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Bielefeld</a></td>
+                <td>14</td><td>+1</td><td class="points">19</td>
+              </tr>
+              <tr data-clubs="18" class="">
+                <td class="pos">8</td>
+                <td class="team"><a href="/bl2/teams/18"><img class="crest small" src="https://rasen-radar.de/crests/18/53023d3875ea.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Heidenheim</a></td>
+                <td>13</td><td>-1</td><td class="points">19</td>
+              </tr>
+              <tr data-clubs="26" class="">
+                <td class="pos">9</td>
+                <td class="team"><a href="/bl2/teams/26"><img class="crest small" src="https://rasen-radar.de/crests/26/3489130b6f26.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Hannover</a></td>
+                <td>14</td><td>-4</td><td class="points">19</td>
+              </tr>
+              <tr data-clubs="38" class="">
+                <td class="pos">10</td>
+                <td class="team"><a href="/bl2/teams/38"><img class="crest small" src="https://rasen-radar.de/crests/38/b69ba020c6d8.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Dresden</a></td>
+                <td>14</td><td>-4</td><td class="points">16</td>
+              </tr>
+              <tr data-clubs="30" class="">
+                <td class="pos">11</td>
+                <td class="team"><a href="/bl2/teams/30"><img class="crest small" src="https://rasen-radar.de/crests/30/1a81db4fbf6f.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Braunschweig</a></td>
+                <td>13</td><td>-1</td><td class="points">15</td>
+              </tr>
+              <tr data-clubs="17" class="">
+                <td class="pos">12</td>
+                <td class="team"><a href="/bl2/teams/17"><img class="crest small" src="https://rasen-radar.de/crests/17/82d2bc7f629c.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ St. Pauli</a></td>
+                <td>13</td><td>-2</td><td class="points">15</td>
+              </tr>
+              <tr data-clubs="6" class="">
+                <td class="pos">13</td>
+                <td class="team"><a href="/bl2/teams/6"><img class="crest small" src="https://rasen-radar.de/crests/6/5348bf2b84e1.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Kiel</a></td>
+                <td>14</td><td>-2</td><td class="points">14</td>
+              </tr>
+              <tr data-clubs="40" class="">
+                <td class="pos">14</td>
+                <td class="team"><a href="/bl2/teams/40"><img class="crest small" src="https://rasen-radar.de/crests/40/afd5d1f06b57.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Cottbus</a></td>
+                <td>14</td><td>-6</td><td class="points">14</td>
+              </tr>
+              <tr data-clubs="33" class="">
+                <td class="pos">15</td>
+                <td class="team"><a href="/bl2/teams/33"><span class="crest small is-missing" aria-hidden="true"><span class="crest-mono">FÜR</span></span>
+ Fürth</a></td>
+                <td>14</td><td>-8</td><td class="points">13</td>
+              </tr>
+              <tr data-clubs="39" class="zone-bottom-playoff">
+                <td class="pos">16</td>
+                <td class="team"><a href="/bl2/teams/39"><img class="crest small" src="https://rasen-radar.de/crests/39/bbabb15dc95c.png" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Osnabrück</a></td>
+                <td>14</td><td>-6</td><td class="points">12</td>
+              </tr>
+              <tr data-clubs="31" class="zone-bottom">
+                <td class="pos">17</td>
+                <td class="team"><a href="/bl2/teams/31"><img class="crest small" src="https://rasen-radar.de/crests/31/881bac5b7c99.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Darmstadt</a></td>
+                <td>13</td><td>-12</td><td class="points">12</td>
+              </tr>
+              <tr data-clubs="24" class="zone-bottom">
+                <td class="pos">18</td>
+                <td class="team"><a href="/bl2/teams/24"><img class="crest small" src="https://rasen-radar.de/crests/24/ad635dbf7616.svg" alt="" width="64" height="64" decoding="async" loading="lazy">
+ Karlsruhe</a></td>
+                <td>14</td><td>-14</td><td class="points">12</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">Enthält vorläufige Ergebnisse · <a href="/bl2">Spieltag und ganze Tabelle</a></p>
+        </div>
+      </section>
+
+      <section class="rail-card rail-bilanz" data-section="start-ki-bilanz" aria-labelledby="rail-bilanz">
+        <h2 id="rail-bilanz">KI-Bilanz</h2>
+        <div class="leaderboard-slot"   ></div>
+      </section>
+    </aside>
+  </div>
+</section>
+</main>
+  <dialog class="customize" data-customize-dialog aria-labelledby="customize-title">
+    <h2 id="customize-title">Diese Seite anpassen</h2>
+    <p>Was ausgeschaltet wird, bleibt in diesem Browser ausgeblendet. Die Spiele selbst bleiben immer da.</p>
+    <p class="customize-blocked" data-customize-blocked hidden>Dieser Browser erlaubt kein Speichern – die Auswahl gilt nur, bis die Seite neu geladen wird.</p>
+    <fieldset>
+      <legend class="sr-only">Abschnitte dieser Seite</legend>
+      <ul class="customize-list" data-customize-list></ul>
+    </fieldset>
+    <p class="customize-actions">
+      <button type="button" class="link-button" data-customize-all>Alles zeigen</button>
+      <button type="button" class="link-button" data-customize-close>Schließen</button>
+    </p>
+  </dialog>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <p class="customize-open" data-customize hidden><button type="button" class="link-button" data-customize-open>Diese Seite anpassen</button></p>
+        <nav class="footer-links" aria-label="Weitere Seiten">
+          <a class="" href="/so-entsteht-eine-prognose" >So entsteht eine Prognose</a>
+          <a class="" href="/trefferbilanz" >Trefferbilanz</a>
+        </nav>
+        <p class="provenance ">
+          Vorläufige Ergebnisse sind als solche markiert. Prognosen entstehen mit KI und können danebenliegen — keine Quoten, keine Wettempfehlungen.
+        </p>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-identity">
+          <p class="footer-wordmark">Rasen-Radar</p>
+          <p class="footer-tagline">Ein privates, nicht kommerzielles Hobbyprojekt von Mark Göricke</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <p class="footer-heading">Kontakt</p>
+            <p><a href="/cdn-cgi/l/email-protection#264f484049664c4750474b47544d084243"><span class="__cf_email__" data-cfemail="731a1d151c33191205121e1201185d1716">[email&#160;protected]</span></a></p>
+            <p class="muted">Bergstr. 3b, 16356 Ahrensfelde</p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-heading">Projekt</p>
+            <p>
+              <a class="repo-link" href="https://github.com/mgoericke/rasenradar" rel="noopener">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                Quellcode
+              </a>
+            </p>
+          </div>
+          <div class="footer-col footer-sources">
+            <p class="footer-heading">Quellen und Dank</p>
+            <p><a href="https://www.openligadb.de" rel="noopener">OpenLigaDB</a> <span class="muted">– Spiele, Ergebnisse, Torschützen; ohne diese Community-Datenbank gäbe es dieses Projekt nicht</span></p>
+            <p><a href="https://www.dwd.de" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev" rel="noopener">Bright Sky</a> <span class="muted">– Wetter am Spielort</span></p>
+            <p>Vereinswappen <span class="muted">– Adressen aus OpenLigaDB, meist von</span> <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a><span class="muted">; die Rechte liegen bei den Vereinen</span></p>
+            <p><a href="https://www.anthropic.com" rel="noopener">Claude von Anthropic</a> <span class="muted">– KI-Vorschau</span></p>
+            <p><a href="https://htmx.org" rel="noopener">htmx</a>, <a href="https://www.chartjs.org" rel="noopener">Chart.js</a>, <a href="https://fonts.google.com/specimen/Sofia+Sans" rel="noopener">Sofia Sans</a> <span class="muted">– freie Software und Schrift</span></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-legal">
+        © 2026 Mark Göricke · <a href="https://www.javamark.de/impressum/" rel="noopener">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a>
+      </p>
+      <p class="footer-build">Stand <a href="https://github.com/mgoericke/rasenradar/commit/03f57390bef4201d0ec8e219856363cdfc6a4d17" rel="noopener">03f5739</a>, gebaut am 1. November 2026, 19:56 Uhr</p>
+    </div>
+  </footer>
+  <nav class="thumb-bar" aria-label="Bereiche">
+    <a href="/bl1" data-area="spieltag">Spieltag</a>
+    <a href="/bl1/saison" data-area="saison">Saison</a>
+    <a href="/trefferbilanz" data-area="bilanz">KI-Bilanz</a>
+    <a href="/mein-verein" data-area="verein" data-my-club-href>Verein</a>
+  </nav>
+  <script>(function () {
+    var path = location.pathname, area = null;
+    var table = document.getElementById('view-tabelle');
+    if (path === '/' && location.hash === '#tabelle' && table) table.checked = true;
+    if (/^\/(trefferbilanz|so-entsteht-eine-prognose)/.test(path)) area = 'bilanz';
+    else if (/^\/mein-verein|\/teams\//.test(path)) area = 'verein';
+    else if (/^\/[a-z0-9]+\/(saison|torschuetzen|vergleich)(\/|$)/.test(path)) area = 'saison';
+    else if (path === '/') area = 'spieltag';
+    else if (/^\/(bl1|bl2|dfb|nla|ucl)(\/|$)/.test(path)) area = 'spieltag';
+    function mark(a) {
+      document.querySelectorAll('.thumb-bar [data-area], .area-tabs [data-area]').forEach(function (l) {
+        if (l.dataset.area === a) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
+      });
+    }
+    mark(area);
+    try {
+      var c = JSON.parse(localStorage.getItem('rr-club') || 'null');
+      if (c && /^\d+$/.test(String(c.id))) document.querySelector('[data-my-club-href]').href = '/mein-verein/' + c.id;
+    } catch (e) {}
+    // on the start page "Spieltag" switches back to the matches instead of loading the page again
+    if (path === '/' && table) {
+      document.querySelectorAll('.thumb-bar [data-area="spieltag"]').forEach(function (l) {
+        l.setAttribute('href', '/');
+        l.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.getElementById('view-spiele').checked = true;
+          history.replaceState(null, '', '/');
+          window.scrollTo(0, 0);
+        });
+      });
+    }
+  })();</script>
+  <aside id="next-match" class="next-match" hx-preserve="true" aria-label="Nächstes Spiel von Mein Verein"></aside>
+<script src="dummy.js"></script>
+</body>
+</html>

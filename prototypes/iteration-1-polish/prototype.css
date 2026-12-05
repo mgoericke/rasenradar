@@ -1,0 +1,39 @@
+/* Iteration 1 – proposed CSS, ready to replace the two .crest.is-missing lines in app.css (~1598-1599).
+   Markup change in templates/tags/crest.html (new optional param `initials`):
+     <span class="crest {size} is-missing" aria-hidden="true"><span class="crest-mono">{initials}</span></span>
+   Without initials the inner span is left out and the disc stays plain.
+   The disc is its own size container, so the letters scale with every crest size (1.1 / 1.4 / 2.4 /
+   5.5 rem and the clamp() sizes) and drop out where three letters would no longer fit. */
+
+/* ---- Variant A: filled disc ("Monogramm-Scheibe") ------------------------------------------- */
+span.crest { display: inline-block; flex: none; box-sizing: border-box; }
+/* display stays as it is: lists hide crests on phones (.fixture .crest, .stream-row .crest) and must keep winning */
+.crest.is-missing {
+  vertical-align: middle; container-type: inline-size;
+  border: 0; border-radius: 50%; overflow: hidden;
+  /* --line, not --mow-b: rows sit on --mow-a/--mow-b stripes, a --mow-b disc vanishes on every other row */
+  background: var(--line); color: var(--ink);
+}
+.crest-mono {
+  display: grid; place-items: center; height: 100%;
+  font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: .01em;
+  font-size: max(.75rem, 36cqi);               /* never under the .75rem floor of the styleguide */
+  font-variant-numeric: lining-nums;           /* S04 */
+  white-space: nowrap; user-select: none;
+}
+@container (max-width: 16px) { .crest-mono { display: none; } }   /* .cal-match (.9rem): disc only */
+
+/* On a stage the crest sits on the white plate (styleguide); turf ink would vanish there. */
+.scoreboard .crest.is-missing, .top-stage .crest.is-missing { background: #fff; color: var(--turf-a); }
+:root[data-theme="dark"] .scoreboard .crest.is-missing,
+:root[data-theme="dark"] .top-stage .crest.is-missing { color: #1C5530; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .scoreboard .crest.is-missing,
+  :root:not([data-theme="light"]) .top-stage .crest.is-missing { color: #1C5530; } /* light-mode --turf-a: dark-mode turf is too dark on white */
+}
+
+/* ---- Variant B: ring ("Monogramm-Ring") – keep this block INSTEAD of the two backgrounds above --- */
+[data-crest-variant="b"] .crest.is-missing { background: transparent; box-shadow: inset 0 0 0 2px var(--line); }
+[data-crest-variant="b"] .crest.small.is-missing { box-shadow: inset 0 0 0 1.5px var(--line); }
+[data-crest-variant="b"] .scoreboard .crest.is-missing,
+[data-crest-variant="b"] .top-stage .crest.is-missing { background: #fff; box-shadow: none; }

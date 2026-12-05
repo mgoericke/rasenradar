@@ -16,8 +16,8 @@ import java.util.stream.IntStream;
 final class SiteSearch {
 
     /** One thing to find: {@code kind} is "Verein", "Spiel" or "Torjäger", {@code keys} what is searched. */
-    record Hit(String kind, String label, String hint, String link, String icon, String keys) {
-        static Hit of(String kind, String label, String hint, String link, String icon, String... words) {
+    record Hit(String kind, String label, String hint, String link, MatchdayPageModels.Crest icon, String keys) {
+        static Hit of(String kind, String label, String hint, String link, MatchdayPageModels.Crest icon, String... words) {
             return new Hit(kind, label, hint, link, icon, SiteSearch.keys(String.join(" ", words)));
         }
     }

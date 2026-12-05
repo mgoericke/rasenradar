@@ -187,13 +187,13 @@ class MatchdayPageModelsTest {
                 new LeagueScorer("A. Zweiter", "Mainz", 1, 0));
 
         var rows = MatchdayPageModels.topScorers(all, 4, Map.of(
-                "Bremen", new MatchdayPageModels.ClubLook("Werder", "/crests/1/a.png")));
+                "Bremen", new MatchdayPageModels.ClubLook("Werder", new MatchdayPageModels.Crest("/crests/1/a.png", "SVW"))));
 
         assertEquals(List.of("N. Füllkrug", "H. Kane", "P. Schick", "Luis Díaz", "M. Olise"),
                 rows.stream().map(MatchdayPageModels.LeagueScorerRow::name).toList());
         assertEquals(List.of(1, 1, 3, 4, 4), rows.stream().map(MatchdayPageModels.LeagueScorerRow::rank).toList());
         assertEquals("Werder", rows.getFirst().teamShort());
-        assertEquals("/crests/1/a.png", rows.getFirst().crest());
+        assertEquals("/crests/1/a.png", rows.getFirst().crest().src());
         assertEquals("Bayern", rows.get(1).teamShort());
     }
 

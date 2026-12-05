@@ -44,7 +44,7 @@
         {#for r in g.table}
         <tr data-clubs="{r.teamId}" class="{r.zone}">
           <td class="pos">{r.position}</td>
-          <td class="team"><a href="{r.teamLink}">{#crest src=r.icon size="small" lazy=true /} {r.team}</a></td>
+          <td class="team"><a href="{r.teamLink}">{#crest of=r.icon size="small" lazy=true /} {r.team}</a></td>
           <td>{r.played}</td><td class="wdl">{r.wins}</td><td class="wdl">{r.draws}</td><td class="wdl">{r.losses}</td>
           <td class="wdl">{r.goals}</td><td>{r.difference}</td><td class="points">{r.points}</td>
           {#if g.stillPossible}<td class="possible">{g.possibleOf(r.teamId)}</td>{/if}
@@ -69,11 +69,11 @@
             <span class="time">{m.time}</span>
             <span class="home">
               <span class="team-name full">{m.home}</span><span class="team-name short">{m.homeShort}</span>
-              {#crest src=m.homeIcon lazy=true /}
+              {#crest of=m.homeIcon lazy=true /}
             </span>
             {#score m=m /}
             <span class="away">
-              {#crest src=m.awayIcon lazy=true /}
+              {#crest of=m.awayIcon lazy=true /}
               <span class="team-name full">{m.away}</span><span class="team-name short">{m.awayShort}</span>
             </span>
             <span class="half">{#if m.halfTime}({m.halfTime}){/if}</span>
@@ -97,11 +97,11 @@
           <span class="time">{m.time}</span>
           <span class="home">
             <span class="team-name full">{m.home}</span><span class="team-name short">{m.homeShort}</span>
-            {#crest src=m.homeIcon lazy=true /}
+            {#crest of=m.homeIcon lazy=true /}
           </span>
           {#score m=m /}
           <span class="away">
-            {#crest src=m.awayIcon lazy=true /}
+            {#crest of=m.awayIcon lazy=true /}
             <span class="team-name full">{m.away}</span><span class="team-name short">{m.awayShort}</span>
           </span>
           <span class="half">{#if m.decision}<span class="decision">{m.decision}</span>{/if}</span>
@@ -121,7 +121,7 @@
     {#let h=page.holder}
     <section class="rail-card holder" data-section="nl-titelverteidiger" aria-labelledby="rail-holder">
       <h2 id="rail-holder">Titelverteidiger</h2>
-      <p class="cup-winner">{#crest src=h.icon size="large" /} <strong>{h.team}</strong></p>
+      <p class="cup-winner">{#crest of=h.icon size="large" /} <strong>{h.team}</strong></p>
       <p class="round-meta">Sieger der Ausgabe {h.season}, der Weg durch die Endrunde:</p>
       <ol class="holder-path">
         {#for st in h.path}
@@ -140,7 +140,7 @@
         <thead><tr><th class="pos">#</th><th class="team">Name</th><th class="team">Land</th><th>Tore</th></tr></thead>
         <tbody>
           {#for s in page.scorers}
-          <tr><td class="pos">{s.rank}</td><td class="team">{s.name}</td><td class="team club">{#crest src=s.crest size="small" lazy=true /} {s.teamShort}</td><td class="points">{s.goals}</td></tr>
+          <tr><td class="pos">{s.rank}</td><td class="team">{s.name}</td><td class="team club">{#crest of=s.crest size="small" lazy=true /} {s.teamShort}</td><td class="points">{s.goals}</td></tr>
           {/for}
         </tbody>
       </table>
