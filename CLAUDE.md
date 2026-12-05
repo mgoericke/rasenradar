@@ -191,7 +191,7 @@ Wichtige Fachregeln, die im Code sichtbar sein müssen:
 Im Dev-Modus steht auch die kontinuierliche Testausführung über die Quarkus-Konsole (Taste `r`) zur Verfügung.
 
 Modell und API-Server der Prognose lassen sich lokal umstellen: `.env.template` nach `.env` (git-ignoriert)
-kopieren und die gewünschten `RR_*`-Variablen setzen, z. B. `RR_CLOUD_PROVIDER=openai` für einen
+kopieren und die gewünschten Variablen setzen, z. B. `CLOUD_PROVIDER=openai` für einen
 OpenAI-kompatiblen Server (LM Studio, vLLM, OpenRouter). Ohne `.env` bleibt alles wie in Produktion.
 
 ```bash
