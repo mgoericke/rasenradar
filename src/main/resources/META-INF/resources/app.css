@@ -1961,6 +1961,33 @@ details.round > summary:focus-visible { outline: 2px solid var(--ink); outline-o
   .tagline { display: none; }
 }
 
+/* Tippziele: on a phone and wherever the pointer is a finger, every control is at least 44 px high
+   (2.75rem at the 16 px root). Only controls — links inside running text and the dense data cells
+   (form letters, cross table, team names in tables) keep their size; their rows carry the target. */
+@media (max-width: 720px), (pointer: coarse) {
+  .seg { padding: 2px; }
+  .seg button, .seg label { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding-block: 0; }
+  .md-menu summary { min-height: 2.75rem; }
+  .md-menu-panel li a { display: flex; align-items: center; min-height: 2.75rem; padding-block: 0; }
+  .link-button { display: inline-flex; align-items: center; min-height: 2.75rem; padding-block: 0; }
+  .share-link { min-height: 2.75rem; }
+  .scorer-switch a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-block: 0; }
+  .season-toc a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-block: 0; }
+  .race-table > summary, .race-details > summary { display: flex; align-items: center; min-height: 2.75rem; }
+  .nav-link { min-height: 2.75rem; padding-block: 0; }
+  .js .my-club-link { min-height: 2.75rem; }
+  .theme-menu > summary { width: 2.75rem; height: 2.75rem; }
+  .theme-options button { min-height: 2.75rem; }
+  .site-search input { height: 2.75rem; }
+  .footer-links a, .repo-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
+/* the phone's search magnifier stays square, the same size as the other header switches */
+@media (max-width: 560px) {
+  .site-search input { width: 2.75rem; }
+  .site-search-icon { left: .85rem; }
+  .site-search:focus-within input { width: 100%; }
+}
+
 /* Story r028: the matchday on paper. A4 portrait, black on white, only the fixtures:
    no navigation, buttons, table, crests or forecast markers, and no guessing columns. */
 @media print {
