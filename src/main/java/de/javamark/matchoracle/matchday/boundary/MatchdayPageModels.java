@@ -1427,13 +1427,13 @@ public final class MatchdayPageModels {
                 List<ScoreCell> row = new java.util.ArrayList<>();
                 for (int a = 0; a <= cap; a++) {
                     int n = f.count(h, a);
-                    // the shade grows with the count; above half strength the figure turns light
-                    int shade = n == 0 ? 0 : 12 + (int) Math.round(68.0 * n / max);
                     String kind = h > a ? "home" : h == a ? "draw" : "away";
+                    // the shade grows with the count; Tint keeps the figure readable on it
+                    Tint tint = n == 0 ? new Tint(0, false) : Tint.of(kind, (double) n / max);
                     List<ScoreMatch> list = f.cells().get(h).get(a).stream().map(m -> new ScoreMatch(
                             shortOrName(m.homeTeam) + " – " + shortOrName(m.awayTeam) + " " + m.fullTimeScore.home + ":" + m.fullTimeScore.away,
                             m.matchday.number + ". Spieltag", "/" + shortcut + "/matches/" + m.id)).toList();
-                    row.add(new ScoreCell("score-" + h + "-" + a, heads.get(h) + ":" + heads.get(a), n, kind, shade, shade > 50, list));
+                    row.add(new ScoreCell("score-" + h + "-" + a, heads.get(h) + ":" + heads.get(a), n, kind, tint.shade(), tint.light(), list));
                 }
                 rows.add(row);
             }
@@ -1448,6 +1448,25 @@ public final class MatchdayPageModels {
             String fourGoals = four == 0 ? "In keinem Spiel erzielte eine Mannschaft vier oder mehr Tore."
                     : "In " + four + (four == 1 ? " Spiel" : " Spielen") + " erzielte eine Mannschaft vier oder mehr Tore.";
             return new ScoreGridView(heads, rows, lead, fourGoals);
+        }
+    }
+
+    /**
+     * A cell tint: {@code shade} percent of the base colour mixed into paper, and whether the text on
+     * it is paper instead of ink. Between "ink still reads" and "paper reads" lies a band where
+     * neither reaches 4.5:1 in one of the two themes — the ramp jumps over it, the figure is printed
+     * anyway. Bases as in app.css: home = ink, away = ink-soft, draw = draw (never dark enough for paper).
+     */
+    record Tint(int shade, boolean light) {
+        static Tint of(String kind, double strength) {
+            double s = Math.max(0, Math.min(1, strength));
+            return switch (kind) {
+                case "draw" -> new Tint(12 + (int) Math.round(53 * s), false);
+                case "away" -> s <= .5 ? new Tint(12 + (int) Math.round(38 * s / .5), false)
+                        : new Tint(80 + (int) Math.round(8 * (s - .5) / .5), true);
+                default -> s <= .5 ? new Tint(12 + (int) Math.round(23 * s / .5), false)
+                        : new Tint(65 + (int) Math.round(15 * (s - .5) / .5), true);
+            };
         }
     }
 
@@ -1717,10 +1736,10 @@ public final class MatchdayPageModels {
                 case FREE -> new RunInCell("free", null, null, null, 0, 0, false, null, c.matchday() + ". Spieltag: spielfrei");
                 case OPEN -> {
                     var f = c.fixture();
-                    int shade = clubs <= 1 ? 10 : 10 + (int) Math.round(65.0 * (clubs - f.opponentPosition()) / (clubs - 1));
+                    Tint tint = Tint.of("home", clubs <= 1 ? 0 : (double) (clubs - f.opponentPosition()) / (clubs - 1));
                     String venue = f.home() ? "H" : "A";
                     yield new RunInCell("open", shortOrName(f.opponent()), MatchdayPageModels.crestLink(f.opponent()), venue,
-                            f.opponentPosition(), shade, shade > 50, "/" + shortcut + "/matches/" + f.match().id,
+                            f.opponentPosition(), tint.shade(), tint.light(), "/" + shortcut + "/matches/" + f.match().id,
                             c.matchday() + ". Spieltag: " + (f.home() ? "zu Hause gegen " : "bei ") + shortOrName(f.opponent())
                                     + ", Platz " + f.opponentPosition());
                 }

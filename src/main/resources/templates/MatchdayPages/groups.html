@@ -121,7 +121,7 @@
     {#let h=page.holder}
     <section class="rail-card holder" data-section="nl-titelverteidiger" aria-labelledby="rail-holder">
       <h2 id="rail-holder">Titelverteidiger</h2>
-      <p class="cup-winner">{#crest src=h.icon size="large" /} <strong>{h.team}</strong></p>
+      <p class="cup-winner">{#crest src=h.icon size="large" name=h.team /} <strong>{h.team}</strong></p>
       <p class="round-meta">Sieger der Ausgabe {h.season}, der Weg durch die Endrunde:</p>
       <ol class="holder-path">
         {#for st in h.path}

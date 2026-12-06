@@ -152,7 +152,10 @@ der Navigation erlaubt „Wie System", „Hell" und „Dunkel"; die Wahl liegt n
   gedämpfter Marker (55 % Deckkraft, nur der Marker, nie die Ziffer) = Relegation/Play-off.
 - **Wappen**: `object-fit: contain`, auf der Bühne auf einer weißen runden Scheibe
   (`.crest.large`), sonst ohne Teller. Größen: 1,1 rem (Tabelle), 1,4 rem (Paarungen),
-  2,4 rem (Spielkopf), 5,5 rem (Vereinsseite).
+  2,4 rem (Spielkopf), 5,5 rem (Vereinsseite). Fehlt die Wappendatei, bleibt an kleinen Stellen ein gestrichelter
+  Kreis; an den großen (Spielkopf, Bühne, Vereinsseite, Pokalsieger, „Noch im Wettbewerb")
+  steht das Vereinskürzel in Display-Schrift 800 auf derselben Scheibe („FCA", „RBL", „FCK") —
+  nie eine nachgezeichnete Logo-Form.
 - **Schaltflächen**: `.button` (Aktion, gefüllt `--ink`), `.link-button` (Navigation,
   Rahmen). Wege zur KI-Vorschau tragen den lila Rahmen (`.link-button.ai`).
 - **KI-Plakette** (`.ki-chip`): das Wort „KI" in `--ki-deep` auf `--ki-wash`, Radius 4 px, Text-Schrift
@@ -198,6 +201,11 @@ der Navigation erlaubt „Wie System", „Hell" und „Dunkel"; die Wahl liegt n
 - **Radio-Umschalter ohne Skript** (Ansicht auf dem Telefon, Tabellen-Tabs): versteckte, aber
   fokussierbare Radio-Buttons mit Label, sichtbarer Zustand über `:checked` und den
   `~`-Geschwister-Selektor — native Radiogruppen-Semantik statt eines ARIA-Tablist-Musters.
+- **Tönung mit Zahl** (Häufigste Ergebnisse, Restprogramm): die Zelle mischt ihre Grundfarbe in
+  `--paper`, die Zahl steht immer darauf. Zwischen „Tinte trägt noch" und „Papier trägt" liegt ein
+  Band, in dem in einem der beiden Themen keine Schrift 4,5:1 erreicht; die Abstufung springt
+  darüber (`Tint` in `MatchdayPageModels`): Tinte bis 35 %, dann Papier ab 65 %; `--ink-soft` bis
+  50 %, dann ab 80 %; `--draw` nur bis 65 % und immer mit Tinte.
 - **Saisonseite** (`/{liga}/saison`, `.season-page`): je Auswertung ein Abschnitt (`.season-block`)
   mit Display-Überschrift und 2-px-Kreidelinie, darunter ein Satz in Worten, dann die Zahlen auf
   Mähstreifen. Anteile Heim/Remis/Auswärts als ein Balken (`.share-bar`) in den Tendenzfarben
@@ -332,6 +340,12 @@ der Navigation erlaubt „Wie System", „Hell" und „Dunkel"; die Wahl liegt n
   Prognostiker und Prüfer in einer Karte), dann Form und Duelle; rechts die Tabelle vor dem
   Spieltag (`.match-rail`), die beiden Mannschaften der Begegnung auf `--zone` hervorgehoben.
   K.-o.-Spiele haben keine Tabelle und damit keine rechte Spalte.
+
+- **Seite nicht gefunden** (`.not-found`): jede Adresse, die es nicht gibt, endet auf einer Seite
+  mit Navigation, Suchfeld und „Zum aktuellen Spieltag" (Status 404) — nie auf der leeren Fehlerseite
+  des Browsers. API und htmx-Fragmente bekommen weiter ein schlichtes 404.
+- **Zum Inhalt** (`.skip-link`): erster Tab-Stopp jeder Seite, unsichtbar bis zum Fokus, springt
+  hinter die Navigation auf `<main id="inhalt">`.
 
 ## Sprache im UI
 

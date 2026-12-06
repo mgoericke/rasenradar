@@ -29,7 +29,43 @@ final class AiText {
                 .replace("Konfidenz", "Sicherheit")
                 // retrospectives stored before the wording changed address the model directly
                 .replace("Lies sie als Basisrate", "Sie gelten als Basisrate");
-        return t.replaceAll("[ \\t]{2,}", " ").strip();
+        return withoutDanglingEnd(t.replaceAll("[ \\t]{2,}", " ").strip());
+    }
+
+    /**
+     * The JSON answer sometimes leaves its own syntax at the end of a field, e.g. {@code …spricht.“}
+     * or {@code …Frankfurter.“}} — a closing brace or a quote that nothing opened. Only the end is
+     * touched, and a quote stays when the text opened one.
+     */
+    private static String withoutDanglingEnd(String t) {
+        String s = t;
+        while (!s.isEmpty()) {
+            char last = s.charAt(s.length() - 1);
+            boolean dangling = switch (last) {
+                case '}', ']' -> true;
+                // German „…“: a closing “ needs an opening „
+                case '“' -> count(s, '„') < count(s, '“');
+                // „…” or English “…”: a closing ” needs one of both openers
+                case '”' -> count(s, '„') + count(s, '“') < count(s, '”');
+                case '"' -> count(s, '"') % 2 == 1;
+                default -> false;
+            };
+            if (!dangling) {
+                return s;
+            }
+            s = s.substring(0, s.length() - 1).stripTrailing();
+        }
+        return s;
+    }
+
+    private static int count(String s, char c) {
+        int n = 0;
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == c) {
+                n++;
+            }
+        }
+        return n;
     }
 
     /** One line of a retrospective list; the template draws its own bullet, so the model's goes. */

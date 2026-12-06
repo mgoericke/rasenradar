@@ -34,6 +34,19 @@ class AiTextTest {
     }
 
     @Test
+    void leftoverJsonAtTheEndDoesNotReachTheReader() {
+        assertEquals("Die Bilanz spricht für Mainz, das spricht.", AiText.forDisplay("Die Bilanz spricht für Mainz, das spricht.“"));
+        assertEquals("Ein Heimspiel für die Frankfurter.", AiText.forDisplay("Ein Heimspiel für die Frankfurter.“}"));
+        assertEquals("Ohne Kommentar.", AiText.forDisplay("Ohne Kommentar.\" }"));
+    }
+
+    @Test
+    void aQuoteTheTextOpenedStays() {
+        assertEquals("Der Trainer sagt „Wir sind bereit.“", AiText.forDisplay("Der Trainer sagt „Wir sind bereit.“"));
+        assertEquals("Er nennt es \"Endspiel\"", AiText.forDisplay("Er nennt es \"Endspiel\""));
+    }
+
+    @Test
     void noTextStaysNoText() {
         assertNull(AiText.forDisplay(null));
     }

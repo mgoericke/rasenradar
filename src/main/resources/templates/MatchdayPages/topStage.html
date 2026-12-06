@@ -9,9 +9,9 @@
   <span class="box box-home" aria-hidden="true"></span><span class="box box-away" aria-hidden="true"></span>
   <p class="top-stage-label">{#if stage.label}<b>{stage.label}</b> {/if}{stage.leagueName} · {stage.when}{#if stage.reason} · <span class="top-stage-reason">{stage.reason}</span>{/if}</p>
   <a class="teams" href="{stage.match.link}">
-    <span class="home">{stage.match.home} {#crest src=stage.match.homeIcon size="large" /}</span>
+    <span class="home">{stage.match.home} {#crest src=stage.match.homeIcon size="large" name=stage.match.home /}</span>
     <span class="top-stage-score"><small>{stage.status}</small>{#score m=stage.match /}</span>
-    <span class="away">{#crest src=stage.match.awayIcon size="large" /} {stage.match.away}</span>
+    <span class="away">{#crest src=stage.match.awayIcon size="large" name=stage.match.away /} {stage.match.away}</span>
   </a>
   {#if stage.clubs}
   <div class="top-stage-facts">

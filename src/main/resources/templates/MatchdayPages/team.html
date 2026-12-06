@@ -7,7 +7,7 @@
 {#body}
 <article class="club">
   <header class="club-head">
-    {#crest src=page.icon size="hero" /}
+    {#crest src=page.icon size="hero" name=page.name /}
     <div>
       <h1 class="club-name">{page.name}</h1>
       <p class="club-season">{page.nav.leagueName} {page.season}{#if !page.currentSeason} <span class="muted">· Vorsaison</span>{/if}</p>
