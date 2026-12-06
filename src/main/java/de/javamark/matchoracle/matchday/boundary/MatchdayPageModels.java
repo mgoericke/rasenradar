@@ -1462,7 +1462,7 @@ public final class MatchdayPageModels {
             double s = Math.max(0, Math.min(1, strength));
             return switch (kind) {
                 case "draw" -> new Tint(12 + (int) Math.round(53 * s), false);
-                case "away" -> s <= .5 ? new Tint(12 + (int) Math.round(38 * s / .5), false)
+                case "away" -> s <= .5 ? new Tint(12 + (int) Math.round(36 * s / .5), false)
                         : new Tint(80 + (int) Math.round(8 * (s - .5) / .5), true);
                 default -> s <= .5 ? new Tint(12 + (int) Math.round(23 * s / .5), false)
                         : new Tint(65 + (int) Math.round(15 * (s - .5) / .5), true);
