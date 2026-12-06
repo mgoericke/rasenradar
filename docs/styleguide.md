@@ -344,6 +344,12 @@ der Navigation erlaubt „Wie System", „Hell" und „Dunkel"; die Wahl liegt n
 - **Seite nicht gefunden** (`.not-found`): jede Adresse, die es nicht gibt, endet auf einer Seite
   mit Navigation, Suchfeld und „Zum aktuellen Spieltag" (Status 404) — nie auf der leeren Fehlerseite
   des Browsers. API und htmx-Fragmente bekommen weiter ein schlichtes 404.
+- **Tippziele**: auf dem Telefon (bis 720 px) und überall, wo der Zeiger ein Finger ist
+  (`pointer: coarse`), ist jedes Bedienelement mindestens 44 px (2,75 rem) hoch — Segmente,
+  „Mehr zum Spieltag" und seine Links, Schaltflächen, Reiter, Wegweiser, Kopfzeilen-Schalter
+  (Lupe, „Mein Verein", Darstellung quadratisch gleich groß), Fußzeilen-Links. Links im Fließtext
+  und dichte Datenzellen (S/U/N-Kacheln, Kreuztabelle, Vereinsnamen in Tabellen) behalten ihre
+  Größe; dort trägt die Zeile das Tippziel. Mit Maus auf dem Desktop bleibt alles kompakt.
 - **Zum Inhalt** (`.skip-link`): erster Tab-Stopp jeder Seite, unsichtbar bis zum Fokus, springt
   hinter die Navigation auf `<main id="inhalt">`.
 
