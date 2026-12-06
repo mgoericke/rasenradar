@@ -40,6 +40,9 @@ entwickelt und gemessen).
   der Größe der anderen Schalter, die sich beim Antippen über die erste Zeile legt.
 - **Keine Anzeigetafel-Optik.** Keine LED- oder Klappziffern, kein tickender Sekunden-Countdown, keine
   Laufschrift. Eine Anstoßzeit steht in Worten da („in 5 Std 11 Min").
+- **Das Zeichen** (`.brand-mark`, links neben „Rasen-Radar"): der Mittelkreis mit einem Radarstrahl
+  und einem Punkt — Platz und Radar in einem Zeichen. Inline-SVG in Kreide (`currentColor`, auf dem
+  Rasenband also `--turf-ink`), nie Lila. Favicon und Vorschaubild sollen dasselbe Zeichen tragen.
 - **Wertigkeit durch Verzicht.** Keine Schatten, keine weichen Verläufe, keine Icons als Dekoration.
 
 ## Farben (Tokens in `app.css`)
@@ -50,15 +53,15 @@ Hell („Tagspiel"); jede Textfarbe ist gegen **beide** Streifen gemessen.
 |---|---|---|
 | `--chalk` | `#F3F5EE` | Seitengrund |
 | `--paper` | `#FAFCF7` | Erklärkarten, Formulare, Menüs — keine Datenlisten |
-| `--mow-a` / `--mow-b` | `#E3EDDB` / `#D5E4CB` | Mähstreifen: Zeilenrhythmus jeder Datenliste |
+| `--mow-a` / `--mow-b` | `#E5EFDC` / `#CCDFBE` | Mähstreifen: Zeilenrhythmus jeder Datenliste (Abstand 1,19:1 — sichtbar als Rasen, nicht als Zebra) |
 | `--turf-a` / `--turf-b` | `#1C5530` / `#24653A` | Die Bühne: Spielkopf, Topspiel; `--turf-a` auch die Navigation |
 | `--turf-ink` / `--turf-soft` | `#F3F5EE` / `#D3E3CC` | Text auf der Bühne (8,0:1 / 5,2:1 auf dem helleren Band) |
 | `--turf-line` | `rgba(243,245,238,.55)` | Kreidelinien auf der Bühne |
 | `--ink` | `#0F2417` | Text, gespielte Ergebnisse, Auswahl („gedrückt", „aktiv") |
 | `--ink-soft` | `#3B5444` | Nebentext — ≥ 6,2:1 auf beiden Streifen |
-| `--ink-mute` | `#435B4B` | Beschriftungen, Zeiten, Platzziffern — ≥ 5,6:1 auf beiden Streifen |
-| `--line` | `#B9CCAE` | Kreidelinien auf hellem Grund |
-| `--win` | `#1E7038` | Sieg, Aufstiegs-/CL-Zone |
+| `--ink-mute` | `#3F5747` | Beschriftungen, Zeiten, Platzziffern — ≥ 5,5:1 auf beiden Streifen |
+| `--line` | `#B2C7A6` | Kreidelinien auf hellem Grund |
+| `--win` | `#1A6532` | Sieg, Aufstiegs-/CL-Zone |
 | `--loss` | `#A5321F` | Niederlage, Abstiegszone, Fehler, veraltete Daten |
 | `--draw` | `#66726A` | Unentschieden (weiße Schrift darauf 5,0:1) |
 | `--ki` | `#6A3BD4` | Lila: die KI-Vorschau, nichts sonst |
@@ -67,11 +70,14 @@ Hell („Tagspiel"); jede Textfarbe ist gegen **beide** Streifen gemessen.
 | `--live` | `#1D4FD8` | Laufende Spiele, nichts sonst |
 | `--zone` | `--paper` | Hervorhebung einer Zeile (Hover, die beiden Mannschaften einer Begegnung) |
 
-Dunkel („Abendspiel", folgt `prefers-color-scheme`, siehe unten):
-`--chalk #0A1A10`, `--paper #11261A`, `--mow-a #0F2318`, `--mow-b #16301F`, `--turf-a #0E2F1B`,
-`--turf-b #123A22`, `--turf-ink #E8F0E4`, `--turf-soft #B9CCB4`, `--ink #E8F0E4`, `--ink-soft #A8BBA8`, `--ink-mute #9CB09C`, `--line #2C4A35`,
-`--win #5BC27E`, `--loss #FF7A63`, `--draw #8A988B`, `--ki #B49CFF`, `--ki-wash #2E2160`,
-`--ki-deep #E6DCFF`, `--ki-on-turf #C4B0FF`, `--live #8FB4FF`.
+Dunkel („Flutlicht", folgt `prefers-color-scheme`, siehe unten): Die Umgebung ist fast schwarz wie
+der Nachthimmel, der Rasen ist beleuchtet — die Mähstreifen sind die hellste grüne Fläche der Seite,
+die Bühne darüber noch etwas heller. Hervorgehobene Zeilen (`--zone`) liegen wie im Hellen auf
+`--paper`, also neben dem Licht. Jede Textfarbe ≥ 4,5:1 auf Grund, Papier und beiden Streifen.
+`--chalk #060E09`, `--paper #0E1C13`, `--mow-a #123A22`, `--mow-b #1B4A2C`, `--turf-a #17502C`,
+`--turf-b #1E6236`, `--turf-ink #F2F7EF`, `--turf-soft #C9DCC6`, `--ink #F2F7EF`, `--ink-soft #BCD0BC`, `--ink-mute #B0C6B0`, `--line #35583F`,
+`--win #7FD89C`, `--loss #FF8F7A`, `--draw #93A394`, `--ki #C2AEFF`, `--ki-wash #2E2160`,
+`--ki-deep #E6DCFF`, `--ki-on-turf #D2C2FF`, `--live #9DBEFF`, `--zone` = `--paper`.
 
 Regeln:
 
@@ -205,7 +211,7 @@ der Navigation erlaubt „Wie System", „Hell" und „Dunkel"; die Wahl liegt n
   `--paper`, die Zahl steht immer darauf. Zwischen „Tinte trägt noch" und „Papier trägt" liegt ein
   Band, in dem in einem der beiden Themen keine Schrift 4,5:1 erreicht; die Abstufung springt
   darüber (`Tint` in `MatchdayPageModels`): Tinte bis 35 %, dann Papier ab 65 %; `--ink-soft` bis
-  50 %, dann ab 80 %; `--draw` nur bis 65 % und immer mit Tinte.
+  48 %, dann ab 80 %; `--draw` nur bis 65 % und immer mit Tinte.
 - **Saisonseite** (`/{liga}/saison`, `.season-page`): je Auswertung ein Abschnitt (`.season-block`)
   mit Display-Überschrift und 2-px-Kreidelinie, darunter ein Satz in Worten, dann die Zahlen auf
   Mähstreifen. Anteile Heim/Remis/Auswärts als ein Balken (`.share-bar`) in den Tendenzfarben

@@ -8,8 +8,8 @@
   /* see docs/styleguide.md — "Rasenschnitt": chalk ground, mowing stripes, one turf stage, lilac only for the KI */
   --chalk: #F3F5EE;
   --paper: #FAFCF7;
-  --mow-a: #E3EDDB;
-  --mow-b: #D5E4CB;
+  --mow-a: #E5EFDC;
+  --mow-b: #CCDFBE;
   --turf-a: #1C5530;
   --turf-b: #24653A;
   --turf-ink: #F3F5EE;
@@ -18,9 +18,9 @@
   --ink: #0F2417;
   --on-ink: #F3F5EE;
   --ink-soft: #3B5444;
-  --ink-mute: #435B4B;
-  --line: #B9CCAE;
-  --win: #1E7038;
+  --ink-mute: #3F5747;
+  --line: #B2C7A6;
+  --win: #1A6532;
   --loss: #A5321F;
   --draw: #66726A;
   --ki: #6A3BD4;
@@ -43,62 +43,63 @@
 }
 
 
-/* evening match: the dark theme follows the system setting; the "Darstellung" menu can pin either
+/* Flutlicht (floodlit evening match): the night around is nearly black, the lawn is lit — the mowing
+   stripes are the brightest green surface. The dark theme follows the system setting; the "Darstellung" menu can pin either
    theme in this browser (data-theme on <html>, set in the head before the first paint) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --chalk: #0A1A10;
-    --paper: #11261A;
-    --mow-a: #0F2318;
-    --mow-b: #16301F;
-    --turf-a: #0E2F1B;
-    --turf-b: #123A22;
-    --turf-ink: #E8F0E4;
-    --turf-soft: #B9CCB4;
-    --turf-line: rgba(232, 240, 228, .4);
-    --ink: #E8F0E4;
-    --on-ink: #0A1A10;
-    --ink-soft: #A8BBA8;
-    --ink-mute: #9CB09C;
-    --line: #2C4A35;
-    --win: #5BC27E;
-    --loss: #FF7A63;
-    --draw: #8A988B;
-    --ki: #B49CFF;
+    --chalk: #060E09;
+    --paper: #0E1C13;
+    --mow-a: #123A22;
+    --mow-b: #1B4A2C;
+    --turf-a: #17502C;
+    --turf-b: #1E6236;
+    --turf-ink: #F2F7EF;
+    --turf-soft: #C9DCC6;
+    --turf-line: rgba(242, 247, 239, .55);
+    --ink: #F2F7EF;
+    --on-ink: #060E09;
+    --ink-soft: #BCD0BC;
+    --ink-mute: #B0C6B0;
+    --line: #35583F;
+    --win: #7FD89C;
+    --loss: #FF8F7A;
+    --draw: #93A394;
+    --ki: #C2AEFF;
     --ki-wash: #2E2160;
     --ki-deep: #E6DCFF;
-    --ki-on-turf: #C4B0FF;
-    --live: #8FB4FF;
-    --zone: #1F3D29;
-    --on-result: #0A1A10;
+    --ki-on-turf: #D2C2FF;
+    --live: #9DBEFF;
+    --zone: var(--paper);
+    --on-result: #060E09;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --chalk: #0A1A10;
-  --paper: #11261A;
-  --mow-a: #0F2318;
-  --mow-b: #16301F;
-  --turf-a: #0E2F1B;
-  --turf-b: #123A22;
-  --turf-ink: #E8F0E4;
-  --turf-soft: #B9CCB4;
-  --turf-line: rgba(232, 240, 228, .4);
-  --ink: #E8F0E4;
-  --on-ink: #0A1A10;
-  --ink-soft: #A8BBA8;
-  --ink-mute: #9CB09C;
-  --line: #2C4A35;
-  --win: #5BC27E;
-  --loss: #FF7A63;
-  --draw: #8A988B;
-  --ki: #B49CFF;
+  --chalk: #060E09;
+  --paper: #0E1C13;
+  --mow-a: #123A22;
+  --mow-b: #1B4A2C;
+  --turf-a: #17502C;
+  --turf-b: #1E6236;
+  --turf-ink: #F2F7EF;
+  --turf-soft: #C9DCC6;
+  --turf-line: rgba(242, 247, 239, .55);
+  --ink: #F2F7EF;
+  --on-ink: #060E09;
+  --ink-soft: #BCD0BC;
+  --ink-mute: #B0C6B0;
+  --line: #35583F;
+  --win: #7FD89C;
+  --loss: #FF8F7A;
+  --draw: #93A394;
+  --ki: #C2AEFF;
   --ki-wash: #2E2160;
   --ki-deep: #E6DCFF;
-  --ki-on-turf: #C4B0FF;
-  --live: #8FB4FF;
-  --zone: #1F3D29;
-  --on-result: #0A1A10;
+  --ki-on-turf: #D2C2FF;
+  --live: #9DBEFF;
+  --zone: var(--paper);
+  --on-result: #060E09;
   color-scheme: dark;
 }
 
@@ -147,12 +148,9 @@ h2 { font-size: 1.35rem; }
   font-family: var(--display); font-weight: 800; font-size: 1.65rem; line-height: 1.1; letter-spacing: .01em;
   color: var(--ink);
 }
-/* the mark: three mowing stripes */
-.brand::before {
-  content: ""; align-self: center; width: 1.3rem; height: 1.3rem; margin-right: .1rem; border-radius: 3px;
-  background: repeating-linear-gradient(90deg, var(--turf-a) 0 .433rem, var(--turf-b) .433rem .866rem);
-  box-shadow: inset 0 0 0 2px var(--ink);
-}
+/* the mark: the centre circle with a radar sweep — pitch and radar in one sign, drawn in chalk
+   (currentColor), never in the KI lilac */
+.brand-mark { align-self: center; width: 1.45rem; height: 1.45rem; margin-right: .05rem; flex: none; }
 .tagline { font-family: var(--text); font-weight: 400; font-size: .9rem; color: var(--ink-soft); letter-spacing: 0; }
 .nav-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .nav-link {
@@ -624,7 +622,7 @@ h2 { font-size: 1.35rem; }
   display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 3px;
   font: 800 .85rem/1 var(--text); color: #fff; border: 1.5px solid var(--turf-line);
 }
-.stage-form .win { background: #1E7038; }
+.stage-form .win { background: #1A6532; }
 .stage-form .draw { background: #66726A; }
 .stage-form .loss { background: #A5321F; }
 .top-stage-foot {
@@ -1954,7 +1952,7 @@ details.round > summary:focus-visible { outline: 2px solid var(--ink); outline-o
 }
 @media (max-width: 560px) {
   .brand { width: auto; white-space: nowrap; font-size: 1.35rem; }
-  .brand::before { width: 1.1rem; height: 1.1rem; }
+  .brand-mark { width: 1.25rem; height: 1.25rem; }
   .topnav-inner { column-gap: .4rem; }
   .js .my-club-link { padding-inline: .7rem; font-size: .9rem; }
   /* on phones the name alone: the tagline wrapped the brand into four rows above every page */
