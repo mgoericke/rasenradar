@@ -11,15 +11,22 @@
   <meta property="og:title" content="{#insert title}Rasen-Radar{/}">
   <meta property="og:description" content="{#insert description}Rasen-Radar: Ergebnisse, Tabellen und Formkurven aus 1. und 2. Bundesliga – dazu eine KI-Vorschau je Spieltag, ohne Quoten oder Wettempfehlungen.{/}">
   <meta property="og:url" content="{siteBaseUrl}{inject:vertxRequest.path()}">
-  <meta name="twitter:card" content="summary">
+  {! preview image when a link is shared (messenger, social); drawn by scripts/brand-assets.py !}
+  <meta property="og:image" content="{siteBaseUrl}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rasen-Radar: das Radar-Zeichen auf Rasengrün">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{#insert title}Rasen-Radar{/}">
   <meta name="twitter:description" content="{#insert description}Rasen-Radar: Ergebnisse, Tabellen und Formkurven aus 1. und 2. Bundesliga – dazu eine KI-Vorschau je Spieltag, ohne Quoten oder Wettempfehlungen.{/}">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <meta name="twitter:image" content="{siteBaseUrl}/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#1C5530">
+  {! browser bar in the header's turf green: --turf-a light and Flutlicht !}
+  <meta name="theme-color" content="#1C5530" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17502C" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rasen-Radar">

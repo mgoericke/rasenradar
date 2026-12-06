@@ -42,7 +42,10 @@ entwickelt und gemessen).
   Laufschrift. Eine Anstoßzeit steht in Worten da („in 5 Std 11 Min").
 - **Das Zeichen** (`.brand-mark`, links neben „Rasen-Radar"): der Mittelkreis mit einem Radarstrahl
   und einem Punkt — Platz und Radar in einem Zeichen. Inline-SVG in Kreide (`currentColor`, auf dem
-  Rasenband also `--turf-ink`), nie Lila. Favicon und Vorschaubild sollen dasselbe Zeichen tragen.
+  Rasenband also `--turf-ink`), nie Lila. Favicon, App-Icons und Vorschaubild (`og-image.png`) tragen
+  dasselbe Zeichen in Kreide auf `--turf-a`; erzeugt mit `python3 scripts/brand-assets.py`, nie von
+  Hand nachgezeichnet. Bei kleinen Größen (16–48 px) wird der Ring dicker, damit er nicht zerfällt.
+  Die Browserleiste (`theme-color`) hat das Grün des Kopfes: `#1C5530` hell, `#17502C` im Flutlicht.
 - **Wertigkeit durch Verzicht.** Keine Schatten, keine weichen Verläufe, keine Icons als Dekoration.
 
 ## Farben (Tokens in `app.css`)
