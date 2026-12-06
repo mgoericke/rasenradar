@@ -107,6 +107,12 @@
    Rest der Datei gegen die 16px des Browsers, waehrend der Fliesstext auf 15px steht —
    .95rem war dadurch groesser als der Fliesstext. Fluid, aber mit rem-Anteil, damit
    Zoom benutzbar bleibt: 16px auf dem Telefon, 17.5px auf grossen Schirmen. */
+/* keyboard users jump past the navigation; the link stays out of sight until it has focus */
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 100; padding: .6rem 1rem; background: var(--ink); color: var(--on-ink); border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: .75rem; }
+main:focus { outline: none; }
+/* a pinned light theme also pins native controls (buttons, inputs, scrollbars) to light */
+:root[data-theme="light"] { color-scheme: light; }
 html { color-scheme: light dark; font-size: clamp(16px, 0.9rem + 0.35vw, 17.5px); }
 body {
   margin: 0; overflow-x: clip;
@@ -117,7 +123,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: 0; margin: 0; }
 h2 { font-size: 1.35rem; }
 .muted { color: var(--ink-mute); font-weight: 400; }
@@ -288,8 +294,9 @@ h2 { font-size: 1.35rem; }
 .table-view-input:nth-of-type(1):checked ~ .table-view-switch label:nth-of-type(1),
 .table-view-input:nth-of-type(2):checked ~ .table-view-switch label:nth-of-type(2) { background: var(--ink); color: var(--on-ink); font-weight: 700; }
 .table-view-input:focus-visible ~ .table-view-switch { outline: 3px solid var(--ink); outline-offset: 2px; }
-.standings:not(:has(.live-table[data-live-ended])) #table-view-live:checked ~ .table-total,
+/* two rules, not one list: a browser without :has() drops a whole list, and then showed both tables */
 #table-view-total:checked ~ .live-table { display: none; }
+.standings:not(:has(.live-table[data-live-ended])) #table-view-live:checked ~ .table-total { display: none; }
 /* once nothing runs any more, the poll answers "ended": back to the normal table */
 .standings:has(.live-table[data-live-ended]) .table-view-switch { display: none; }
 .live-table-note { margin: -.2rem 0 .7rem; font-size: .85rem; color: var(--ink-soft); }
@@ -838,6 +845,9 @@ h2 { font-size: 1.35rem; }
 }
 .button:hover { background: var(--turf-a); color: var(--turf-ink); }
 .link-button { display: inline-block; font-weight: 500; border: 1px solid var(--line); border-radius: 8px; padding: .4rem .8rem; background: var(--surface); }
+/* a <button> styled as link-button would otherwise keep the browser's own font and text colour — white
+   on paper when the light theme is pinned on a dark system */
+button.link-button { font: inherit; font-weight: 500; color: var(--ink); cursor: pointer; }
 .link-button:hover { border-color: var(--ink); }
 /* the way to the forecast carries the KI lilac — nothing else does */
 .link-button.ai { border-color: var(--accent); }
@@ -1004,6 +1014,14 @@ h2 { font-size: 1.35rem; }
   #view-tabelle:checked ~ .landing-layout .stream, #view-bilanz:checked ~ .landing-layout .stream { display: none; }
   #view-tabelle:checked ~ .landing-layout .rail-bilanz { display: none; }
   #view-bilanz:checked ~ .landing-layout .rail-table { display: none; }
+}
+/* beside the rail the stream column is narrow: from 1000 to 1180 px the switch left the heading
+   no room ("Spielt…"), so it takes the row under it */
+@media (min-width: 1000px) and (max-width: 1180px) {
+  .stream .landing-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .stream-leagues { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+  .md-menu { grid-column: 2; }
+  .md-tools { grid-row: 4; }
 }
 @media (max-width: 720px) {
   .stream .landing-head { grid-template-columns: minmax(0, 1fr) auto; }
@@ -1597,6 +1615,11 @@ h2 { font-size: 1.35rem; }
 /* story r002: the box stays when there is no crest (an empty disc) or it fails to load (hidden, no broken icon) */
 span.crest { display: inline-block; flex: none; box-sizing: border-box; }
 .crest.is-missing { border: 1px dashed var(--line); border-radius: 50%; }
+/* the club's short letters where a big crest is missing: ink on the same disc, never a logo imitation */
+.crest.has-monogram { display: inline-grid; place-items: center; border: 1px solid var(--line); background: var(--paper); }
+.crest-monogram { font: 800 .8rem/1 var(--display); color: var(--ink); letter-spacing: .02em; }
+.crest.hero .crest-monogram { font-size: 1.7rem; }
+.scoreboard .crest.is-missing .crest-monogram, .top-stage .crest.is-missing .crest-monogram { font-size: 1.05rem; color: #0F2417; }
 .crest.is-broken { visibility: hidden; }
 .fixture .home, .fixture .away { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
 .fixture .home { justify-content: flex-end; }

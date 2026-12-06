@@ -1,0 +1,17 @@
+{#include base nav=nav}
+{#title}Seite nicht gefunden{/title}
+{#description}Diese Adresse gibt es bei Rasen-Radar nicht.{/description}
+{#body}
+{! Story r005 for every address: what is missing, and where it goes from here. !}
+<article class="not-found">
+  <h1>Seite nicht gefunden</h1>
+  <p>Unter dieser Adresse gibt es bei Rasen-Radar nichts. Vielleicht ist der Link unvollständig oder veraltet.</p>
+  <form class="search-page-form" action="/suche" method="get" role="search">
+    <label for="not-found-q">Verein, Spiel oder Torjäger suchen</label>
+    <input id="not-found-q" type="search" name="q" autocomplete="off">
+    <button type="submit" class="button">Suchen</button>
+  </form>
+  <p><a class="link-button" href="/">Zum aktuellen Spieltag</a></p>
+</article>
+{/body}
+{/include}

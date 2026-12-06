@@ -151,6 +151,9 @@ Fachliche Abhängigkeiten: `forecast` liest Daten aus `matchday` und die Rücksc
 | Bühne der Nations-League-Seite (nur mit „Mein Verein" und dessen Spiel am Spieltag) | `MatchdayPages.groupStage` |
 | Titelverteidiger (Sieger der vorigen Ausgabe mit seinem Weg durch die Endrunde) | `Holder` / `HolderStep` |
 | Versionsstempel (Commit und Bauzeit im Footer, vom Build in GitHub Actions geschrieben) | `BuildStamp` / `BuildInfo` |
+| Vereinskürzel statt fehlendem Wappen („FCA", „RBL") | `CrestMonogram` |
+| Tönung einer Zelle mit lesbarer Zahl (Häufigste Ergebnisse, Restprogramm) | `MatchdayPageModels.Tint` |
+| Seite nicht gefunden (jede unbekannte Adresse) | `NotFoundPages` |
 
 Neue Fachbegriffe hier ergänzen, bevor sie im Code verwendet werden.
 

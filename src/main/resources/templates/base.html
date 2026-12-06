@@ -29,7 +29,7 @@
   <link rel="preload" href="/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/app.css?v={assetVersion}">
   {! story r003: "Mein Verein" lives in this browser only; its highlight is set before the first paint, so no row flashes !}
-  <script>{|window.rrClubCss = function (id) { var s = '[data-clubs~="' + id + '"]'; return 'a' + s + ', li:has(> a' + s + '), tr' + s + ' > td { background: var(--zone) !important; } a' + s + ', tr' + s + ' > td:first-child { box-shadow: inset 3px 0 0 var(--ink); } a' + s + ' .team-name, tr' + s + ' .team { font-weight: 700; } .my-club-only[data-my-club-row="' + id + '"] { display: list-item; }'; }; try { var c = JSON.parse(localStorage.getItem('rr-club') || 'null'); if (c && /^\d+$/.test(String(c.id))) { var st = document.createElement('style'); st.id = 'rr-club-style'; st.textContent = window.rrClubCss(c.id); document.head.appendChild(st); } } catch (e) {}|}</script>
+  <script>{|window.rrClubCss = function (id) { var s = '[data-clubs~="' + id + '"]'; return 'a' + s + ', tr' + s + ' > td { background: var(--zone) !important; } li:has(> a' + s + ') { background: var(--zone) !important; } a' + s + ', tr' + s + ' > td:first-child { box-shadow: inset 3px 0 0 var(--ink); } a' + s + ' .team-name, tr' + s + ' .team { font-weight: 700; } .my-club-only[data-my-club-row="' + id + '"] { display: list-item; }'; }; try { var c = JSON.parse(localStorage.getItem('rr-club') || 'null'); if (c && /^\d+$/.test(String(c.id))) { var st = document.createElement('style'); st.id = 'rr-club-style'; st.textContent = window.rrClubCss(c.id); document.head.appendChild(st); } } catch (e) {}|}</script>
   {! story r100: sections switched off in this browser stay off from the first paint on; unknown keys simply match nothing !}
   <script>{|window.rrHiddenCss = function (keys) { return keys.filter(function (k) { return /^[a-z0-9-]+$/.test(k); }).map(function (k) { return '[data-section="' + k + '"], [data-section-toc="' + k + '"]'; }).join(', ') + ' { display: none !important; }'; }; try { var h = JSON.parse(localStorage.getItem('rr-hidden') || '[]'); if (Array.isArray(h) && h.length) { var hs = document.createElement('style'); hs.id = 'rr-hidden-style'; hs.textContent = window.rrHiddenCss(h); document.head.appendChild(hs); } } catch (e) {}|}</script>
   <script src="/vendor/htmx-2.0.10.min.js" defer></script>
@@ -44,6 +44,7 @@
   {/if}
 </head>
 <body hx-boost="true">
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
   <header class="topnav">
     <nav class="topnav-inner" aria-label="Hauptnavigation">
       <a class="brand" href="/">Rasen-Radar <span class="tagline">mit KI-Vorschau</span></a>
@@ -78,7 +79,7 @@
     {#if nav.leagueShortcut != 'nla'}<a href="/{nav.leagueShortcut}/saison" data-area="saison">Saison</a>{/if}
     <a href="/trefferbilanz" data-area="bilanz">KI-Bilanz</a>
   </nav>
-  <main class="page">
+  <main class="page" id="inhalt" tabindex="-1">
     {#insert body}{/}
   </main>
   <dialog class="customize" data-customize-dialog aria-labelledby="customize-title">
