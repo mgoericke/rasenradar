@@ -796,6 +796,9 @@ h2 { font-size: 1.35rem; }
 .footer-tagline strong { color: var(--ink); }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
 .footer-links a, .footer-links button { color: var(--ink-soft); font-weight: 500; font-size: .92rem; }
+.site-footer a, .footer-links button { display: inline-flex; align-items: center; gap: .35rem; }
+.site-footer a { text-decoration: underline; text-underline-offset: .2em; }
+.footer-icon { width: 1em; height: 1em; flex: none; }
 .footer-links a:hover, .footer-links a.is-active, .footer-links button:hover { color: var(--ink); }
 .footer-links .customize-open { margin: 0; }
 .provenance { margin: 0; color: var(--ink-mute); font-size: .85rem; }
@@ -804,10 +807,10 @@ h2 { font-size: 1.35rem; }
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
   margin-top: .9rem; padding-top: .7rem; border-top: 1px solid var(--line);
 }
-.footer-legal { margin: 0; color: var(--ink-mute); font-size: .8rem; }
+.footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .85rem; margin: 0; color: var(--ink-mute); font-size: .8rem; }
 .footer-build { margin: 0; color: var(--ink-mute); font-size: .75rem; font-variant-numeric: tabular-nums; }
-.footer-legal a, .footer-build a { color: inherit; border-bottom: 1px solid var(--line); }
-.footer-legal a:hover, .footer-build a:hover { color: var(--ink); border-color: var(--ink); }
+.footer-legal a, .footer-build a { color: inherit; }
+.footer-legal a:hover, .footer-build a:hover { color: var(--ink); }
 
 @media (prefers-reduced-motion: no-preference) {
   .fixture, .pill, .pager a { transition: background-color .12s ease, border-color .12s ease; }

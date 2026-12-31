@@ -360,7 +360,8 @@ der Navigation erlaubt „Wie System", „Hell" und „Dunkel"; die Wahl liegt n
   hinter die Navigation auf `<main id="inhalt">`.
 
 - **Fußzeile und Hilfe**: kompakter Projektname, Links zu Hilfe & Dokumentation, Quellen,
-  Quellcode, Seitenanpassung und Rechtlichem; Datenstand und Versionsstempel bleiben sichtbar.
+  GitHub, Seitenanpassung und Rechtlichem; Datenstand und Versionsstempel bleiben sichtbar.
+  Links sind unterstrichen und erhalten kleine, dekorative Icons neben dem Text.
   Ausführliche Quellenangaben und die Methode stehen auf der vorhandenen Erklärseite. Kein neuer
   Hauptnavigationsreiter. Ein Inhaltsverzeichnis aus normalen Sprunglinks erschließt die Dokumentation.
 
