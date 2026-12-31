@@ -35,42 +35,41 @@
     <h2>Wie die KI die Prognose erstellt</h2>
     <p>Fünf Rollen bearbeiten die Ausgangslage. Drei Bewerter arbeiten parallel, anschließend folgen
       Prognostiker und Prüfer. Die Eingaben stammen aus den vorhandenen Spieldaten.</p>
-  <div class="role-flow">
-    <div class="role-row">
-      <div class="role-card">
-        <h3>Formbewerter</h3>
-        <p>Blickt auf die letzten Spiele beider Mannschaften in dieser Saison.</p>
+    <figure class="workflow" aria-label="Ablauf der KI-Vorschau">
+      <div class="workflow-node workflow-data">
+        <strong>Spieldaten</strong><small>Form, Duelle, Tabelle und Tore</small>
       </div>
-      <div class="role-card">
-        <h3>Duellbewerter</h3>
-        <p>Blickt auf die bisherigen {#term key="direkte-duelle"}direkten Duelle{/term} der beiden Mannschaften.</p>
+      <svg class="workflow-connector" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M300 0V12H100V29M300 12H500V29M300 12V29" />
+        <path d="m96 24 4 5 4-5m192 0 4 5 4-5m192 0 4 5 4-5" />
+      </svg>
+      <div class="workflow-assessors">
+        <div class="workflow-node workflow-ai"><strong>Formbewerter</strong><small>Letzte Spiele der Saison</small></div>
+        <div class="workflow-node workflow-ai"><strong>Duellbewerter</strong><small>Direkte Duelle</small></div>
+        <div class="workflow-node workflow-ai"><strong>Umfeldbewerter</strong><small>Tabelle, Heim- und Auswärtsbilanz</small></div>
       </div>
-      <div class="role-card">
-        <h3>Umfeldbewerter</h3>
-        <p>Blickt auf das {#term key="umfeld"}Umfeld{/term}: Tabellensituation, Heim- und Auswärtsbilanz und ähnliche Rahmenbedingungen.</p>
+      <svg class="workflow-connector" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M100 0V14H500V0M300 0V29" /><path d="m296 24 4 5 4-5" />
+      </svg>
+      <div class="workflow-inputs">
+        <div class="workflow-node workflow-stat"><strong>Basisprognose</strong><small>Statistik</small></div>
+        <div class="workflow-node workflow-ai"><strong>Prognostiker</strong><small>Passt Torerwartungen an</small></div>
+        <div class="workflow-node workflow-history"><strong>Rückschau</strong><small>Vergleichsfälle</small></div>
       </div>
-    </div>
-    <p class="role-note muted">Die drei Bewerter arbeiten unabhängig voneinander, aus denselben Spieldaten.</p>
-
-    <div class="role-arrow" aria-hidden="true">↓</div>
-
-    <div class="role-card wide">
-      <h3>Prognostiker</h3>
-      <p>Verdichtet die drei Bewertungen zusammen mit einem statistischen Ausgangswert und der Rückschau (siehe unten)
-      zu zwei angepassten Torerwartungen und einer kurzen Begründung. Die Wahrscheinlichkeiten berechnet danach
-      das Poisson-Modell.</p>
-    </div>
-
-    <div class="role-arrow" aria-hidden="true">↓</div>
-
-    <div class="role-card wide">
-      <h3>Prüfer</h3>
-      <p>Prüft den Entwurf auf Widersprüche zu den drei Bewertungen und auf eine unangemessen große Abweichung vom
-      statistischen Ausgangswert. Bei Einwand gibt es höchstens eine Überarbeitung durch den Prognostiker – danach
-      wird die Prognose festgeschrieben, auch wenn der Einwand bestehen bleibt. Von da an ändert sich nichts mehr:
-      eine erneute Prognose ist immer ein neuer, eigener Eintrag.</p>
-    </div>
-  </div>
+      <div class="workflow-review">
+        <div class="workflow-vertical" aria-hidden="true"></div>
+        <div class="workflow-node workflow-ai"><strong>Prüfer</strong><small>Plausibilität und Widersprüche</small></div>
+        <div class="workflow-revision"><svg viewBox="0 0 70 95" preserveAspectRatio="none" aria-hidden="true"><path d="M0 85H45V6H0M7 1 0 6 7 11"/></svg><span>Bei Einwand<br>max. 1× zurück</span></div>
+      </div>
+      <div class="workflow-vertical" aria-hidden="true"></div>
+      <div class="workflow-node workflow-stat"><strong>Poisson-Modell</strong><small>Berechnet die Wahrscheinlichkeiten</small></div>
+      <div class="workflow-vertical" aria-hidden="true"></div>
+      <div class="workflow-node workflow-output"><strong>KI-Vorschau</strong><small>Richtwert, Tendenz, Sicherheit und Begründung</small></div>
+      <figcaption class="muted">Drei Bewerter arbeiten parallel. Der Prognostiker berücksichtigt ihre Einschätzungen,
+        die statistische Basis und frühere Vergleichsfälle. Der Prüfer erkennt Widersprüche und unangemessen große
+        Abweichungen von der Basisprognose. Bei einem Einwand darf der Prognostiker den Entwurf einmal überarbeiten.
+        Danach wird die Vorschau unveränderlich gespeichert, auch wenn ein Einwand bestehen bleibt.</figcaption>
+    </figure>
   </section>
 
   <section class="how-it-works-section" id="wahrscheinlichkeiten">

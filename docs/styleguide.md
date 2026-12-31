@@ -364,6 +364,9 @@ der Navigation erlaubt „Wie System", „Hell" und „Dunkel"; die Wahl liegt n
   Links sind unterstrichen und erhalten kleine, dekorative Icons neben dem Text.
   Ausführliche Quellenangaben und die Methode stehen auf der vorhandenen Erklärseite. Kein neuer
   Hauptnavigationsreiter. Ein Inhaltsverzeichnis aus normalen Sprunglinks erschließt die Dokumentation.
+  Dokumentationslinks öffnen bei aktivem JavaScript einen nativen Dialog mit Schließen und
+  „Als Seite öffnen“. Die eigenständige URL bleibt direkt erreichbar und indexierbar. Der
+  KI-Ablauf ist als verbundenes Flussdiagramm mit parallelen Bewertern und Prüfschleife dargestellt.
 
 ## Sprache im UI
 

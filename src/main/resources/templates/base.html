@@ -95,6 +95,18 @@
       <button type="button" class="link-button" data-customize-close>Schließen</button>
     </p>
   </dialog>
+  <dialog class="help-dialog" data-help-dialog aria-labelledby="help-dialog-title" hx-boost="false">
+    <header class="help-dialog-header">
+      <h2 id="help-dialog-title">Hilfe &amp; Dokumentation</h2>
+      <a class="help-dialog-page" href="/so-entsteht-eine-prognose" data-help-standalone>Als Seite öffnen</a>
+      <form method="dialog">
+        <button type="submit" class="link-button" aria-label="Dokumentation schließen" autofocus>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
+    </header>
+    <div class="help-dialog-content" data-help-content></div>
+  </dialog>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-top">
