@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Static for now (see "SEO/GEO-Basics" in docs/architecture/entscheidungen.md): only the fixed,
-  league-scoped pages.
+  Static for now (see "SEO/GEO-Basics" in docs/architecture/entscheidungen.md): only the fixed pages: start, league and competition pages, season
+  pages, scorers and the KI pages.
   Club pages, single matchdays and single-match pages are dynamic per season/matchday/team and not
   listed here yet — add a generated sitemap once the static one proves worthwhile.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://rasen-radar.de/</loc>
+    <changefreq>daily</changefreq>
+  </url>
   <url>
     <loc>https://rasen-radar.de/bl1</loc>
     <changefreq>daily</changefreq>
@@ -13,6 +17,26 @@
   <url>
     <loc>https://rasen-radar.de/bl2</loc>
     <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://rasen-radar.de/bl1/saison</loc>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://rasen-radar.de/bl2/saison</loc>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://rasen-radar.de/dfb</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://rasen-radar.de/ucl</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://rasen-radar.de/nla</loc>
+    <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://rasen-radar.de/bl1/torschuetzen</loc>

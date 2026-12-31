@@ -17,10 +17,6 @@
 // The head script applies the stored choice before the first paint; this wires up the menu.
 (function () {
   function stored() { try { return localStorage.getItem('rr-theme') || 'system'; } catch (e) { return 'system'; } }
-  function apply(choice) {
-    if (choice === 'light' || choice === 'dark') document.documentElement.dataset.theme = choice;
-    else delete document.documentElement.dataset.theme;
-  }
   function setUp() {
     var menu = document.querySelector('.theme-menu');
     if (!menu || menu.dataset.ready) return;
@@ -34,7 +30,7 @@
       b.addEventListener('click', function () {
         var choice = b.dataset.themeChoice;
         try { if (choice === 'system') localStorage.removeItem('rr-theme'); else localStorage.setItem('rr-theme', choice); } catch (e) {}
-        apply(choice);
+        window.rrApplyTheme(choice);
         mark();
         menu.open = false;
         menu.querySelector('summary').focus();
