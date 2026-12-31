@@ -359,6 +359,15 @@ der Navigation erlaubt „Wie System", „Hell" und „Dunkel"; die Wahl liegt n
 - **Zum Inhalt** (`.skip-link`): erster Tab-Stopp jeder Seite, unsichtbar bis zum Fokus, springt
   hinter die Navigation auf `<main id="inhalt">`.
 
+- **Fußzeile und Hilfe**: kompakter Projektname, Links zu Hilfe & Dokumentation, Quellen,
+  GitHub, Seitenanpassung und Rechtlichem; Datenstand und Versionsstempel bleiben sichtbar.
+  Links sind unterstrichen und erhalten kleine, dekorative Icons neben dem Text.
+  Ausführliche Quellenangaben und die Methode stehen auf der vorhandenen Erklärseite. Kein neuer
+  Hauptnavigationsreiter. Ein Inhaltsverzeichnis aus normalen Sprunglinks erschließt die Dokumentation.
+  Dokumentationslinks öffnen bei aktivem JavaScript einen nativen Dialog mit Schließen und
+  „Als Seite öffnen“. Die eigenständige URL bleibt direkt erreichbar und indexierbar. Der
+  KI-Ablauf ist als verbundenes Flussdiagramm mit parallelen Bewertern und Prüfschleife dargestellt.
+
 ## Sprache im UI
 
 Deutsch, Sie-freie Sachsprache („Vorschau erstellen", nicht „Jetzt starten!"). Aktive

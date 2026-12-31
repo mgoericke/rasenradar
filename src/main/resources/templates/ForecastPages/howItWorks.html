@@ -1,56 +1,113 @@
 {#include base nav=page.nav}
-{#title}So entsteht eine Prognose{/title}
-{#description}Wie die KI-Vorschau zustande kommt: die fünf Rollen von der ersten Einschätzung bis zur geprüften Prognose, dazu die Rückschau und was das System nicht weiß.{/description}
+{#title}KI und Statistik im Fußball – Hilfe & Dokumentation{/title}
+{#description}Wie Rasen-Radar KI und Statistik für Fußballprognosen verbindet: Poisson-Modell, fünf KI-Rollen, Trefferbilanz, Brier-Score und Monte-Carlo-Saisonaussicht.{/description}
 {#body}
 <article class="forecast-page how-it-works">
-  <h1 class="page-title">So entsteht eine Prognose</h1>
-  <p class="intro">Jede KI-Vorschau durchläuft dieselben fünf Rollen, in derselben Reihenfolge. Das Zustandekommen einer
-  einzelnen Vorschau steht immer direkt bei ihr; hier das Verfahren dahinter, einmal für alle Begegnungen erklärt.</p>
+  <p class="muted">Hilfe &amp; Dokumentation</p>
+  <h1 class="page-title">Wie KI und Statistik zusammenarbeiten</h1>
+  <p class="intro">Rasen-Radar verbindet für die KI-Vorschau der 1. und 2. Bundesliga ein statistisches Tor-Modell
+    mit der Einschätzung eines Sprachmodells. Die Statistik liefert den Ausgangspunkt und berechnet die
+    Wahrscheinlichkeiten. Die KI bewertet die Ausgangslage und passt die erwarteten Tore an.</p>
+  <nav class="help-toc" aria-label="Inhalt der Dokumentation">
+    <a href="#statistik">Statistische Basis</a>
+    <a href="#ki">KI-Workflow</a>
+    <a href="#wahrscheinlichkeiten">Wahrscheinlichkeiten</a>
+    <a href="#rueckschau">Trefferbilanz</a>
+    <a href="#saisonaussicht">Saisonaussicht</a>
+    <a href="#begriffe">Begriffe</a>
+    <a href="#was-das-system-nicht-weiss">Grenzen</a>
+    <a href="#quellen">Quellen und Dank</a>
+  </nav>
 
-  <div class="role-flow">
-    <div class="role-row">
-      <div class="role-card">
-        <h2>Formbewerter</h2>
-        <p>Blickt auf die letzten Spiele beider Mannschaften in dieser Saison.</p>
+  <section class="how-it-works-section" id="statistik">
+    <h2>Die statistische Basis der Fußballprognose</h2>
+    <p>Aus den Heimspielen der Heimmannschaft und den Auswärtsspielen der Gastmannschaft werden die
+      durchschnittlich erzielten und kassierten Tore vor dem Anstoß berechnet. Bei wenigen Spielen
+      zieht das Modell die Werte in Richtung eines typischen Ligawerts (1,6 Heimtore und 1,3 Auswärtstore).
+      Dieser Ausgangswert hat das Gewicht von fünf Spielen.</p>
+    <p>Aus den Mittelwerten für Angriff und gegnerische Abwehr ergeben sich zwei erwartete Torzahlen.
+      Die Poisson-Verteilung beschreibt, wie wahrscheinlich 0, 1, 2 oder mehr Tore bei einer gegebenen
+      Torerwartung sind. Rasen-Radar kombiniert die beiden Verteilungen unter der Annahme unabhängiger
+      Torzahlen und summiert die möglichen Spielausgänge (bis zehn Tore je Mannschaft, anschließend normiert).</p>
+  </section>
+
+  <section class="how-it-works-section" id="ki">
+    <h2>Wie die KI die Prognose erstellt</h2>
+    <p>Fünf Rollen bearbeiten die Ausgangslage. Drei Bewerter arbeiten parallel, anschließend folgen
+      Prognostiker und Prüfer. Die Eingaben stammen aus den vorhandenen Spieldaten.</p>
+    <figure class="workflow" aria-label="Ablauf der KI-Vorschau">
+      <div class="workflow-node workflow-data">
+        <strong>Spieldaten</strong><small>Form, Duelle, Tabelle und Tore</small>
       </div>
-      <div class="role-card">
-        <h2>Duellbewerter</h2>
-        <p>Blickt auf die bisherigen {#term key="direkte-duelle"}direkten Duelle{/term} der beiden Mannschaften.</p>
+      <svg class="workflow-connector" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M300 0V12H100V29M300 12H500V29M300 12V29" />
+        <path d="m96 24 4 5 4-5m192 0 4 5 4-5m192 0 4 5 4-5" />
+      </svg>
+      <div class="workflow-assessors">
+        <div class="workflow-node workflow-ai"><strong>Formbewerter</strong><small>Letzte Spiele der Saison</small></div>
+        <div class="workflow-node workflow-ai"><strong>Duellbewerter</strong><small>Direkte Duelle</small></div>
+        <div class="workflow-node workflow-ai"><strong>Umfeldbewerter</strong><small>Tabelle, Heim- und Auswärtsbilanz</small></div>
       </div>
-      <div class="role-card">
-        <h2>Umfeldbewerter</h2>
-        <p>Blickt auf das {#term key="umfeld"}Umfeld{/term}: Tabellensituation, Heim- und Auswärtsbilanz und ähnliche Rahmenbedingungen.</p>
+      <svg class="workflow-connector" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M100 0V14H500V0M300 0V29" /><path d="m296 24 4 5 4-5" />
+      </svg>
+      <div class="workflow-inputs">
+        <div class="workflow-node workflow-stat"><strong>Basisprognose</strong><small>Statistik</small></div>
+        <div class="workflow-node workflow-ai"><strong>Prognostiker</strong><small>Passt Torerwartungen an</small></div>
+        <div class="workflow-node workflow-history"><strong>Rückschau</strong><small>Vergleichsfälle</small></div>
       </div>
-    </div>
-    <p class="role-note muted">Die drei Bewerter arbeiten unabhängig voneinander, aus denselben Spieldaten.</p>
+      <div class="workflow-review">
+        <div class="workflow-vertical" aria-hidden="true"></div>
+        <div class="workflow-node workflow-ai"><strong>Prüfer</strong><small>Plausibilität und Widersprüche</small></div>
+        <div class="workflow-revision"><svg viewBox="0 0 70 95" preserveAspectRatio="none" aria-hidden="true"><path d="M0 85H45V6H0M7 1 0 6 7 11"/></svg><span>Bei Einwand<br>max. 1× zurück</span></div>
+      </div>
+      <div class="workflow-vertical" aria-hidden="true"></div>
+      <div class="workflow-node workflow-stat"><strong>Poisson-Modell</strong><small>Berechnet die Wahrscheinlichkeiten</small></div>
+      <div class="workflow-vertical" aria-hidden="true"></div>
+      <div class="workflow-node workflow-output"><strong>KI-Vorschau</strong><small>Richtwert, Tendenz, Sicherheit und Begründung</small></div>
+      <figcaption class="muted">Drei Bewerter arbeiten parallel. Der Prognostiker berücksichtigt ihre Einschätzungen,
+        die statistische Basis und frühere Vergleichsfälle. Der Prüfer erkennt Widersprüche und unangemessen große
+        Abweichungen von der Basisprognose. Bei einem Einwand darf der Prognostiker den Entwurf einmal überarbeiten.
+        Danach wird die Vorschau unveränderlich gespeichert, auch wenn ein Einwand bestehen bleibt.</figcaption>
+    </figure>
+  </section>
 
-    <div class="role-arrow" aria-hidden="true">↓</div>
+  <section class="how-it-works-section" id="wahrscheinlichkeiten">
+    <h2>Was Richtwert, Tendenz und Sicherheit bedeuten</h2>
+    <p>Das gleiche Poisson-Modell berechnet die Wahrscheinlichkeiten für Heimsieg, Remis und Auswärtssieg
+      aus den angepassten Torerwartungen. Die Tendenz ist der Ausgang mit der größten Wahrscheinlichkeit.
+      Der Richtwert ist das wahrscheinlichste konkrete Ergebnis innerhalb dieser Tendenz.
+      Ein Richtwert von 2:1 für einen Heimsieg bedeutet daher nicht, dass genau zwei zu eins besonders sicher ist.</p>
+    <p>Die Sicherheit entspricht der Wahrscheinlichkeit der Tendenz, reduziert um den Faktor 0,75 je
+      ausgefallenem Bewerter. Sie ist keine Garantie und wird nicht vom Sprachmodell frei geschätzt.</p>
+  </section>
 
-    <div class="role-card wide">
-      <h2>Prognostiker</h2>
-      <p>Verdichtet die drei Bewertungen zusammen mit einem statistischen Ausgangswert und der Rückschau (siehe unten)
-      zu einer {#term key="tendenz"}Tendenz{/term} mit Wahrscheinlichkeiten und einer kurzen Begründung.</p>
-    </div>
-
-    <div class="role-arrow" aria-hidden="true">↓</div>
-
-    <div class="role-card wide">
-      <h2>Prüfer</h2>
-      <p>Prüft den Entwurf auf Widersprüche zu den drei Bewertungen und auf eine unangemessen große Abweichung vom
-      statistischen Ausgangswert. Bei Einwand gibt es höchstens eine Überarbeitung durch den Prognostiker – danach
-      wird die Prognose festgeschrieben, auch wenn der Einwand bestehen bleibt. Von da an ändert sich nichts mehr:
-      eine erneute Prognose ist immer ein neuer, eigener Eintrag.</p>
-    </div>
-  </div>
-
-  <section class="how-it-works-section">
-    <h2>Die Rückschau</h2>
+  <section class="how-it-works-section" id="rueckschau">
+    <h2>Die Rückschau und Trefferbilanz</h2>
     <p>Bevor der Prognostiker urteilt, bekommt er die Rückschau: Begegnungen mit ähnlicher Ausgangslage – Tabellenabstand,
     Form, Heim- und Auswärtsstärke – und wie das System dort lag. Gibt es zu wenige vergleichbare Fälle, bekommt er
-    ausdrücklich nichts statt einer dünnen Zahl. Nach dem Spiel vergleicht die Rückschau jede Prognose mit dem
-    endgültigen Ergebnis; daraus entsteht die <a href="/trefferbilanz">Trefferbilanz</a>.</p>
+    ausdrücklich nichts statt einer dünnen Zahl. Nach dem Spiel wird die jüngste Live-Vorschau mit dem endgültigen Ergebnis verglichen.
+      Vorläufige Ergebnisse zählen nicht. Rücktests werden getrennt ausgewertet.</p>
+    <p>Die <a href="/trefferbilanz">Trefferbilanz</a> zeigt die Tendenztreffer und bewertet auch die
+      Wahrscheinlichkeiten mit dem Brier-Score. Dazu werden die drei vorhergesagten Wahrscheinlichkeiten
+      mit dem tatsächlichen Ausgang (1 für eingetreten, 0 für die beiden anderen) verglichen und die
+      quadrierten Abweichungen addiert. Null ist ideal, zwei der schlechteste mögliche Wert.</p>
+    <p>Die KI-Vorschau und die reine Statistik werden auf denselben Begegnungen verglichen.
+      Der Skill-Score zeigt die Verbesserung des Brier-Scores gegenüber der Basisprognose.
+      Die Kalibrierung zeigt, wie häufig Tendenzen in den Sicherheitsgruppen wirklich eintreffen.
+      Bei zu wenigen ausgewerteten Spielen wird keine belastbare Bilanz angezeigt.</p>
     <p class="muted">Die Bewertungsmaßstäbe hinter alldem – Heimvorteil, Formzeitraum, Aufsteiger-Malus – sind ohne
     Deployment änderbar, aber nicht öffentlich einsehbar oder änderbar.</p>
+  </section>
+
+  <section class="how-it-works-section" id="saisonaussicht">
+    <h2>Monte-Carlo-Simulation der restlichen Saison</h2>
+    <p>Die Saisonaussicht nutzt reine Statistik. In 10.000 simulierten Restsaisons werden die Ergebnisse
+      der offenen Begegnungen anhand der Torerwartungen zufällig gezogen. Die simulierten Ergebnisse
+      ergeben jeweils eine Abschlusstabelle. Wie oft ein Verein ein Platzierungsziel erreicht,
+      ergibt dessen geschätzte Wahrscheinlichkeit für Meisterschaft, Europapokal, Auf- oder Abstieg.</p>
+    <p>Nach einem vollständig gespielten Spieltag und erneut nach der endgültigen Feststellung seiner
+      Ergebnisse wird die Aussicht neu berechnet. Sie hängt von den bisherigen Daten und der Modellannahme ab.</p>
   </section>
 
   {! story r099: every glossary term in one place — also the target of the term links without script !}
@@ -69,6 +126,19 @@
     <p>Das System kennt nur, was in den Spieldaten steht: Tabellenstand, bisherige Ergebnisse, Tore. Es weiß nichts
     über Aufstellungen, Verletzte, Sperren oder aktuelle Nachrichten rund um die Mannschaften. Deshalb kann eine
     Prognose danebenliegen, selbst wenn die Bewertungen in sich stimmig sind.</p>
+  </section>
+
+  <section class="how-it-works-section" id="quellen">
+    <h2>Quellen und Dank</h2>
+    <p>Rasen-Radar ist ein privates, nicht kommerzielles Hobbyprojekt. Die KI-Vorschau ist eine Einschätzung.
+      Es gibt keine Quoten oder Wettempfehlungen.</p>
+    <p><a href="https://www.openligadb.de" rel="noopener">OpenLigaDB</a> <span class="muted">– Spiele, Ergebnisse, Torschützen; ohne diese Community-Datenbank gäbe es dieses Projekt nicht</span></p>
+    <p><a href="https://www.dwd.de" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev" rel="noopener">Bright Sky</a> <span class="muted">– Wetter am Spielort</span></p>
+    <p>Vereinswappen <span class="muted">– Adressen aus OpenLigaDB, meist von</span> <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a><span class="muted">; die Rechte liegen bei den Vereinen</span></p>
+    <p><a href="https://www.anthropic.com" rel="noopener">Claude von Anthropic</a> <span class="muted">– KI-Vorschau</span></p>
+    <p><a href="https://htmx.org" rel="noopener">htmx</a>, <a href="https://www.chartjs.org" rel="noopener">Chart.js</a>, <a href="https://fonts.google.com/specimen/Sofia+Sans" rel="noopener">Sofia Sans</a> <span class="muted">– freie Software und Schrift</span></p>
+    <p>Projekt und technische Details auf <a href="https://github.com/mgoericke/rasenradar" rel="noopener">GitHub</a>.
+      Kontakt: <a href="mailto:info@javamark.de">info@javamark.de</a>, Bergstr. 3b, 16356 Ahrensfelde.</p>
   </section>
 </article>
 {/body}
