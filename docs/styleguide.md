@@ -359,6 +359,11 @@ der Navigation erlaubt „Wie System", „Hell" und „Dunkel"; die Wahl liegt n
 - **Zum Inhalt** (`.skip-link`): erster Tab-Stopp jeder Seite, unsichtbar bis zum Fokus, springt
   hinter die Navigation auf `<main id="inhalt">`.
 
+- **Fußzeile und Hilfe**: kompakter Projektname, Links zu Hilfe & Dokumentation, Quellen,
+  Quellcode, Seitenanpassung und Rechtlichem; Datenstand und Versionsstempel bleiben sichtbar.
+  Ausführliche Quellenangaben und die Methode stehen auf der vorhandenen Erklärseite. Kein neuer
+  Hauptnavigationsreiter. Ein Inhaltsverzeichnis aus normalen Sprunglinks erschließt die Dokumentation.
+
 ## Sprache im UI
 
 Deutsch, Sie-freie Sachsprache („Vorschau erstellen", nicht „Jetzt starten!"). Aktive

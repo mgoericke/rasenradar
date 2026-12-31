@@ -788,49 +788,26 @@ h2 { font-size: 1.35rem; }
 .meetings .date { color: var(--ink-mute); font-size: .9rem; }
 .meetings .venue { color: var(--ink-soft); }
 
-/* site footer: the way to the secondary pages, where the data source is credited, site identity */
+/* Compact site footer: secondary navigation and data status, detailed credits on the help page. */
 .site-footer { border-top: 1px solid var(--line); margin-top: 1rem; }
-.site-footer-inner { max-width: 1280px; padding: 2rem clamp(1rem, 4vw, 3rem) 2.5rem; }
-.footer-top { display: grid; gap: .6rem; }
-.footer-links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
-.footer-links a { color: var(--ink-soft); font-weight: 500; font-size: .92rem; }
-.footer-links a:hover, .footer-links a.is-active { color: var(--ink); }
-.provenance { margin: 0; color: var(--ink-mute); font-size: .85rem; max-width: 62ch; }
-.provenance a { color: var(--ink-soft); border-bottom: 1px solid var(--line); }
-.provenance a:hover { color: var(--ink); border-color: var(--ink); }
+.site-footer-inner { max-width: 1280px; margin-inline: auto; padding: 1.25rem clamp(1rem, 4vw, 3rem); }
+.footer-top { display: grid; gap: .65rem; }
+.footer-tagline { margin: 0; color: var(--ink-mute); font-size: .85rem; }
+.footer-tagline strong { color: var(--ink); }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+.footer-links a, .footer-links button { color: var(--ink-soft); font-weight: 500; font-size: .92rem; }
+.footer-links a:hover, .footer-links a.is-active, .footer-links button:hover { color: var(--ink); }
+.footer-links .customize-open { margin: 0; }
+.provenance { margin: 0; color: var(--ink-mute); font-size: .85rem; }
 .provenance.is-stale { color: var(--loss); }
-
-/* identity + contact/project columns, side by side, weighted so the wordmark reads first */
-.footer-main {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 3rem;
-  margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--line);
+.footer-bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
+  margin-top: .9rem; padding-top: .7rem; border-top: 1px solid var(--line);
 }
-.footer-identity { flex: 1 1 260px; max-width: 340px; }
-.footer-wordmark {
-  font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: 0;
-  color: var(--ink); margin: 0 0 .35rem;
-}
-.footer-tagline { margin: 0; color: var(--ink-mute); font-size: .85rem; line-height: 1.5; }
-.footer-columns { display: flex; flex-wrap: wrap; gap: 2.5rem 3rem; }
-.footer-col { color: var(--ink-mute); font-size: .85rem; line-height: 1.7; min-width: 10rem; }
-.footer-col p { margin: 0; }
-.footer-sources { flex: 1 1 22rem; max-width: 34rem; }
-.footer-sources p + p { margin-top: .35rem; }
-.footer-heading {
-  font-family: var(--display); font-weight: 700; font-size: 1.1rem; letter-spacing: 0;
-  color: var(--ink-soft); margin-bottom: .5rem !important;
-}
-.footer-col a { color: var(--ink-mute); border-bottom: 1px solid var(--line); }
-.footer-col a:hover { color: var(--ink); border-color: var(--ink); }
-.repo-link { display: inline-flex; align-items: center; gap: .35rem; border-bottom: none !important; }
-.repo-link svg { flex-shrink: 0; }
-
-.footer-legal { margin: 2rem 0 0; color: var(--ink-mute); font-size: .8rem; }
-.footer-legal a { border-bottom: 1px solid var(--line); }
-.footer-legal a:hover { color: var(--ink); border-color: var(--ink); }
-.footer-build { margin: .35rem 0 0; color: var(--ink-mute); font-size: .75rem; font-variant-numeric: tabular-nums; }
-.footer-build a { color: inherit; border-bottom: 1px solid var(--line); }
-.footer-build a:hover { color: var(--ink); border-color: var(--ink); }
+.footer-legal { margin: 0; color: var(--ink-mute); font-size: .8rem; }
+.footer-build { margin: 0; color: var(--ink-mute); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.footer-legal a, .footer-build a { color: inherit; border-bottom: 1px solid var(--line); }
+.footer-legal a:hover, .footer-build a:hover { color: var(--ink); border-color: var(--ink); }
 
 @media (prefers-reduced-motion: no-preference) {
   .fixture, .pill, .pager a { transition: background-color .12s ease, border-color .12s ease; }
@@ -1144,16 +1121,18 @@ button.link-button { font: inherit; font-weight: 500; color: var(--ink); cursor:
 
 /* Spec 05, step 9: the static "So entsteht eine Prognose" page */
 .how-it-works .intro { font-size: 1.05rem; max-width: 70ch; margin: 0 0 2rem; color: var(--ink-soft); }
-.role-flow { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin-bottom: 2.2rem; }
+.role-flow { display: flex; margin-top: 1rem; flex-direction: column; align-items: center; gap: .6rem; margin-bottom: 2.2rem; }
 .role-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; width: 100%; }
 @media (max-width: 800px) { .role-row { grid-template-columns: 1fr; } }
 .role-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; }
 .role-card.wide { width: 100%; max-width: 640px; }
-.role-card h2 { font-size: 1.4rem; margin-bottom: .35rem; }
+.role-card h3 { font-size: 1.4rem; margin-bottom: .35rem; }
 .role-card p { color: var(--ink-soft); font-size: .92rem; margin: 0; }
 .role-note { font-size: .82rem; margin: 0; }
 .role-arrow { font-size: 1.3rem; color: var(--ink-mute); line-height: 1; }
-.how-it-works-section { margin-top: 2rem; max-width: 70ch; }
+.help-toc { display: flex; flex-wrap: wrap; gap: .5rem 1rem; max-width: 70ch; padding-block: .75rem; border-block: 1px solid var(--line); }
+.help-toc a, .how-it-works-section a { text-decoration: underline; text-underline-offset: .15em; }
+.how-it-works-section { scroll-margin-top: 6rem; margin-top: 2rem; max-width: 70ch; }
 .how-it-works-section h2 { font-size: 1.6rem; margin-bottom: .5rem; }
 .how-it-works-section p { color: var(--ink-soft); }
 .how-it-works-section p + p { margin-top: .8rem; }
@@ -1977,7 +1956,7 @@ details.round > summary:focus-visible { outline: 2px solid var(--ink); outline-o
   .theme-menu > summary { width: 2.75rem; height: 2.75rem; }
   .theme-options button { min-height: 2.75rem; }
   .site-search input { height: 2.75rem; }
-  .footer-links a, .repo-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .footer-links a, .footer-links button, .footer-legal a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
 /* the phone's search magnifier stays square, the same size as the other header switches */
 @media (max-width: 560px) {
