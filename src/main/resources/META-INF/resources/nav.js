@@ -17,10 +17,6 @@
 // The head script applies the stored choice before the first paint; this wires up the menu.
 (function () {
   function stored() { try { return localStorage.getItem('rr-theme') || 'system'; } catch (e) { return 'system'; } }
-  function apply(choice) {
-    if (choice === 'light' || choice === 'dark') document.documentElement.dataset.theme = choice;
-    else delete document.documentElement.dataset.theme;
-  }
   function setUp() {
     var menu = document.querySelector('.theme-menu');
     if (!menu || menu.dataset.ready) return;
@@ -34,7 +30,7 @@
       b.addEventListener('click', function () {
         var choice = b.dataset.themeChoice;
         try { if (choice === 'system') localStorage.removeItem('rr-theme'); else localStorage.setItem('rr-theme', choice); } catch (e) {}
-        apply(choice);
+        window.rrApplyTheme(choice);
         mark();
         menu.open = false;
         menu.querySelector('summary').focus();
@@ -860,4 +856,67 @@ document.addEventListener('click', function (e) {
   });
   document.addEventListener('DOMContentLoaded', init);
   document.addEventListener('htmx:afterSettle', init);
+})();
+
+// Help stays indexable at its own URL; ordinary links are progressively enhanced to a native dialog.
+// Fetch the canonical page once per opening and reuse its article, so there is only one source of truth.
+(function () {
+  var helpPath = '/so-entsteht-eine-prognose';
+  var generation = 0;
+  function showSection(dialog, hash) {
+    var content = dialog.querySelector('[data-help-content]');
+    if (!hash) { content.scrollTop = 0; return; }
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return; }
+    var section = Array.from(content.querySelectorAll('[id]')).find(function (el) { return el.id === id; });
+    if (section) content.scrollTop += section.getBoundingClientRect().top - content.getBoundingClientRect().top - 12;
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest('a[href]');
+    if (!link || link.matches('.term[role="button"]') || link.hasAttribute('data-help-standalone') || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    var dialog = document.querySelector('[data-help-dialog]');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    var href = link.getAttribute('href');
+    if (dialog.open && dialog.contains(link) && href.charAt(0) === '#') {
+      e.preventDefault();
+      showSection(dialog, href);
+      return;
+    }
+    var url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== helpPath || location.pathname === helpPath) return;
+    if (dialog.open && dialog.contains(link)) {
+      e.preventDefault();
+      showSection(dialog, url.hash);
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation(); // Handle before htmx's boosted link.
+    var content = dialog.querySelector('[data-help-content]');
+    var standalone = dialog.querySelector('[data-help-standalone]');
+    standalone.href = url.pathname + url.hash;
+    var run = ++generation;
+    content.innerHTML = '<p role="status">Dokumentation wird geladen …</p>';
+    dialog.showModal();
+    fetch(helpPath, { headers: { Accept: 'text/html' } }).then(function (response) {
+      if (!response.ok) throw new Error('Documentation unavailable');
+      return response.text();
+    }).then(function (html) {
+      if (run !== generation || !dialog.open || !dialog.isConnected) return;
+      var article = new DOMParser().parseFromString(html, 'text/html').querySelector('.how-it-works');
+      if (!article) throw new Error('Documentation article missing');
+      content.replaceChildren(document.importNode(article, true));
+      showSection(dialog, url.hash);
+    }).catch(function () {
+      if (run === generation && dialog.open && dialog.isConnected) {
+        dialog.close();
+        location.assign(url.href);
+      }
+    });
+  }, true);
+  document.addEventListener('close', function (e) {
+    if (!e.target.matches('[data-help-dialog]')) return;
+    generation++;
+    e.target.querySelector('[data-help-content]').replaceChildren();
+  }, true);
 })();

@@ -24,7 +24,7 @@ public final class Glossary {
         add("tendenz", "Tendenz",
                 "Der Ausgang, den die KI für am wahrscheinlichsten hält – Heimsieg, Unentschieden oder Auswärtssieg –, unabhängig vom genauen Ergebnis.");
         add("sicherheit", "Sicherheit",
-                "Wie wahrscheinlich die KI ihre eigene Tendenz hält, in Prozent. 44 % heißt: etwas wahrscheinlicher als jede der beiden anderen – sicher ist das nicht.");
+                "Berechnete Wahrscheinlichkeit der Tendenz, bei ausgefallenen Bewertern entsprechend reduziert. Sie ist keine Garantie.");
         add("trefferquote", "Trefferquote",
                 "Der Anteil der Vorschauen, deren Tendenz eingetroffen ist. Es zählen nur endgültige Ergebnisse.");
         add("reine-statistik", "Reine Statistik",
