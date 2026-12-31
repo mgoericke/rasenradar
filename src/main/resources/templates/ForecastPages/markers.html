@@ -8,6 +8,6 @@
       title="KI-Richtwert {m.expectedScore}: {#if m.hit}Tendenz getroffen{#else}Tendenz daneben{/if}"><span class="sr-only">KI-Vorschau: {#if m.hit}Tendenz getroffen{#else}Tendenz daneben{/if}</span></span>
 {#else}
 <span id="forecast-marker-{m.matchId}" hx-swap-oob="true" class="forecast-marker"
-      title="KI-Richtwert {m.expectedScore}: Tendenz zum {m.tendency}, Wahrscheinlichkeit {m.probabilityPercent} %"><span class="sr-only">KI-Richtwert </span>{m.expectedScore}<span class="sr-only">, Tendenz zum {m.tendency}, {m.probabilityPercent} %</span></span>
+      title="KI-Richtwert {m.expectedScore}: Tendenz zum {m.tendency}, Wahrscheinlichkeit {m.probabilityPercent} %"><span class="sr-only">KI-Richtwert </span><span class="marker-kind" aria-hidden="true">KI</span>{m.expectedScore}<span class="sr-only">, Tendenz zum {m.tendency}, {m.probabilityPercent} %</span></span>
 {/if}
 {/for}
