@@ -4,38 +4,45 @@
 {#body}
 <section class="matchday">
   <div class="matchday-head">
-    <h1 class="matchday-title"><span class="number">{page.number}.</span> Spieltag</h1>
-    <p class="matchday-season">{page.nav.leagueName} {page.season}{#if page.dateRange} · {page.dateRange}{/if}</p>
-    <p class="matchday-actions">
-      {#if page.nav.forecastSupported}
-      <a class="link-button ai" href="/{page.nav.leagueShortcut}/{page.seasonYear}/{page.number}/forecasts">KI-Vorschau zum Spieltag</a>
-      {/if}
-      <a class="link-button" href="/{page.nav.leagueShortcut}/torschuetzen">Torschützenliste</a>
-      {#if page.nav.leagueShortcut == 'bl1' || page.nav.leagueShortcut == 'bl2' || page.nav.leagueShortcut == 'ucl'}<a class="link-button" href="/{page.nav.leagueShortcut}/saison">Saison in Zahlen</a>{/if}
-      {#if page.days}<button type="button" class="link-button print-button" data-print>Spieltag drucken</button>{/if}
-      {! stories r038/r052: the dark stage in full size; nav.js shows the buttons, without script there is nothing to open !}
-      {#if page.days}<button type="button" class="link-button" data-sofa-open hidden>Sofa-Modus</button>{/if}
-      {#if page.days}<button type="button" class="link-button" data-replay-open="/{page.nav.leagueShortcut}/konferenz" hidden>Konferenz nachspielen</button>{/if}
-    </p>
-    {! the matches come first: one tool row — the matchday step on the left, how the list shows on the right !}
-    <div class="md-toolbar">
-      <nav class="pager" aria-label="Spieltag wechseln">
-        {! on phones only the arrows show; the words stay for screen readers !}
-        {#if page.prevLink}<a href="{page.prevLink}" rel="prev">‹<span class="pager-word">Vorheriger</span></a>{#else}<span class="disabled">‹<span class="pager-word">Vorheriger</span></span>{/if}
-        {#if page.nextLink}<a href="{page.nextLink}" rel="next"><span class="pager-word">Nächster</span>›</a>{#else}<span class="disabled"><span class="pager-word">Nächster</span>›</span>{/if}
+    <div class="md-heading">
+      <h1 class="matchday-title"><span class="number">{page.number}.</span> Spieltag</h1>
+      <nav class="pager md-pager" aria-label="Spieltag wechseln">
+        {#if page.prevLink}<a href="{page.prevLink}" rel="prev" aria-label="Vorheriger Spieltag" title="Vorheriger Spieltag">‹</a>{#else}<span class="disabled" aria-hidden="true">‹</span>{/if}
+        {#if page.nextLink}<a href="{page.nextLink}" rel="next" aria-label="Nächster Spieltag" title="Nächster Spieltag">›</a>{#else}<span class="disabled" aria-hidden="true">›</span>{/if}
       </nav>
+    </div>
+    <p class="matchday-season">{page.nav.leagueName} {page.season}{#if page.dateRange} · {page.dateRange}{/if}</p>
+    <div class="md-actions">
+      {#if page.nav.forecastSupported}
+      <a class="link-button ai md-primary" href="/{page.nav.leagueShortcut}/{page.seasonYear}/{page.number}/forecasts">KI-Vorschau <span class="md-primary-extra">zum Spieltag</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      {/if}
       {#if page.days}
-      {! story r086: one line per match; nav.js remembers the choice in this browser, without script the list stays !}
-      <p class="seg view-choice" role="group" aria-label="Darstellung der Spiele">
-        <button type="button" data-view-choice="liste" aria-pressed="true">Liste</button><button type="button" data-view-choice="kompakt" aria-pressed="false">Kompakt</button>
-      </p>
+      <details class="md-round-menu md-view-menu" data-md-menu>
+        <summary class="link-button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-5 0v6"/></svg>Ansicht</summary>
+        <div class="md-round-panel">
+          <p class="md-round-label">Spiele darstellen</p>
+          <div class="seg view-choice" role="group" aria-label="Darstellung der Spiele">
+            <button type="button" data-view-choice="liste" aria-pressed="true">Liste</button><button type="button" data-view-choice="kompakt" aria-pressed="false">Kompakt</button>
+          </div>
+          {#if page.tension}
+          <p class="md-round-label">Reihenfolge</p>
+          <div class="seg sort-choice" role="group" aria-label="Reihenfolge der Spiele" hidden>
+            <button type="button" data-sort-choice="tag" aria-pressed="true">Nach Tag</button><button type="button" data-sort-choice="spannung" aria-pressed="false">Spannendste zuerst</button>
+          </div>
+          {/if}
+        </div>
+      </details>
       {/if}
-      {#if page.tension}
-      {! story r073: the order of the list, kept in this browser only (rr-sort); without script the days stay !}
-      <p class="seg sort-choice" role="group" aria-label="Reihenfolge der Spiele" hidden>
-        <button type="button" data-sort-choice="tag" aria-pressed="true">Nach Tag</button><button type="button" data-sort-choice="spannung" aria-pressed="false">Spannendste zuerst</button>
-      </p>
-      {/if}
+      <details class="md-round-menu" data-md-menu>
+        <summary class="link-button"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>Mehr</summary>
+        <div class="md-round-panel md-action-menu">
+          <a href="/{page.nav.leagueShortcut}/torschuetzen">Torschützenliste</a>
+          {#if page.nav.leagueShortcut == 'bl1' || page.nav.leagueShortcut == 'bl2' || page.nav.leagueShortcut == 'ucl'}<a href="/{page.nav.leagueShortcut}/saison">Saison in Zahlen</a>{/if}
+          {#if page.days}<button type="button" class="print-button" data-print>Spieltag drucken</button>{/if}
+          {#if page.days}<button type="button" data-sofa-open hidden>Sofa-Modus</button>{/if}
+          {#if page.days}<button type="button" data-replay-open="/{page.nav.leagueShortcut}/konferenz" hidden>Konferenz nachspielen</button>{/if}
+        </div>
+      </details>
     </div>
   </div>
 
@@ -66,10 +73,16 @@
       </a>
       {! story r053: the course of a finished match; a tap opens the goals (minute, scorer, own goal or penalty) !}
       {#let line=page.leadLineOf(m.id)}{#if line}{#leadLine line=line /}{/if}{/let}
-      {#let t=page.tensionOf(m.id)}{#if t}<p class="tension"><span class="tension-steps" aria-hidden="true">{#for i in 5}<span{#if i <= t} class="on"{/if}></span>{/for}</span><span class="tension-label">Spannung</span><span class="sr-only"> {t} von 5</span></p>{/if}{/let}
-      {! story r034: the line is there from the start, so the value fills it without moving anything !}
+      {#let t=page.tensionOf(m.id) stake=page.stakeOf(m.id)}
+      {#if t || stake}
+      <div class="fixture-context">
+        {#if t}<p class="tension"><span class="tension-steps" aria-hidden="true">{#for i in 5}<span{#if i <= t} class="on"{/if}></span>{/for}</span><span class="tension-label">Spannung</span><span class="sr-only"> {t} von 5</span></p>{/if}
+        {#if stake}<p class="stakes">{stake}</p>{/if}
+      </div>
+      {/if}
+      {/let}
+      {! the line is there from the start, so the value fills it without moving anything !}
       {#if page.weatherOf(m.id)}<p class="fixture-weather-line"><span id="weather-{m.id}" class="fixture-weather"></span></p>{/if}
-      {#let stake=page.stakeOf(m.id)}{#if stake}<p class="stakes"><span class="muted">Es geht um:</span> {stake}</p>{/if}{/let}
       {#if page.current && !m.played && !m.live}<p class="good-for" hidden></p>{/if}
       {#if !m.played && !m.live}<button type="button" class="star" data-star="{m.id}" aria-pressed="false" aria-label="{m.homeShort} – {m.awayShort} beobachten" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14.2l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>{/if}
     </li>

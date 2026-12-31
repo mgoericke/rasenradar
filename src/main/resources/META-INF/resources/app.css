@@ -1222,17 +1222,41 @@ body:has(.help-dialog[open]) { overflow: hidden; }
   .matchday-actions::-webkit-scrollbar { display: none; }
   .matchday-actions .link-button { flex: none; }
 }
-/* one tool row above the matches: the matchday step on the left, the view (and order) on the right */
-.md-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-top: .9rem; }
-.md-toolbar .pager { margin: 0; gap: .5rem; }
-.md-toolbar .pager > * { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.5rem; padding: 0 .8rem; border: 1px solid var(--line); border-radius: 8px; white-space: nowrap; }
-.md-toolbar .pager a:hover { border-color: var(--ink); }
-.md-toolbar .view-choice, .md-toolbar .sort-choice { margin: 0; }
-.md-toolbar .sort-choice { order: 1; }
+/* League matchday: browse rounds next to the heading, keep optional tools behind disclosures. */
+.md-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.md-heading .matchday-title { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+.md-heading .md-pager { flex: none; margin: 0; gap: .35rem; }
+.md-pager > * { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; font-size: 1.65rem; line-height: 1; border: 1px solid var(--line); border-radius: 8px; }
+.md-pager .disabled { opacity: .5; }
+.md-actions { position: relative; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+.md-actions .link-button { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2.75rem; padding: 0 .7rem; font-size: .9rem; white-space: nowrap; }
+.md-actions .md-primary { margin-right: auto; font-weight: 700; }
+.md-round-menu { flex: none; }
+.md-view-menu { display: none; }
+.js .md-view-menu { display: block; }
+.md-round-menu > summary { cursor: pointer; list-style: none; }
+.md-round-menu > summary::-webkit-details-marker { display: none; }
+.md-round-menu > summary::after { content: ""; width: .38rem; height: .38rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.md-round-menu[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.md-round-menu > summary:hover, .md-round-menu[open] > summary { border-color: var(--ink); }
+.md-round-panel { position: absolute; z-index: 15; top: calc(100% + .35rem); right: 0; width: min(19rem, 100%); padding: .8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.md-round-label { color: var(--ink-soft); font-size: .8rem; margin: 0 0 .35rem; }
+.md-round-panel .seg { margin: 0; max-width: 100%; }
+.md-round-panel .seg button { white-space: nowrap; padding-inline: .62rem; }
+.md-round-panel .seg + .md-round-label { margin-top: .75rem; }
+.md-action-menu { padding: .35rem; }
+.md-action-menu > :is(a, button) { display: flex; width: 100%; align-items: center; min-height: 2.75rem; padding: .55rem .65rem; border: 0; border-radius: 5px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.md-action-menu > :is(a, button):hover { background: var(--surface); }
+.md-action-menu > [hidden], .md-action-menu > .print-button { display: none; }
+.js .md-action-menu > .print-button { display: flex; }
+.matchday-head:has(.md-heading) ~ [data-watch-root] > .day:first-child { margin-top: 1.2rem; }
 @media (max-width: 560px) {
-  .md-toolbar .pager > * { justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0; font-size: 1.35rem; }
-  .pager-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
+  .md-heading .matchday-title { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+  .md-primary-extra { display: none; }
+  .md-actions { gap: .4rem; }
+  .md-actions .link-button { padding-inline: .55rem; }
+  }
+@media print { .md-actions, .md-pager { display: none !important; } }
 
 /* existing forecasts, composed into the matchday pages via htmx fragments */
 .forecast-summary { display: flex; align-items: center; justify-content: center; gap: .8rem; flex-wrap: wrap; margin: .8rem 0 0; }
@@ -1244,6 +1268,8 @@ body:has(.help-dialog[open]) { overflow: hidden; }
   border-bottom: 1px dotted var(--ink-mute); cursor: help;
 }
 .forecast-marker.is-empty { display: none; }
+.forecast-marker:has(.marker-kind) { color: var(--ki); border-color: var(--ki); text-align: center; line-height: 1.25; }
+.marker-kind { display: block; font-size: .63rem; font-weight: 700; line-height: 1; }
 /* story r012: settled, the marker is only a dot — filled when the tendency was right, an empty ring when not */
 .forecast-marker.is-settled { border: 0; width: .55rem; height: .55rem; border-radius: 50%; border: 1.5px solid var(--ink-mute); vertical-align: middle; margin-left: .3rem; }
 .forecast-marker.is-settled.is-hit { background: var(--win); border-color: var(--win); }
@@ -1614,7 +1640,14 @@ body:has(.help-dialog[open]) { overflow: hidden; }
 /* the cup prints the round that is open — "Runde drucken" — without the other rounds, the funnel and the surprises */
 @media print { .knockout .round:not([open]), .knockout .funnel-block, .knockout .upsets, .knockout #cup-stage, .knockout .knockout-rail, .groups #cup-stage, .groups .knockout-rail, .knockout .cup-field, .knockout .season-chips, .knockout .watched { display: none !important; } }
 /* story r070: "Es geht um" under an open match — from the table as it stands, plain ink */
-.fixtures > li:has(> .stakes) { flex-wrap: wrap; }
+.fixtures > li:has(> .stakes), .fixtures > li:has(> .fixture-context) { flex-wrap: wrap; }
+.fixture-context { order: 2; flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: .22rem .7rem; padding: 0 .9rem .5rem 4.85rem; }
+.fixture-context .tension, .fixture-context .stakes { flex-basis: auto; margin: 0; padding: 0; font-size: .78rem; color: var(--ink-soft); }
+.fixture-context .stakes { flex: 1 1 12rem; }
+.fixture-context .tension-steps span { width: .44rem; height: .33rem; }
+.fixture-context .tension-steps span.on { background: var(--ink-soft); border-color: var(--ink-soft); }
+.rr-compact .matchday .fixture-context { display: none; }
+@media (max-width: 560px) { .fixture-context { padding-inline: .9rem; gap: .2rem .65rem; } }
 .stakes { order: 3; flex-basis: 100%; margin: -.35rem 0 0; padding: 0 .9rem .55rem 4.85rem; font-size: .85rem; }
 .stakes + .good-for { margin-top: -.45rem; }
 @media (max-width: 560px) { .stakes { padding-left: .9rem; } }

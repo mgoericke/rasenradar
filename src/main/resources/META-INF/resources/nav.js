@@ -153,6 +153,25 @@
   document.addEventListener('htmx:afterSettle', mark);
 })();
 
+// Matchday disclosures: keep at most one open, dismiss on outside click or Escape.
+(function () {
+  document.addEventListener('click', function (e) {
+    var menu = e.target.closest('[data-md-menu]');
+    document.querySelectorAll('[data-md-menu][open]').forEach(function (other) {
+      if (other !== menu) other.open = false;
+    });
+    if (menu && e.target.closest('.md-round-panel a, .md-round-panel button')) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var menu = e.target.closest('[data-md-menu][open]');
+    if (menu) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+})();
+
 // Story r028: "Spieltag drucken" opens the browser's print dialog; the print stylesheet in app.css
 // turns the matchday page into a plain A4 sheet (Ctrl+P gives the same sheet).
 document.addEventListener('click', function (e) {
