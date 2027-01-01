@@ -30,8 +30,13 @@
   {/if}
 
   {#if page.older}
-  <section class="older">
+  <section class="older forecast-history">
     <h2>Frühere Vorschauen</h2>
+    <div class="forecast-history-chart" hidden>
+      <h3>Entwicklung der Wahrscheinlichkeiten</h3>
+      <p class="muted history-chart-caption">In der Reihenfolge der erstellten Vorschauen.</p>
+      <div class="forecast-history-plot"><canvas aria-label="Wahrscheinlichkeiten der Vorschauen in zeitlicher Reihenfolge. Die genauen Werte stehen in der Liste." role="img"></canvas></div>
+    </div>
     {#for f in page.older}
     <details class="older-forecast">
       <summary><span class="muted">{f.createdAt}</span> {#if f.backtest}<span class="backtest-badge">Rücktest</span> {/if}Ergebnis {f.expectedScore}, Tendenz {f.tendency} ({f.homeWin}/{f.draw}/{f.awayWin}), Sicherheit {f.confidencePercent} %{#if f.revised} <span class="objection-badge">Einwand</span>{/if}{#if f.contrarian} <span class="contrarian-badge">Gegen den Strom</span>{/if}</summary>
@@ -42,4 +47,8 @@
   {/if}
 </article>
 {/body}
+{#scripts}
+<script src="/vendor/chart-4.5.1.umd.min.js"></script>
+<script src="/forecast.js?v={assetVersion}"></script>
+{/scripts}
 {/include}

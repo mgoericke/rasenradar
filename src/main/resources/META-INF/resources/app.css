@@ -2165,3 +2165,87 @@ details.round > summary:focus-visible { outline: 2px solid var(--ink); outline-o
   .view-switch { display: none !important; }
 }
 @media print { .thumb-bar { display: none !important; } }
+
+/* Forecast dashboard: probabilities and evidence are separate from the narrative. */
+/* Shared outcome palette, inherited by the current forecast and its history.
+   Keep the KI accent muted so the turf palette remains dominant in both themes. */
+.forecast-detail {
+  --prob-home: color-mix(in srgb, var(--turf-b) 55%, var(--ink-soft));
+  --prob-draw: var(--draw);
+  --prob-away: color-mix(in srgb, var(--ki) 35%, var(--ink-soft));
+  --forecast-ki: color-mix(in srgb, var(--ki) 55%, var(--ink));
+  --forecast-tint: color-mix(in srgb, var(--mow-a) 35%, var(--surface));
+}
+.forecast-dashboard h2 { font-size: 1.45rem; }
+.forecast-overview { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr); gap: 1.5rem; align-items: start; }
+.forecast-dashboard .forecast-head { display: block; max-width: none; margin: 0; padding: 1.1rem; border-radius: 10px; background: var(--forecast-tint); border: 1px solid var(--line); }
+.forecast-dashboard .forecast-headline { align-items: center; text-align: center; }
+.forecast-dashboard .headline-label { color: var(--ink-soft); }
+.forecast-scoreline { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: .55rem; width: 100%; }
+.forecast-scoreline > span { font-size: .88rem; font-weight: 600; overflow-wrap: anywhere; }
+.forecast-dashboard .headline-score { color: var(--forecast-ki); font-size: clamp(2.7rem,5vw,3.8rem); white-space: nowrap; }
+.forecast-dashboard .forecast-outcome { display: flex; justify-content: space-between; align-items: start; gap: .6rem; padding: .8rem 0 0; margin-top: .9rem; border: 0; border-top: 1px solid var(--line); }
+.forecast-dashboard .confidence { flex: 0 1 43%; margin: 0; }
+.confidence-track, .evidence-track, .probability-track { display: block; height: .42rem; border-radius: 10px; background: var(--line); overflow: hidden; }
+.confidence-track { margin-top: .35rem; }
+.confidence-track > span, .evidence-track > span, .probability-track > span { display: block; height: 100%; background: var(--forecast-ki); border-radius: inherit; }
+.probability-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .85rem; }
+.probability-heading h2 { margin: 0; }
+.probability-switch { display: inline-flex; gap: 2px; padding: 2px; background: var(--ground); border: 1px solid var(--line); border-radius: 8px; }
+.probability-switch[hidden] { display: none; }
+.probability-switch button { display: grid; place-items: center; width: 44px; height: 44px; background: transparent; color: var(--ink-soft); border: none; border-radius: 5px; cursor: pointer; }
+.probability-switch button[aria-pressed="true"] { background: var(--mow-a); color: var(--ink); }
+.probability-switch svg { width: 20px; height: 20px; }
+.probability-chart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1rem; }
+.probability-ring { width: min(100%, 10rem); aspect-ratio: 1; justify-self: center; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--prob-home) 0 var(--p-home), var(--prob-draw) var(--p-home) calc(var(--p-home) + var(--p-draw)), var(--prob-away) calc(var(--p-home) + var(--p-draw)) 100%); }
+.ring-center { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 73%; height: 73%; background: var(--surface); border-radius: 50%; text-align: center; }
+.ring-center strong { font: 800 1.3rem/1.1 var(--display); }
+.ring-center span { color: var(--ink-soft); font-size: .72rem; }
+.probability-rows { display: grid; gap: .55rem; }
+.probability-row { --prob-color: var(--prob-home); display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .18rem .4rem; align-items: center; }
+.probability-row.draw { --prob-color: var(--prob-draw); }
+.probability-row.away { --prob-color: var(--prob-away); }
+.probability-name { display: flex; gap: .4rem; align-items: center; font-size: .9rem; }
+.probability-name::before { content: ''; width: .65rem; height: .65rem; flex: 0 0 .65rem; border-radius: 2px; background: var(--prob-color); }
+.probability-row strong { font: 800 1.4rem/1 var(--display); }
+.probability-track { grid-column: 1 / -1; height: .65rem; background: var(--ground); }
+.probability-track > span { background: var(--prob-color); }
+.probability-axis { display: flex; justify-content: space-between; font-size: .72rem; color: var(--ink-mute); }
+[data-probability-view="ring"] .probability-track, [data-probability-view="ring"] .probability-axis { display: none; }
+[data-probability-view="bars"] .probability-chart { grid-template-columns: 1fr; }
+[data-probability-view="bars"] .probability-ring { display: none; }
+.forecast-evidence { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.15rem; }
+.forecast-evidence h2 { margin: 0 0 .75rem; }
+.evidence-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; align-items: start; }
+.evidence-item { min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: .8rem; }
+.evidence-item summary { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem .4rem; cursor: pointer; list-style: none; }
+.evidence-item summary::-webkit-details-marker, .evidence-review summary::-webkit-details-marker { display: none; }
+.evidence-title { font-weight: 700; }
+.evidence-item summary::after { content: '+'; grid-column: 2; grid-row: 1; font-weight: 700; color: var(--ink-soft); }
+.evidence-item[open] summary::after { content: '−'; }
+.evidence-lean, .evidence-confidence { grid-column: 1 / -1; color: var(--ink-soft); font-size: .85rem; }
+.evidence-item.is-failed .evidence-lean { color: var(--loss); }
+.evidence-confidence { display: flex; align-items: center; gap: .45rem; }
+.evidence-track { flex: 1; }
+.evidence-item p, .evidence-review p { font-size: .92rem; margin: .7rem 0 0; }
+.evidence-caption { font-size: .82rem; margin: .55rem 0; }
+.evidence-review { padding: .65rem .8rem; background: var(--ground); border-radius: 8px; border-left: 3px solid var(--line); }
+.evidence-review.accepted { border-left-color: var(--win); }
+.evidence-review.objection { border-left-color: var(--loss); }
+.evidence-review summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; cursor: pointer; list-style: none; font-size: .9rem; }
+.evidence-review summary strong::after { content: ' +'; }
+.evidence-review[open] summary strong::after { content: ' −'; }
+.forecast-history-chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: .75rem 0; }
+.forecast-history-chart h3 { font-size: 1.25rem; margin: 0 0 .25rem; }
+.history-chart-caption { font-size: .82rem; margin: 0 0 .6rem; }
+.forecast-history-plot { height: 220px; position: relative; }
+@media (max-width: 740px) {
+  .forecast-overview { grid-template-columns: 1fr; gap: 1rem; }
+  .forecast-dashboard .forecast-head { padding: .85rem; }
+  .probability-chart { grid-template-columns: minmax(0,.8fr) minmax(0,1fr); gap: .75rem; }
+  .ring-center strong { font-size: 1.1rem; }
+  .evidence-grid { grid-template-columns: 1fr; gap: .4rem; }
+  .evidence-item { padding: .65rem .75rem; }
+  .evidence-item summary { min-height: 2rem; }
+  .forecast-history-plot { height: 190px; }
+}

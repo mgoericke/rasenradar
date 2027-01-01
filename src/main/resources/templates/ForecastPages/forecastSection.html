@@ -1,29 +1,38 @@
 {! One forecast, fully rendered: reused for the latest forecast and for each earlier one in the history (spec 05). !}
-<section class="forecast">
-  <header class="forecast-head">
-    <div class="forecast-headline" title="Das wahrscheinlichste Ergebnis innerhalb der Tendenz, berechnet aus den erwarteten Toren beider Mannschaften">
-      <span class="headline-label">KI-Richtwert</span>
-      <strong class="headline-score">{f.expectedScore}</strong>
-      {#if f.backtest}<span class="backtest-badge">Rücktest</span>{/if}
-    </div>
-    <div class="forecast-outcome">
-      <div class="tendency {f.tendencyClass}"><span class="headline-label">{#term key="tendenz"}Tendenz{/term}</span><strong>{f.tendency}</strong></div>
-      <div class="confidence">{#term key="sicherheit"}Sicherheit{/term} <strong>{f.confidencePercent} %</strong></div>
-    </div>
-  </header>
-
-  <div class="forecast-probabilities">
-    <div class="bars" aria-hidden="true">
-      <span class="bar home" style="flex-basis: {f.homeWin}%"></span>
-      <span class="bar draw" style="flex-basis: {f.draw}%"></span>
-      <span class="bar away" style="flex-basis: {f.awayWin}%"></span>
-    </div>
-    <div class="probability-legend" aria-label="Wahrscheinlichkeiten">
-      <div class="home" title="{homeTeam}"><strong>{f.homeWin} %</strong><span>Heimsieg</span></div>
-      <div class="draw"><strong>{f.draw} %</strong><span>Remis</span></div>
-      <div class="away" title="{awayTeam}"><strong>{f.awayWin} %</strong><span>Auswärtssieg</span></div>
-    </div>
-    <a class="probability-help" href="/so-entsteht-eine-prognose#wahrscheinlichkeiten">Wie werden die Werte berechnet?</a>
+<section class="forecast forecast-dashboard" data-created="{f.createdAt}" data-home="{f.homeWin}" data-draw="{f.draw}" data-away="{f.awayWin}" data-backtest="{f.backtest}">
+  <div class="forecast-overview">
+    <header class="forecast-head">
+      <div class="forecast-headline" title="Das wahrscheinlichste Ergebnis innerhalb der Tendenz, berechnet aus den erwarteten Toren beider Mannschaften">
+        <span class="headline-label">KI-Richtwert</span>
+        <div class="forecast-scoreline"><span>{homeTeam}</span><strong class="headline-score">{f.expectedScore}</strong><span>{awayTeam}</span></div>
+        {#if f.backtest}<span class="backtest-badge">Rücktest</span>{/if}
+      </div>
+      <div class="forecast-outcome">
+        <div class="tendency {f.tendencyClass}"><span class="headline-label">{#term key="tendenz"}Tendenz{/term}</span><strong>{f.tendency}</strong></div>
+        <div class="confidence">{#term key="sicherheit"}Sicherheit{/term} <strong>{f.confidencePercent} %</strong>
+          <div class="confidence-track" aria-hidden="true"><span style="width:{f.confidencePercent}%"></span></div>
+        </div>
+      </div>
+    </header>
+    <section class="forecast-probabilities" data-probability-view="ring" style="--p-home:{f.homeWin}%;--p-draw:{f.draw}%">
+      <div class="probability-heading">
+        <h2>Wahrscheinlichkeiten</h2>
+        <div class="probability-switch" hidden aria-label="Diagrammdarstellung">
+          <button type="button" data-chart-view="ring" aria-pressed="true" title="Ringdiagramm" aria-label="Ringdiagramm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5.7 5.7"/></svg></button>
+          <button type="button" data-chart-view="bars" aria-pressed="false" title="Balkendiagramm" aria-label="Balkendiagramm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4v16h16M8 16h10M8 11h6M8 6h12"/></svg></button>
+        </div>
+      </div>
+      <div class="probability-chart">
+        <div class="probability-ring" aria-hidden="true"><div class="ring-center"><strong>{f.tendency}</strong><span>KI-Tendenz</span></div></div>
+        <div class="probability-rows">
+          <div class="probability-row home" title="{homeTeam}"><span class="probability-name">Heimsieg</span><strong>{f.homeWin} %</strong><div class="probability-track" aria-hidden="true"><span style="width:{f.homeWin}%"></span></div></div>
+          <div class="probability-row draw"><span class="probability-name">Remis</span><strong>{f.draw} %</strong><div class="probability-track" aria-hidden="true"><span style="width:{f.draw}%"></span></div></div>
+          <div class="probability-row away" title="{awayTeam}"><span class="probability-name">Auswärtssieg</span><strong>{f.awayWin} %</strong><div class="probability-track" aria-hidden="true"><span style="width:{f.awayWin}%"></span></div></div>
+          <div class="probability-axis" aria-hidden="true"><span>0 %</span><span>50 %</span><span>100 %</span></div>
+        </div>
+      </div>
+      <a class="probability-help" href="/so-entsteht-eine-prognose#wahrscheinlichkeiten">Wie werden die Werte berechnet?</a>
+    </section>
   </div>
   {#if f.revised}
   <p class="objection-flag {#if f.objectionRemains}stands{#else}resolved{/if}">Der Prüfer hat widersprochen{#if f.objectionRemains} – der Einwand bleibt bestehen{#else} – die Überarbeitung hat ihn ausgeräumt{/if}.</p>
@@ -31,27 +40,31 @@
   {#if f.contrarian}
   <p class="contrarian-flag {f.contrarianState}">Gegen den Strom – die Tendenz weicht von der Basisprognose ab{#if f.contrarianState == 'paid-off'}, das hat sich ausgezahlt{#else if f.contrarianState == 'did-not-pay-off'}, das hat sich nicht ausgezahlt{/if}.</p>
   {/if}
-  <h2 class="reasoning-title">Begründung</h2>
-  <p class="reasoning">{f.reasoning}</p>
-
-  <details class="trace">
-    <summary>Bewertungen und Prüfung</summary>
-    <div class="assessments">
+  <section class="forecast-evidence">
+    <h2>Einzelbewertungen</h2>
+    <div class="evidence-grid">
       {#for a in f.assessments}
-      <section class="assessment {#if a.failed}is-failed{/if}">
-        <h2>{a.title}</h2>
-        <p class="assessment-lean"><span class="lean {a.leanClass}">{a.lean}</span>{#if a.confidencePercent} <span class="muted">Sicherheit {a.confidencePercent} %</span>{/if}</p>
+      <details class="evidence-item {#if a.failed}is-failed{/if}">
+        <summary>
+          <span class="evidence-title">{a.title}</span>
+          <span class="evidence-lean {a.leanClass}">{#if a.failed}Bewertung ausgefallen{#else}{a.lean}{/if}</span>
+          {#if !a.failed && a.confidencePercent != null}
+          <span class="evidence-confidence"><span class="evidence-track" aria-hidden="true"><span style="width:{a.confidencePercent}%"></span></span><span>{a.confidencePercent} %</span></span>
+          {/if}
+        </summary>
         <p>{a.summary}</p>
-      </section>
+      </details>
       {/for}
     </div>
-
-    <section class="review {f.verdictClass}">
-      <h2>Prüfung: {f.verdict}{#if f.revised} <span class="muted">nach einer Überarbeitung</span>{/if}</h2>
+    <p class="evidence-caption muted">Die Sicherheit der Einzelbewertungen ist keine Gewichtung der Faktoren.</p>
+    <details class="evidence-review {f.verdictClass}">
+      <summary><span>KI-Prüfung</span><strong>{f.verdict}{#if f.revised} · überarbeitet{/if}</strong></summary>
       <p>{f.verdictReason}</p>
       {#if f.objectionRemains}<p class="note">Der Prüfer hatte auch nach der Überarbeitung Einwände; die Vorschau wird trotzdem ausgegeben.</p>{/if}
-    </section>
-  </details>
+    </details>
+  </section>
+  <h2 class="reasoning-title">Begründung</h2>
+  <p class="reasoning">{f.reasoning}</p>
 
   <details class="trace retrospective-details">
     <summary>Rückschau – ähnliche Begegnungen</summary>
