@@ -41,6 +41,23 @@ public class StandingsCalculator {
         return standings(league, season, matchday, Match.findPlayedBefore(league, season, matchday));
     }
 
+    /** Tables after matchdays 1 through {@code matchdays}, loading the season's results just once. */
+    public List<Standings> standingsHistory(League league, int season, int matchdays) {
+        return matchdays <= 0 ? List.of() : standingsHistory(league, season, matchdays,
+                Match.findPlayedBefore(league, season, matchdays + 1));
+    }
+
+    /** Same ranking and provisional-result semantics as standingsBefore, using one result snapshot. */
+    List<Standings> standingsHistory(League league, int season, int matchdays, List<Match> played) {
+        List<Standings> history = new ArrayList<>();
+        for (int n = 1; n <= matchdays; n++) {
+            int before = n + 1;
+            history.add(standings(league, season, before,
+                    played.stream().filter(m -> m.matchday.number < before).toList()));
+        }
+        return List.copyOf(history);
+    }
+
     /**
      * Story r059, "Wenn es so bleibt": the table with every running match counted at its current
      * score — 0:0 while the source has none. A match with a final score is already in

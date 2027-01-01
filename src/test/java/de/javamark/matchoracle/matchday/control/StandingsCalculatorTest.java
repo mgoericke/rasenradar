@@ -60,6 +60,26 @@ class StandingsCalculatorTest {
     }
 
     @Test
+    void standingsHistoryMatchesIndividualTablesIncludingGapsAndProvisionalResults() {
+        List<Match> played = List.of(
+                played(1, mainz, 2, leipzig, 0),
+                played(1, koeln, 1, bremen, 1),
+                provisional(3, leipzig, 3, koeln, 0),
+                played(5, bremen, 2, mainz, 1));
+        List<Standings> history = calculator.standingsHistory(League.BUNDESLIGA_1, 2025, 4, played);
+
+        assertEquals(4, history.size());
+        for (int i = 0; i < history.size(); i++) {
+            int before = i + 2;
+            assertEquals(calculator.standings(League.BUNDESLIGA_1, 2025, before,
+                    played.stream().filter(m -> m.matchday.number < before).toList()), history.get(i));
+        }
+        assertFalse(history.get(1).includesProvisional());
+        assertTrue(history.get(2).includesProvisional());
+        assertTrue(calculator.standingsHistory(League.BUNDESLIGA_1, 2025, 0, played).isEmpty());
+    }
+
+    @Test
     void aGroupTableCountsOnlyTheMatchesOfThatGroup() {
         // Spec 06: in einem Gruppenwettbewerb gilt jede Regel je Gruppe. Die Auswahl der
         // Begegnungen macht die Tabelle aus — hier bekommt sie nur die der einen Gruppe.

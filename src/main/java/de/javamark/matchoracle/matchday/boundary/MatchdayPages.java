@@ -1763,9 +1763,8 @@ public class MatchdayPages {
         List<List<String>> positions = new ArrayList<>();
         teams.forEach(t -> positions.add(new ArrayList<>()));
         int teamCount = 18;
-        for (int n = 1; n <= matchdays; n++) {
-            Standings s = standingsCalculator.standingsBefore(league, season, n + 1);
-            labels.add("\"" + n + "\"");
+        for (Standings s : standingsCalculator.standingsHistory(league, season, matchdays)) {
+            labels.add("\"" + (s.beforeMatchday() - 1) + "\"");
             for (int i = 0; i < teams.size(); i++) {
                 positions.get(i).add(s.of(teams.get(i)).map(p -> String.valueOf(p.position())).orElse("null"));
             }
@@ -1788,6 +1787,8 @@ public class MatchdayPages {
         int previousMatchdays = Match.findPlayedByTeamBefore(team, league, previousSeason, Integer.MAX_VALUE).stream()
                 .mapToInt(m -> m.matchday.number).max().orElse(0);
         int maxMatchdays = Math.max(currentMatchdays, previousMatchdays);
+        List<Standings> currentHistory = standingsCalculator.standingsHistory(league, season, currentMatchdays);
+        List<Standings> previousHistory = standingsCalculator.standingsHistory(league, previousSeason, previousMatchdays);
 
         List<String> labels = new ArrayList<>();
         List<String> current = new ArrayList<>();
@@ -1796,14 +1797,14 @@ public class MatchdayPages {
         for (int n = 1; n <= maxMatchdays; n++) {
             labels.add("\"" + n + "\"");
             if (n <= currentMatchdays) {
-                Standings s = standingsCalculator.standingsBefore(league, season, n + 1);
+                Standings s = currentHistory.get(n - 1);
                 current.add(s.of(team).map(p -> String.valueOf(p.position())).orElse("null"));
                 teamCount = Math.max(teamCount, s.positions().size());
             } else {
                 current.add("null");
             }
             if (n <= previousMatchdays) {
-                Standings s = standingsCalculator.standingsBefore(league, previousSeason, n + 1);
+                Standings s = previousHistory.get(n - 1);
                 previous.add(s.of(team).map(p -> String.valueOf(p.position())).orElse("null"));
                 teamCount = Math.max(teamCount, s.positions().size());
             } else {
