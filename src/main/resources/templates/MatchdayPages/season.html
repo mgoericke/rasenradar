@@ -5,38 +5,33 @@
 {! The season page of a Bundesliga: one section per figure of the whole season so far. Final results
    only; every section says on how many matches it rests. !}
 <section class="forecast-page season-page">
-  <h1 class="page-title">{#if page.cup}{page.nav.leagueName} in Zahlen{#else}Saison {page.season}{/if}</h1>
-  <p class="muted">{#if page.cup}Ausgabe {page.season}{#else}{page.nav.leagueName}{/if} · {#if page.basedOn == 1}1 beendetes Spiel{#else}{page.basedOn} beendete Spiele{/if}, vorläufige Ergebnisse zählen nicht mit</p>
-  {! story r020: the scorers belong to the season area too !}
-  <p class="season-links"><a class="link-button" href="/{page.nav.leagueShortcut}/torschuetzen">Torschützenliste</a></p>
+  <header class="season-header">
+    <div>
+      <h1 class="page-title">{#if page.cup}{page.nav.leagueName} in Zahlen{#else}Saison {page.season}{/if}</h1>
+      <p class="muted">{#if page.cup}Ausgabe {page.season}{#else}{page.nav.leagueName}{/if} · {#if page.basedOn == 1}1 beendetes Spiel{#else}{page.basedOn} beendete Spiele{/if} · ohne vorläufige Ergebnisse</p>
+    </div>
+    <a class="season-scorers-link" href="/{page.nav.leagueShortcut}/torschuetzen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.5 4.5h-5L8 11l4-3M12 3v5m4 3 4.5-2M14.5 15.5l4 4m-9-4-4 4M8 11 3.5 9"/></svg>Torschützenliste <span aria-hidden="true">→</span></a>
+  </header>
   {#if page.leagues}
-  <nav class="scorer-switch" aria-label="Liga">
+  <nav class="scorer-switch season-leagues" aria-label="Liga">
     {#for l in page.leagues}<a href="/{l.shortcut}/saison"{#if l.active} aria-current="page" class="is-active"{/if}>{l.name}</a>{/for}
   </nav>
   {/if}
 
-  {! story r085: one link per section in page order, plain anchors so it works without script; nav.js
-     marks the section in view. Every section below always renders (empty states inside), so no link dies. !}
-  <nav class="season-toc" aria-label="Abschnitte">
-    <ol>
+  <nav class="season-category-nav" aria-label="Saisonbereiche">
+    {#if !page.cup || page.race}<a href="#saison-tabellenbild">Tabellenbild</a>{/if}
+    {#if !page.cup || page.lastYear}<a href="#saison-form">Form &amp; Restprogramm</a>{/if}
+    <a href="#saison-spiele">Spiele &amp; Tore</a>
+    {#if page.travel || !page.cup}<a href="#saison-heim-auswaerts">Heim &amp; Auswärts</a>{/if}
+  </nav>
+
+{#if !page.cup || page.race}
+  <div class="season-category-panel" id="saison-tabellenbild" data-season-panel aria-label="Tabellenbild">
+    <nav class="season-section-links" aria-label="Auswertungen: Tabellenbild"><ul>
       {#if !page.cup}<li data-section-toc="saison-punktestrahl"><a href="#punktestrahl">Punktestrahl</a></li>{/if}
       {#if page.race}<li data-section-toc="saison-saisonrennen"><a href="#saisonrennen">Saisonrennen</a></li>{/if}
       {#if !page.cup}<li data-section-toc="saison-wer-kann-noch"><a href="#wer-kann-noch">Rechnerisch noch möglich</a></li>{/if}
-      {#if !page.cup}<li data-section-toc="saison-restprogramm"><a href="#restprogramm">Restprogramm</a></li>{/if}
-      {#if page.lastYear}<li data-section-toc="saison-vorjahr"><a href="#vorjahr">Besser als vor einem Jahr?</a></li>{/if}
-      {#if !page.cup}<li data-section-toc="saison-serien"><a href="#serien">Serien</a></li>{/if}
-      <li data-section-toc="saison-ergebnisse"><a href="#ergebnisse">Häufigste Ergebnisse</a></li>
-      <li data-section-toc="saison-besondere-tore"><a href="#besondere-tore">Tore der besonderen Art</a></li>
-      <li data-section-toc="saison-aufholjagden"><a href="#aufholjagden">Aufholjagden</a></li>
-      {#if page.crossTable}<li data-section-toc="saison-kreuztabelle"><a href="#kreuztabelle">Kreuztabelle</a></li>{/if}
-      <li data-section-toc="saison-torminuten"><a href="#torminuten">Wann fallen die Tore?</a></li>
-      {#if page.decisions}<li data-section-toc="saison-entscheidung"><a href="#entscheidung">Verlängerung und Elfmeterschießen</a></li>{/if}
-      {#if page.travel}<li data-section-toc="saison-auswaertsfahrten"><a href="#auswaertsfahrten">Auswärtsfahrten</a></li>{/if}
-      {#if page.travel}<li data-section-toc="saison-derbys"><a href="#derbys">Derbys</a></li>{/if}
-      {#if !page.cup}<li data-section-toc="saison-heimvorteil"><a href="#heimvorteil">Heimvorteil</a></li>{/if}
-    </ol>
-  </nav>
-
+    </ul></nav>
 {#if !page.cup}
   {! story r022: the table on a points axis — the gaps, not only the order; top down, one row per points total !}
   <section class="season-block" id="punktestrahl" data-section="saison-punktestrahl" aria-labelledby="punktestrahl-title">
@@ -107,6 +102,15 @@
   </section>
   {/if}
 
+  </div>
+{/if}
+{#if !page.cup || page.lastYear}
+  <div class="season-category-panel" id="saison-form" data-season-panel aria-label="Form &amp; Restprogramm">
+    <nav class="season-section-links" aria-label="Auswertungen: Form &amp; Restprogramm"><ul>
+      {#if !page.cup}<li data-section-toc="saison-restprogramm"><a href="#restprogramm">Restprogramm</a></li>{/if}
+      {#if page.lastYear}<li data-section-toc="saison-vorjahr"><a href="#vorjahr">Besser als vor einem Jahr?</a></li>{/if}
+      {#if !page.cup}<li data-section-toc="saison-serien"><a href="#serien">Serien</a></li>{/if}
+    </ul></nav>
 {#if !page.cup}
   {! story r045: who has the easier run-in — opponents by their place today, darker = stronger; scrolls in its own box !}
   <section class="season-block" id="restprogramm" data-section="saison-restprogramm" aria-labelledby="restprogramm-title">
@@ -189,6 +193,17 @@
   </section>
   {/if}
 
+  </div>
+{/if}
+  <div class="season-category-panel" id="saison-spiele" data-season-panel aria-label="Spiele &amp; Tore">
+    <nav class="season-section-links" aria-label="Auswertungen: Spiele &amp; Tore"><ul>
+      <li data-section-toc="saison-ergebnisse"><a href="#ergebnisse">Häufigste Ergebnisse</a></li>
+      <li data-section-toc="saison-besondere-tore"><a href="#besondere-tore">Tore der besonderen Art</a></li>
+      <li data-section-toc="saison-aufholjagden"><a href="#aufholjagden">Aufholjagden</a></li>
+      {#if page.crossTable}<li data-section-toc="saison-kreuztabelle"><a href="#kreuztabelle">Kreuztabelle</a></li>{/if}
+      <li data-section-toc="saison-torminuten"><a href="#torminuten">Wann fallen die Tore?</a></li>
+      {#if page.decisions}<li data-section-toc="saison-entscheidung"><a href="#entscheidung">Verlängerung und Elfmeterschießen</a></li>{/if}
+    </ul></nav>
   {! story r076: every final score of the season as a grid; a cell opens the matches behind it (popover, no script) !}
   <section class="season-block" id="ergebnisse" data-section="saison-ergebnisse" aria-labelledby="ergebnisse-title">
     <h2 id="ergebnisse-title">Häufigste Ergebnisse</h2>
@@ -342,6 +357,14 @@
   </section>
   {/if}
 
+  </div>
+{#if page.travel || !page.cup}
+  <div class="season-category-panel" id="saison-heim-auswaerts" data-season-panel aria-label="Heim &amp; Auswärts">
+    <nav class="season-section-links" aria-label="Auswertungen: Heim &amp; Auswärts"><ul>
+      {#if page.travel}<li data-section-toc="saison-auswaertsfahrten"><a href="#auswaertsfahrten">Auswärtsfahrten</a></li>{/if}
+      {#if page.travel}<li data-section-toc="saison-derbys"><a href="#derbys">Derbys</a></li>{/if}
+      {#if !page.cup}<li data-section-toc="saison-heimvorteil"><a href="#heimvorteil">Heimvorteil</a></li>{/if}
+    </ul></nav>
 {#if page.travel}
   {! story r060: kilometres to the away grounds, as the crow flies — travelled in ink, still ahead quiet !}
   {#let t=page.travel}
@@ -420,6 +443,8 @@
     {/if}
   </section>
   {/if}
+  </div>
+{/if}
 </section>
 {/body}
 {/include}

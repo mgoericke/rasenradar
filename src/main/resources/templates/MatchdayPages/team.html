@@ -7,23 +7,37 @@
 {#body}
 <article class="club">
   <header class="club-head">
-    {#crest src=page.icon size="hero" name=page.name /}
-    <div>
-      <h1 class="club-name">{page.name}</h1>
-      <p class="club-season">{page.nav.leagueName} {page.season}{#if !page.currentSeason} <span class="muted">· Vorsaison</span>{/if}</p>
-      <p class="club-standing {page.zone}">
-        {#if page.hasTable}
-        {#if page.position}<span class="place">Platz {page.position}</span> mit {page.total.points} Punkten aus {page.total.played} Spielen
-        · {page.total.wins} {#if page.total.wins == 1}Sieg{#else}Siege{/if}, {page.total.draws} Unentschieden, {page.total.losses} {#if page.total.losses == 1}Niederlage{#else}Niederlagen{/if} · Tore {page.total.goals}
-        {#else}Noch ohne Spiel in dieser Saison.{/if}
-        {#if page.standingsProvisional}<span class="muted">(enthält vorläufige Ergebnisse)</span>{/if}
-        {#else}
-        {! Spec 06: im K.-o.-Wettbewerb gibt es keine Tabelle — stattdessen Spielklasse und Ausgang !}
-        {#if page.tier}<span class="tier">{page.tier}</span>{/if}
-        {#if page.cupRunOutcome}<span class="place">{page.cupRunOutcome}</span>{/if}
-        {#if page.total.played}· {page.total.wins} {#if page.total.wins == 1}Sieg{#else}Siege{/if}, {page.total.draws} Unentschieden, {page.total.losses} {#if page.total.losses == 1}Niederlage{#else}Niederlagen{/if} · Tore {page.total.goals}{/if}
-        {/if}
-      </p>
+    <div class="club-identity">
+      {#crest src=page.icon size="hero" name=page.name /}
+      <div>
+        <h1 class="club-name">{page.name}</h1>
+        <p class="club-season">{page.nav.leagueName} {page.season}{#if !page.currentSeason} <span class="muted">· Vorsaison</span>{/if}</p>
+      </div>
+    </div>
+    {#if page.hasTable}
+      {#if page.position}
+      <dl class="club-kpis {page.zone}">
+        <div><dt>Platz</dt><dd>{page.position}</dd></div>
+        <div><dt>Punkte</dt><dd>{page.total.points}</dd></div>
+        <div><dt>Spiele</dt><dd>{page.total.played}</dd></div>
+        <div><dt>Tore</dt><dd>{page.total.goals}</dd></div>
+      </dl>
+      {#if page.standingsProvisional}<p class="club-provisional muted">Enthält vorläufige Ergebnisse.</p>{/if}
+      {#else}<p class="muted">Noch ohne Spiel in dieser Saison.</p>{/if}
+    {#else}
+      <p class="club-standing">{#if page.tier}<span class="tier">{page.tier}</span>{/if} {#if page.cupRunOutcome}<span class="place">{page.cupRunOutcome}</span>{/if}</p>
+    {/if}
+    {#if page.total.played}
+    <div class="club-record-summary">
+      <div class="club-record-bar" aria-hidden="true">
+        {#if page.total.wins > 0}<span class="win" style="flex-grow:{page.total.wins}"></span>{/if}
+        {#if page.total.draws > 0}<span class="draw" style="flex-grow:{page.total.draws}"></span>{/if}
+        {#if page.total.losses > 0}<span class="loss" style="flex-grow:{page.total.losses}"></span>{/if}
+      </div>
+      <div class="club-record-labels"><span class="win">{page.total.wins} {#if page.total.wins == 1}Sieg{#else}Siege{/if}</span><span class="draw">{page.total.draws} Remis</span><span class="loss">{page.total.losses} {#if page.total.losses == 1}Niederlage{#else}Niederlagen{/if}</span>{#if !page.hasTable}<span>Tore {page.total.goals}</span>{/if}</div>
+    </div>
+    {/if}
+    <div class="club-head-actions">
       {#if page.form}
       {! story r024: the form strip of the table (r013), oldest left — letters, so never colour alone !}
       <div class="club-form"><span class="muted">Form</span>
@@ -37,62 +51,26 @@
         <button type="button" class="link-button" data-club-clear data-club-id="{page.myClub.id}" hidden>Auswahl entfernen</button>
       </p>
       {/if}
-      {#if page.compare}
-      {! story r026: a plain form — the server answers with the comparison's own address !}
-      <form class="compare-pick" action="/{page.nav.leagueShortcut}/vergleich" method="get">
-        <input type="hidden" name="a" value="{page.compare.teamId}">
-        <label for="compare-b">Vergleichen mit</label>
-        <select id="compare-b" name="b" required>
-          {#for o in page.compare.options}<option value="{o.id}">{o.name}</option>{/for}
-        </select>
-        <button type="submit" class="link-button">Vergleichen</button>
-      </form>
-      {/if}
     </div>
   </header>
 
-  {! story r024: the next match and the scorers first, everything else in three tabs below !}
+  {! Story r024: the next match first, scorers and other details in the tabs below. !}
   <div class="club-top">
     {#let r=page.next}
     <section class="club-next" aria-labelledby="club-next-title">
-      <h2 id="club-next-title">{#if r.score}Zuletzt{#else}Als Nächstes{/if}</h2>
+      <div class="club-next-heading"><h2 id="club-next-title">{#if r.score}Zuletzt{#else}Als Nächstes{/if}</h2>{#if page.calendarLink}<a class="calendar-link" href="{page.calendarLink}" hx-boost="false" download>Spielplan in den Kalender</a>{/if}</div>
       <a class="club-next-card" href="{r.link}">
         <span class="club-next-when">{r.date}{#if !r.score} · {r.time} Uhr{/if} · {#if page.hasTable}{r.matchday}. Spieltag{#else}{r.section}{/if}</span>
         <span class="club-next-match">
           <span class="venue">{#if r.home}Heim{#else}Ausw.{/if}</span>
           <span class="opponent">{#crest src=r.opponentIcon size="small" /} {r.opponent}</span>
-          {#if r.score}<span class="pill {r.result.toString.toLowerCase} {#if r.provisional}is-provisional{/if}">{r.score}</span>{/if}
+          {#if r.score}<span class="pill {r.result.toString.toLowerCase} {#if r.provisional}is-provisional{/if}">{r.score}</span>{#else}<span class="club-next-arrow" aria-hidden="true">→</span>{/if}
         </span>
       </a>
       {#if page.noMatchesLeft}<p class="muted">Keine Spiele mehr in dieser Saison.</p>{/if}
-      {! story r027: a plain download, so htmx must not take the link over !}
-      {#if page.calendarLink}<p class="calendar-link"><a href="{page.calendarLink}" hx-boost="false" download>Spielplan in den Kalender</a></p>{/if}
     </section>
     {/let}
 
-    <section class="club-scorers" data-section="verein-torschuetzen" aria-labelledby="club-scorers-title">
-      <h2 id="club-scorers-title">Torschützen</h2>
-      {#if page.scorers.isEmpty}
-      <p class="muted">Noch kein Tor in dieser Saison.</p>
-      {#else}
-      <ol class="scorers">
-        {#for s in page.topScorers}
-        <li>{#include MatchdayPages/scorerName p=page.profileOf(s.name) name=s.name /}<span class="count">{s.goals}{#if s.penalties > 0} <span class="muted">({s.penalties} Elfm.)</span>{/if}</span></li>
-        {/for}
-      </ol>
-      {#if page.moreScorers}
-      <details class="more-scorers">
-        <summary>Alle {page.scorers.size} Torschützen</summary>
-        <ol class="scorers" start="{page.topScorers.size + 1}">
-          {#for s in page.moreScorers}
-          <li>{#include MatchdayPages/scorerName p=page.profileOf(s.name) name=s.name /}<span class="count">{s.goals}{#if s.penalties > 0} <span class="muted">({s.penalties} Elfm.)</span>{/if}</span></li>
-          {/for}
-        </ol>
-      </details>
-      {/if}
-      <p class="note">Eigentore des Gegners zählen für den Verein, nicht für den Schützen.</p>
-      {/if}
-    </section>
   </div>
 
   {! tabs without script: one radio per tab, the checked one shows its panel (as on the start page) !}
@@ -115,6 +93,29 @@
           </tbody>
         </table>
       </div>
+      <section class="club-scorers facts-block" data-section="verein-torschuetzen" aria-labelledby="club-scorers-title">
+        <h2 id="club-scorers-title">Torschützen</h2>
+        {#if page.scorers.isEmpty}
+        <p class="muted">Noch kein Tor in dieser Saison.</p>
+        {#else}
+        <ol class="scorers">
+          {#for s in page.topScorers}
+          <li>{#include MatchdayPages/scorerName p=page.profileOf(s.name) name=s.name /}<span class="count">{s.goals}{#if s.penalties > 0} <span class="muted">({s.penalties} Elfm.)</span>{/if}</span></li>
+          {/for}
+        </ol>
+        {#if page.moreScorers}
+        <details class="more-scorers">
+          <summary>Alle {page.scorers.size} Torschützen</summary>
+          <ol class="scorers" start="{page.topScorers.size + 1}">
+            {#for s in page.moreScorers}
+            <li>{#include MatchdayPages/scorerName p=page.profileOf(s.name) name=s.name /}<span class="count">{s.goals}{#if s.penalties > 0} <span class="muted">({s.penalties} Elfm.)</span>{/if}</span></li>
+            {/for}
+          </ol>
+        </details>
+        {/if}
+        <p class="note">Eigentore des Gegners zählen für den Verein, nicht für den Schützen.</p>
+        {/if}
+      </section>
       {#if page.otherSeasons}
       <div class="facts-block" data-section="verein-saisons">
         <h2>Weitere Saisons</h2>
@@ -139,6 +140,19 @@
           <p class="muted">Wird geladen …</p>
         </div>
       </div>
+      {/if}
+      {#if page.compare}
+      <details class="club-compare facts-block"><summary>Vereine vergleichen</summary>
+      {! story r026: a plain form — the server answers with the comparison's own address !}
+      <form class="compare-pick" action="/{page.nav.leagueShortcut}/vergleich" method="get">
+        <input type="hidden" name="a" value="{page.compare.teamId}">
+        <label for="compare-b">Vergleichen mit</label>
+        <select id="compare-b" name="b" required>
+          {#for o in page.compare.options}<option value="{o.id}">{o.name}</option>{/for}
+        </select>
+        <button type="submit" class="link-button">Vergleichen</button>
+      </form>
+      </details>
       {/if}
     </div>
 
