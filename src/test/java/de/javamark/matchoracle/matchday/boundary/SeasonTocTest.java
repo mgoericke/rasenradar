@@ -15,13 +15,13 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Story r085 "Wegweiser": the section row of the season page lists every section in page order,
+ * Story r085 "Wegweiser": the topic navigation lists every section in page order,
  * each link jumps to an existing section and its text equals the section heading — so a section that
- * is added, renamed or moved without the row leaves neither a dead nor a wrong link.
+ * is added, renamed or moved without the navigation leaves neither a dead nor a wrong link.
  */
 class SeasonTocTest {
 
-    private static final Pattern TOC = Pattern.compile("<nav class=\"season-toc\".*?</nav>", Pattern.DOTALL);
+    private static final Pattern TOC = Pattern.compile("<nav class=\"season-section-links\".*?</nav>", Pattern.DOTALL);
     private static final Pattern LINK = Pattern.compile("<a href=\"#([^\"]+)\">([^<]+)</a>");
     private static final Pattern SECTION = Pattern.compile(
             "<section class=\"season-block\" id=\"([^\"]+)\"[^>]*>\\s*<h2 id=\"[^\"]+\">([^<]+)</h2>");
@@ -30,13 +30,32 @@ class SeasonTocTest {
     void rowMatchesTheSectionsOfThePage() throws IOException {
         String page = template();
         Matcher toc = TOC.matcher(page);
-        assertTrue(toc.find(), "season page has no section row");
-
-        List<String> links = pairs(LINK.matcher(toc.group()));
+        List<String> links = new ArrayList<>();
+        int groups = 0;
+        while (toc.find()) {
+            groups++;
+            links.addAll(pairs(LINK.matcher(toc.group())));
+        }
+        assertEquals(4, groups, "season page should have four topic groups");
         List<String> sections = pairs(SECTION.matcher(page));
 
         assertTrue(sections.size() > 6, "the row is only meant for pages with more than six sections");
         assertEquals(sections, links);
+    }
+
+    @Test
+    void categoryLinksMatchPanels() throws IOException {
+        String page = template();
+        Matcher nav = Pattern.compile("<nav class=\"season-category-nav\".*?</nav>", Pattern.DOTALL).matcher(page);
+        assertTrue(nav.find());
+        List<String> links = new ArrayList<>();
+        Matcher link = LINK.matcher(nav.group());
+        while (link.find()) links.add(link.group(1));
+        List<String> panels = new ArrayList<>();
+        Matcher panel = Pattern.compile("<div class=\"season-category-panel\" id=\"([^\"]+)\"").matcher(page);
+        while (panel.find()) panels.add(panel.group(1));
+        assertEquals(4, panels.size());
+        assertEquals(panels, links);
     }
 
     private static List<String> pairs(Matcher m) {

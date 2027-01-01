@@ -47,45 +47,15 @@
 // changes with "Mein Verein" and on phones, so that height is measured into --topnav-h. The section
 // whose head has passed under the row is marked as current, and the row scrolls sideways to keep its
 // link in view. The links themselves are plain anchors and work without this.
+// Keep the height of the sticky site navigation available to section anchors and local navigation.
 (function () {
-  var pending = false;
   function measure() {
     var nav = document.querySelector('.topnav');
     document.documentElement.style.setProperty('--topnav-h', (nav ? nav.offsetHeight : 0) + 'px');
   }
-  function update() {
-    pending = false;
-    var toc = document.querySelector('.season-toc');
-    if (!toc) return;
-    var links = toc.querySelectorAll('a[href^="#"]');
-    // a jump leaves the heading a little below the row (scroll-margin-top), so allow some room
-    var edge = toc.getBoundingClientRect().bottom + 48;
-    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    var current = null;
-    links.forEach(function (a) {
-      var section = document.getElementById(a.hash.slice(1));
-      if (section && (atEnd || section.getBoundingClientRect().top <= edge)) current = a;
-    });
-    links.forEach(function (a) {
-      if (a === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-    });
-    if (!current || current.dataset.shown) return;
-    links.forEach(function (a) { delete a.dataset.shown; });
-    current.dataset.shown = '1';
-    var list = current.closest('ol');
-    var item = current.parentElement;
-    list.scrollLeft = item.offsetLeft - list.offsetLeft - (list.clientWidth - item.offsetWidth) / 2;
-  }
-  function schedule() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(update);
-  }
-  function setUp() { measure(); schedule(); }
-  document.addEventListener('DOMContentLoaded', setUp);
-  document.addEventListener('htmx:afterSettle', setUp);
-  window.addEventListener('resize', setUp);
-  window.addEventListener('scroll', schedule, { passive: true });
+  document.addEventListener('DOMContentLoaded', measure);
+  document.addEventListener('htmx:afterSettle', measure);
+  window.addEventListener('resize', measure);
 })();
 
 // Story r057: while a match on the page runs, the tab title leads with it — "1:0 Bremen – Hoffenheim
@@ -938,4 +908,48 @@ document.addEventListener('click', function (e) {
     generation++;
     e.target.querySelector('[data-help-content]').replaceChildren();
   }, true);
+})();
+
+// Season: show a single topic at a time, keeping old section URLs and the no-JS anchor navigation.
+(function () {
+  function panelForHash(page) {
+    var id = location.hash.slice(1);
+    var target = id && document.getElementById(id);
+    return target && page.contains(target) ? target.closest('[data-season-panel]') : null;
+  }
+  function select(page, panel) {
+    if (!panel) return;
+    page.querySelectorAll('[data-season-panel]').forEach(function (item) { item.hidden = item !== panel; });
+    page.querySelectorAll('.season-category-nav a').forEach(function (link) {
+      if (link.hash === '#' + panel.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function setUp() {
+    var page = document.querySelector('.season-page');
+    if (!page || !page.querySelector('[data-season-panel]')) return;
+    var target = panelForHash(page);
+    select(page, target || page.querySelector('[data-season-panel]'));
+    if (target && location.hash !== '#' + target.id) {
+      var element = document.getElementById(location.hash.slice(1));
+      if (element) requestAnimationFrame(function () { element.scrollIntoView({ block: 'start' }); });
+    }
+  }
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('.season-category-nav a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    var page = link.closest('.season-page');
+    select(page, document.getElementById(link.hash.slice(1)));
+  });
+  document.addEventListener('DOMContentLoaded', setUp);
+  document.addEventListener('htmx:afterSettle', function (event) {
+    if (event.detail.target === document.body || !document.querySelector('.season-category-nav a[aria-current]')) setUp();
+  });
+  window.addEventListener('hashchange', function () {
+    var page = document.querySelector('.season-page');
+    if (!page) return;
+    var panel = panelForHash(page);
+    if (panel) select(page, panel);
+    else if (!location.hash) select(page, page.querySelector('[data-season-panel]'));
+  });
 })();
