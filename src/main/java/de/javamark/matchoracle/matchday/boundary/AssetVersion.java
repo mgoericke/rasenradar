@@ -16,7 +16,7 @@ final class AssetVersion {
 
     /** Every file the templates load with {@code ?v={assetVersion}} — one changed file is enough for
      * a new version. */
-    static final List<String> VERSIONED = List.of("app.css", "nav.js", "match.js", "since.js", "stream.js", "forecast.js");
+    static final List<String> VERSIONED = List.of("app.css", "nav.js", "match.js", "since.js", "stream.js", "forecast.js", "accuracy.js");
 
     private AssetVersion() {
     }

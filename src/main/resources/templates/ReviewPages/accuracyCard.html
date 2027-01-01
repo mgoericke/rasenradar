@@ -1,0 +1,138 @@
+<section class="accuracy-card">
+  <div class="accuracy-card-head">
+    <h3>{l.name}</h3>
+    <span class="accuracy-count">{l.evaluated} bewertet</span>
+  </div>
+
+  {#if l.hitRatePercent != null}
+  <section class="accuracy-comparison">
+    <h4>Trefferanteil</h4>
+    <div class="accuracy-hero">
+      <strong>{l.hitRatePercent} %</strong>
+      <span>{l.hits} von {l.evaluated} Tendenzen getroffen</span>
+    </div>
+    {#if l.comparable}
+    <div class="accuracy-bars" aria-label="Trefferanteile im Vergleich">
+      {#for y in l.yardsticks}
+      <div class="accuracy-bar-row {#if y.oracle}is-oracle{/if}">
+        <span>{#if y.oracle}KI-Vorschau{#else}Basisprognose{/if}</span><strong>{y.hitRatePercent} %</strong>
+        <div class="accuracy-track" aria-hidden="true"><span style="width:{y.hitRatePercent}%"></span></div>
+      </div>
+      {/for}
+      <div class="accuracy-axis" aria-hidden="true"><span>0 %</span><span>50 %</span><span>100 %</span></div>
+    </div>
+    {#if l.baselineEvaluated == l.evaluated}
+    <p class="accuracy-verdict">{l.hitVerdict}</p>
+    {#else}
+    <p class="accuracy-verdict muted">Basisprognose für {l.baselineEvaluated} von {l.evaluated} Fällen – unterschiedliche Stichproben.</p>
+    {/if}
+    {#else}
+    <p class="muted accuracy-small">Statistikvergleich ab {l.required} Basisprognosen ({l.baselineEvaluated} vorhanden).</p>
+    {/if}
+  </section>
+  {#else}
+  <section class="accuracy-pending">
+    <h4>Noch keine belastbare Trefferquote</h4>
+    <div class="accuracy-sample"><strong>{l.evaluated}<span> / {l.required}</span></strong><span>bewertete Vorschauen</span></div>
+    <progress value="{l.evaluated}" max="{l.required}" aria-label="Fortschritt zur Mindeststichprobe"></progress>
+    <p>Ab {l.required} Bewertungen wird der Trefferanteil angezeigt.</p>
+  </section>
+  {/if}
+
+  {#if l.recent}
+  <div class="accuracy-recent">
+    <h4>Letzte Vorschauen <span>{l.recentHits} von {l.recentTotal} getroffen</span></h4>
+    <ol class="hit-strip" aria-label="Verlauf der letzten Vorschauen, älteste links">
+      {#for d in l.recent}
+      <li class="hit-dot {l.dotClass(d)}" title="{l.dotTitle(d)}" aria-label="{l.dotTitle(d)}"></li>
+      {/for}
+    </ol>
+    <p class="hit-legend"><span><i class="hit-dot is-exact" aria-hidden="true"></i> Ergebnis</span><span><i class="hit-dot is-tendency" aria-hidden="true"></i> Tendenz</span><span><i class="hit-dot is-miss" aria-hidden="true"></i> Verfehlt</span></p>
+  </div>
+  {/if}
+
+  {#if l.hitRatePercent != null}
+  <div class="accuracy-metrics">
+    <div><span>Ø Sicherheit</span><strong>{l.averageConfidencePercent} %</strong></div>
+    <div><span>Brier-Score</span><strong>{l.averageBrier}</strong></div>
+    <div><span>Skill-Score</span><strong>{#if l.skillScorePercent != null}{l.skillScorePercent} %{#else}–{/if}</strong></div>
+  </div>
+
+  {#if l.perMatchday}
+  <div class="accuracy-development" hidden>
+    <h4>Treffer je Spieltag</h4>
+    <p class="accuracy-small muted">Je Spieltag unterschiedlich viele Vorschauen.{#if l.baselineEvaluated != l.evaluated} Basislinie nur bei vollständiger Vergleichsstichprobe.{/if}</p>
+    <div class="chart"><canvas id="accuracy-{l.id}" role="img" aria-label="Trefferquote je Spieltag. Die Daten sind auch im Rückblick je Spieltag beschrieben." data-show-baseline="{#if l.baselineEvaluated == l.evaluated}true{#else}false{/if}"></canvas></div>
+    <script id="accuracy-data-{l.id}" type="application/json">{l.chartJson.raw}</script>
+  </div>
+  {/if}
+
+  <details class="accuracy-details">
+    <summary>Statistische Details und Rückblick</summary>
+    <h4>Kalibrierung</h4>
+    <p class="accuracy-small">Vergleich von angegebener Sicherheit und tatsächlichem Trefferanteil.</p>
+    <div class="accuracy-bars calibration-overview">
+      <div class="accuracy-bar-row"><span>Ø Sicherheit</span><strong>{l.averageConfidencePercent} %</strong><div class="accuracy-track" aria-hidden="true"><span style="width:{l.averageConfidencePercent}%"></span></div></div>
+      <div class="accuracy-bar-row is-oracle"><span>Trefferanteil</span><strong>{l.hitRatePercent} %</strong><div class="accuracy-track" aria-hidden="true"><span style="width:{l.hitRatePercent}%"></span></div></div>
+    </div>
+    {#if l.calibration == 'OVERCONFIDENT'}
+    <p class="note">Die angegebene Sicherheit liegt deutlich über der Trefferquote – die Vorschauen sind zu sicher.</p>
+    {#else if l.calibration == 'UNDERCONFIDENT'}
+    <p class="note">Die Trefferquote liegt über der angegebenen Sicherheit – die Vorschauen sind eher zu vorsichtig.</p>
+    {#else}
+    <p class="note">Sicherheit und Trefferquote passen zusammen.</p>
+    {/if}
+    <ul class="calibration-sentences">
+      {#for c in l.calibrationGroups}
+      <li>
+        <div><strong>{c.label}</strong><span>{c.evaluated} Fälle</span></div>
+        {#if c.hitRatePercent != null}
+        <div class="calibration-bar"><div class="accuracy-track" aria-hidden="true"><span style="width:{c.hitRatePercent}%"></span></div><b>{c.hitRatePercent} % Treffer</b></div>
+        {#else}
+        <span class="muted accuracy-small">Zu wenige Fälle für eine Aussage</span>
+        {/if}
+      </li>
+      {/for}
+    </ul>
+    <p class="mut-bilanz">
+      {#if l.contrarianHitRatePercent != null}
+      Gegen den Strom prognostiziert: {l.contrarianEvaluated} mal, davon {l.contrarianHitRatePercent} % mit getroffener Tendenz.
+      {#else}
+      Gegen den Strom prognostiziert: {l.contrarianEvaluated} von mindestens {l.required} nötigen Fällen – noch kein eigener Trefferanteil.
+      {/if}
+    </p>
+    {#if l.comparable}
+    <table class="yardsticks">
+      <thead><tr><th>Maßstab</th><th>Tendenz</th><th>Brier</th></tr></thead>
+      <tbody>
+      {#for y in l.yardsticks}
+        <tr class="{#if y.oracle}is-oracle{/if}"><th>{y.label}</th><td>{y.hitRatePercent} %</td><td>{y.brier}</td></tr>
+      {/for}
+      </tbody>
+    </table>
+    {#if l.skillVerdict == 'BETTER'}
+    <p class="note">Skill-Score {l.skillScorePercent} %: Die KI-Vorschau schlägt die Basisprognose aus Torschnitt und Heimvorteil.</p>
+    {#else if l.skillVerdict == 'WORSE'}
+    <p class="note">Skill-Score {l.skillScorePercent} %: Die Basisprognose aus Torschnitt und Heimvorteil ist derzeit besser als die KI-Vorschau.</p>
+    {#else}
+    <p class="note">Skill-Score {l.skillScorePercent} %: KI-Vorschau und Basisprognose liegen gleichauf.</p>
+    {/if}
+    {/if}
+    {#if l.recaps}
+    <h4 class="recap-heading">Rückblick je Spieltag</h4>
+    <ol class="recaps">
+      {#for p in l.recaps}
+      <li><strong>{p.heading}</strong> {p.text}</li>
+      {/for}
+    </ol>
+    {/if}
+  </details>
+  {#else if l.recaps}
+  <details class="accuracy-details">
+    <summary>Rückblick je Spieltag</summary>
+    <ol class="recaps">
+      {#for p in l.recaps}<li><strong>{p.heading}</strong> {p.text}</li>{/for}
+    </ol>
+  </details>
+  {/if}
+</section>

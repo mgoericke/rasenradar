@@ -2249,3 +2249,66 @@ details.round > summary:focus-visible { outline: 2px solid var(--ink); outline-o
   .evidence-item summary { min-height: 2rem; }
   .forecast-history-plot { height: 190px; }
 }
+
+/* KI-Bilanz: live results first; keep backtests and statistical detail separate. */
+.accuracy { --accuracy-ki: #557d5a; --accuracy-base: #8b849b; }
+:root[data-theme="dark"] .accuracy { --accuracy-ki: #719478; --accuracy-base: #b6b1c6; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .accuracy { --accuracy-ki: #719478; --accuracy-base: #b6b1c6; }
+}
+.accuracy-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; margin-bottom: 1.5rem; }
+.accuracy-intro p { margin: 0; color: var(--ink-soft); }
+.accuracy-intro a { font-size: .88rem; text-decoration: underline; text-underline-offset: .15em; }
+.accuracy-live > h2 { font-size: 1.5rem; margin-bottom: .65rem; }
+.accuracy-live > h2 span { font: 400 .88rem/1.3 var(--text); margin-left: .4rem; }
+.accuracy .accuracy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: start; }
+.accuracy .accuracy-card { min-width: 0; padding: 1.15rem; }
+.accuracy-card-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem; margin-bottom: .9rem; }
+.accuracy-card-head h3 { font: 800 1.65rem/1.1 var(--display); margin: 0; }
+.accuracy-count { font-size: .85rem; color: var(--ink-mute); }
+.accuracy-card h4 { font-size: 1rem; font-weight: 700; margin: 0 0 .45rem; }
+.accuracy-comparison, .accuracy-pending { padding: .9rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--mow-a) 30%, var(--surface)); border-radius: 9px; }
+.accuracy-hero, .accuracy-sample { display: flex; flex-direction: column; gap: .15rem; }
+.accuracy-hero > strong, .accuracy-sample > strong { color: var(--ink); font: 800 3.2rem/1 var(--display); }
+.accuracy-hero > span, .accuracy-sample > span { color: var(--ink-soft); font-size: .88rem; }
+.accuracy-sample > strong span { color: var(--ink-mute); font-size: 1.8rem; font-weight: 500; }
+.accuracy-pending progress { display: block; width: 100%; height: .55rem; margin: .9rem 0 .65rem; accent-color: var(--accuracy-ki); }
+.accuracy-pending p { margin: 0; font-size: .86rem; color: var(--ink-soft); }
+.accuracy-bars { display: grid; gap: .6rem; margin-top: .9rem; }
+.accuracy-bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .2rem .4rem; font-size: .88rem; color: var(--ink-soft); }
+.accuracy-bar-row strong { color: var(--ink); font: 800 1.25rem/1 var(--display); }
+.accuracy-track { height: .55rem; border-radius: 5px; background: var(--line); overflow: hidden; grid-column: 1 / -1; }
+.accuracy-track > span { display: block; height: 100%; background: var(--accuracy-base); border-radius: inherit; }
+.accuracy-bar-row.is-oracle .accuracy-track > span, .calibration-bar .accuracy-track > span { background: var(--accuracy-ki); }
+.accuracy-axis { display: flex; justify-content: space-between; color: var(--ink-mute); font-size: .72rem; }
+.accuracy-verdict { font-size: .86rem; margin: .7rem 0 0; }
+.accuracy-small { font-size: .85rem; margin: .45rem 0; }
+.accuracy-recent { margin: 1.1rem 0; }
+.accuracy-recent h4 { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem; }
+.accuracy-recent h4 span { font-weight: 400; color: var(--ink-soft); font-size: .85rem; }
+.hit-legend { display: flex; flex-wrap: wrap; gap: .35rem .7rem; font-size: .76rem; color: var(--ink-soft); margin: .55rem 0 0; }
+.hit-legend > span { display: inline-flex; gap: .3rem; align-items: center; }
+.hit-legend .hit-dot { display: inline-block; width: .72rem; height: .72rem; }
+.accuracy-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; border-top: 1px solid var(--line); padding-top: .85rem; margin-top: .9rem; }
+.accuracy-metrics > div { display: flex; flex-direction: column; align-items: start; gap: .2rem; }
+.accuracy-metrics span { font-size: .79rem; color: var(--ink-soft); }
+.accuracy-metrics strong { font: 800 1.65rem/1 var(--display); }
+.accuracy-development { margin-top: 1.15rem; }
+.accuracy-development .chart { height: 190px; margin-top: .4rem; }
+.accuracy-card .calibration-sentences { gap: .65rem; }
+.accuracy-card .calibration-sentences li { flex-direction: column; align-items: stretch; gap: .25rem; }
+.calibration-sentences li > div:first-child, .calibration-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.calibration-sentences li > div:first-child > span, .calibration-bar b { font-size: .78rem; font-weight: 400; white-space: nowrap; }
+.calibration-bar .accuracy-track { flex: 1; }
+.accuracy-backtests, .accuracy-method { border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem; margin-top: 1rem; background: var(--surface); }
+.accuracy-backtests > summary, .accuracy-method > summary { cursor: pointer; color: var(--ink); }
+.accuracy-backtests > summary strong { font-size: 1.2rem; }
+.accuracy-backtests > summary span { color: var(--ink-soft); font-size: .82rem; margin-left: .4rem; }
+.accuracy-backtests > p { font-size: .9rem; margin: .65rem 0; }
+.accuracy-method .glossary { max-width: none; font-size: .92rem; }
+@media (max-width: 720px) {
+  .accuracy .accuracy-grid { grid-template-columns: 1fr; }
+  .accuracy .accuracy-card { padding: .9rem; }
+  .accuracy-backtests { padding: .8rem; }
+  .accuracy-intro { margin-bottom: 1.1rem; }
+}
