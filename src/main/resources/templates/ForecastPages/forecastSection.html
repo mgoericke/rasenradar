@@ -2,28 +2,40 @@
 <section class="forecast">
   <header class="forecast-head">
     <div class="forecast-headline" title="Das wahrscheinlichste Ergebnis innerhalb der Tendenz, berechnet aus den erwarteten Toren beider Mannschaften">
-      <span class="headline-label">Richtwert</span>
+      <span class="headline-label">KI-Richtwert</span>
       <strong class="headline-score">{f.expectedScore}</strong>
+      {#if f.backtest}<span class="backtest-badge">Rücktest</span>{/if}
     </div>
-    <div class="tendency {f.tendencyClass}">mit {#term key="tendenz"}Tendenz{/term} zum {f.tendency}{#if f.backtest} <span class="backtest-badge">Rücktest</span>{/if}</div>
-    <div class="confidence">{#term key="sicherheit"}Sicherheit{/term} <strong>{f.confidencePercent} %</strong></div>
+    <div class="forecast-outcome">
+      <div class="tendency {f.tendencyClass}"><span class="headline-label">{#term key="tendenz"}Tendenz{/term}</span><strong>{f.tendency}</strong></div>
+      <div class="confidence">{#term key="sicherheit"}Sicherheit{/term} <strong>{f.confidencePercent} %</strong></div>
+    </div>
   </header>
+
+  <div class="forecast-probabilities">
+    <div class="bars" aria-hidden="true">
+      <span class="bar home" style="flex-basis: {f.homeWin}%"></span>
+      <span class="bar draw" style="flex-basis: {f.draw}%"></span>
+      <span class="bar away" style="flex-basis: {f.awayWin}%"></span>
+    </div>
+    <div class="probability-legend" aria-label="Wahrscheinlichkeiten">
+      <div class="home" title="{homeTeam}"><strong>{f.homeWin} %</strong><span>Heimsieg</span></div>
+      <div class="draw"><strong>{f.draw} %</strong><span>Remis</span></div>
+      <div class="away" title="{awayTeam}"><strong>{f.awayWin} %</strong><span>Auswärtssieg</span></div>
+    </div>
+    <a class="probability-help" href="/so-entsteht-eine-prognose#wahrscheinlichkeiten">Wie werden die Werte berechnet?</a>
+  </div>
   {#if f.revised}
   <p class="objection-flag {#if f.objectionRemains}stands{#else}resolved{/if}">Der Prüfer hat widersprochen{#if f.objectionRemains} – der Einwand bleibt bestehen{#else} – die Überarbeitung hat ihn ausgeräumt{/if}.</p>
   {/if}
   {#if f.contrarian}
   <p class="contrarian-flag {f.contrarianState}">Gegen den Strom – die Tendenz weicht von der Basisprognose ab{#if f.contrarianState == 'paid-off'}, das hat sich ausgezahlt{#else if f.contrarianState == 'did-not-pay-off'}, das hat sich nicht ausgezahlt{/if}.</p>
   {/if}
-  <p class="tendency-explainer muted">Die Tendenz ist der wahrscheinlichste Spielausgang. Der Richtwert ist das wahrscheinlichste konkrete Ergebnis innerhalb dieser Tendenz. <a href="/so-entsteht-eine-prognose#wahrscheinlichkeiten">So wird gerechnet</a>.</p>
-  <div class="bars" role="img" aria-label="Heimsieg {f.homeWin} Prozent, Unentschieden {f.draw} Prozent, Auswärtssieg {f.awayWin} Prozent">
-    <span class="bar home" style="flex-basis: {f.homeWin}%"><b>{f.homeWin} %</b> {homeTeam}</span>
-    <span class="bar draw" style="flex-basis: {f.draw}%"><b>{f.draw} %</b> Remis</span>
-    <span class="bar away" style="flex-basis: {f.awayWin}%"><b>{f.awayWin} %</b> {awayTeam}</span>
-  </div>
+  <h2 class="reasoning-title">Begründung</h2>
   <p class="reasoning">{f.reasoning}</p>
 
   <details class="trace">
-    <summary>Wie kam es zu dieser Einschätzung?</summary>
+    <summary>Bewertungen und Prüfung</summary>
     <div class="assessments">
       {#for a in f.assessments}
       <section class="assessment {#if a.failed}is-failed{/if}">
@@ -41,8 +53,9 @@
     </section>
   </details>
 
-  <section class="retrospective">
-    <h2>Rückschau <span class="muted">Begegnungen mit ähnlicher Ausgangslage – Tabellenabstand, Form, Heim-/Auswärtsstärke – unabhängig von den Vereinen</span></h2>
+  <details class="trace retrospective-details">
+    <summary>Rückschau – ähnliche Begegnungen</summary>
+    <p class="muted retrospective-intro">Begegnungen mit ähnlicher Ausgangslage – Tabellenabstand, Form, Heim-/Auswärtsstärke – unabhängig von den Vereinen.</p>
     {#if f.retrospectiveLines}
     <ul>
       {#for line in f.retrospectiveLines}<li>{line}</li>{/for}
@@ -50,7 +63,7 @@
     {#else}
     <p class="muted">Keine belastbare Rückschau – zu wenige vergleichbare Fälle.</p>
     {/if}
-  </section>
+  </details>
 
   <p class="forecast-meta">Erstellt am {f.createdAt} · Modell {f.modelName} · {f.parameters}</p>
   <p class="blindspots-note muted"><a href="/so-entsteht-eine-prognose#was-das-system-nicht-weiss">Was das System nicht weiß</a></p>
